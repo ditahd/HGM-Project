@@ -1,0 +1,501 @@
+\chapter{Introduction}
+\label{sec:introduction}
+
+This blueprint tracks the Lean~4 formalization (\texttt{HGM-Project}, Lean~4.28.0 + Mathlib) of \emph{Hypergeometric Monodromy Groups} by J.~Maxwell Riestenberg, Diaaeldin Taha, and Anna Wienhard. Chapters~1--4 and Appendix~A match the numbering of the combined manuscript one-to-one (Theorems~A--G, Proposition~H, and all numbered definitions, lemmas, propositions, theorems, corollaries, and remarks). Appendix~B collects the five auxiliary results (\texttt{CollarThinness}, \texttt{HoroballCusp}, \texttt{CompatibleCusp}, \texttt{PolyhedralBarrier}, and the $D_2$-equivariant \texttt{PoincarePolyhedron} core) that route the formal proofs of Theorems~D and~E without invoking external literature or external certificate axioms.
+
+The verification scripts check the axioms of all compiled declarations across \texttt{HGM} (confirming sole reliance on Lean's three standard axioms \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}) and check the transitive type closure of the three universal Lorentzian theorems for absence of external literature and certificate hypotheses. A complete mark (\texttt{\textbackslash leanok}) refers to the displayed mathematical conclusion, including its hypotheses and specified generators; whenever the manuscript also states an auxiliary external-literature or broader-certificate result (Lemmas~\ref{lem:star-restriction}, \ref{lem:cusp-refl-cert}, \ref{lem:polyhedral-barrier}, \ref{lem:poincare-cert}, Proposition~\ref{prop:alcove-radius}(c), the fundamental-chamber interpretation of eq.~(3.2.6) in Theorem~\ref{thm:universal-ade}, or Katz's geometric descent in Theorem~\ref{thm:dwork-main}), that statement is preserved verbatim without weakening and explicitly annotated in a Remark.
+
+\section{Infinite families and the height-function threshold}
+\label{sec:intro-threshold}
+
+\begin{theoremx}[Thin families]
+  \label{thm:main}
+  \lean{HGM.Monoid.theorem_A, HGM.Monoid.Triples.theorem_A_from_integer_polynomials}
+  \leanok
+Let $p,q\in\Z[x]$ be coprime products of cyclotomic polynomials $\Phi_m$ with
+$m\ge3$. Then $\Gamma_d(p,q)$ is thin for every $d\ge\tau(p,q)$. For every
+such $d$, the group $\Gamma_d(p,q)$ is free on its two generators when $d$ is
+even and isomorphic to $\Z/2\Z*\Z$ when $d$ is odd, and it is Zariski dense in
+the symplectic or orthogonal group of its invariant form, respectively.
+Moreover,
+\[
+  \tau(p,q)\le\max\left\{4,\tfrac32(\deg p+\deg q)\right\}.
+\]
+\end{theoremx}
+\begin{proof}
+  \leanok
+  \uses{thm:thin, thm:monoid, def:height}
+  
+Write $D=D(p,q)$ and $R=R(p,q)$, so $\tau(p,q)=\max\{4,D+\one_{R=1}\}$. If
+$p=q=1$, then $\tau(1,1)=4$, and Theorem~\ref{thm:thin}(b) applied to the
+positive triple $(1,1,1)$ proves thinness, group structure, and Zariski
+density for every $d\ge4$.
+
+Assume now that $(p,q)\ne(1,1)$, so $R\ge1$. By Theorem~\ref{thm:monoid}(c),(d),
+$(p,q,D)$ is a product without cancellation $\beta_1\circledast\dots\circledast\beta_R$
+of $R$ positive Lorentzian blocks, each of odd dimension at least $3$. If
+$R\ge2$, then $D\ge6$ and $\tau(p,q)=D$; writing
+$(p,q,D)=\beta_1\circledast(\beta_2\circledast\dots\circledast\beta_R)$ lets
+Theorem~\ref{thm:thin}(a)(i),(ii) and~(b) cover every $d\ge D$. If $R=1$, then
+$(p,q,D)=\beta_1$ is positive with $D\ge3$ and $\tau(p,q)=D+1\ge4$, so
+Theorem~\ref{thm:thin}(b) with $d_0=D$ covers every $d\ge D+1$.
+
+Finally, to prove the degree bound, set $m_p=\deg p/2$ and $m_q=\deg q/2$.
+From Definition~\ref{def:height} we have $H^+=\max H_{p,q}\le m_p$,
+$H^-=-\min H_{p,q}\le m_q$, $R=H^++H^-$, and
+$H_{p,q}(\pi)=m_p-m_q\in[-H^-,H^+]$. When $R\ne1$, we have
+\[
+  D=2m_p+H^++3H^-\le 3(m_p+m_q)=\tfrac32(\deg p+\deg q).
+\]
+When $R=1$, the pair $(H^+,H^-)$ is either $(1,0)$ or $(0,1)$, so
+$D+1\in\{2m_p+2,2m_p+4\}$ and $|m_p-m_q|\le1$. If $\min\{m_p,m_q\}=0$, then
+$D+1=4$, giving $\tau(p,q)=4$. If $m_p,m_q\ge1$, then $m_p+3m_q\ge4$, whence
+$D+1\le2m_p+4\le3(m_p+m_q)=\tfrac32(\deg p+\deg q)$.
+
+\emph{Lean~4:} Formally verified unconditionally in Lean~4 (\texttt{HGM.Monoid.theorem\_A}, \texttt{HGM.Monoid.Triples.theorem\_A\_from\_integer\_polynomials}).
+\end{proof}
+
+\begin{remark}
+  \label{rem:intro-below-threshold}
+  \lean{HGM.LThreeArithmeticFinal.arithmetic, HGM.Extras.BelowThreshold.intro_below_threshold, HGM.Triple.integral_unitCircle_degree_le_four_thin, HGM.Extras.DegreeSix.ssTriple_thin_and_structure}
+  \leanok
+Below $\tau(p,q)$, both arithmetic and thin groups occur. For $(p,q)=(1,1)$ we
+have $\tau(1,1)=4$, and $\Gamma_3(1,1)$ is arithmetic.
+For $(p,q)=(1,\Phi_{10})$ we have $\tau(1,\Phi_{10})=6$, whereas
+$\Gamma_5(1,\Phi_{10})$ is already thin. When $p=1$ and $d=6$,
+Theorem~\ref{thm:main} covers every product $q$ of cyclotomic polynomials
+$\Phi_m$ ($m\ge3$) of degree at most four, recovering in particular the seven
+groups proved to be free by Singh and Singh.
+\end{remark}
+
+\section{Positivity, products, and Lorentzian blocks}
+\label{sec:intro-positive}
+
+In Theorems~\ref{thm:monoid} and~\ref{thm:thin}, \emph{positive} means
+positive and admissible, as in \texttt{HGM.Monoid.Triples.Triple.Positive}.
+The broader \texttt{HGM.Triple.Positive} also includes finite-order
+positive base triples. Remark~\ref{rem:base-products} shows why this distinction
+matters for products.
+
+\begin{theoremx}[The positive monoid]
+  \label{thm:monoid}
+  \lean{HGM.Monoid.Triples.Triple.Positive, HGM.Monoid.theorem_B_a, HGM.Monoid.theorem_B_b, HGM.Monoid.theorem_B_b_thin, HGM.Monoid.theorem_B_c, HGM.Monoid.theorem_B_d_factorization, HGM.Monoid.theorem_B_d_all_dimensions, HGM.Monoid.theorem_B_d_optimal}
+  \leanok
+\begin{enumerate}
+\item The product of two positive triples is positive. In particular, if
+$(p,q,d)$ is positive, then $(p,q,d+1)$ is positive.
+\item An admissible triple $(p,q,d)$ is positive if and only if its dual
+$(q^\vee,p^\vee,d)$ is positive. If moreover $(p,q,d)$ is integral, then
+$\Gamma_d(p,q)$ is thin if and only if $\Gamma_d(q^\vee,p^\vee)$ is thin.
+\item Every Lorentzian block is positive.
+\item Let $p,q$ be coprime core polynomials, not both $1$. Then $(p,q,D(p,q))$
+is a product of $R(p,q)$ Lorentzian blocks without cancellation, and hence
+$(p,q,d)$ is positive for every $d\ge D(p,q)$. Conversely, no product of
+Lorentzian blocks and powers of $(1,1,1)$ with core $(p,q)$ has dimension less
+than $D(p,q)$, even when cancellation is allowed.
+\end{enumerate}
+\end{theoremx}
+\begin{proof}
+  \leanok
+  \uses{thm:products, cor:lifts, thm:duality, lem:duality-map, cor:blocks, prop:construction, prop:lower-bound}
+  
+Part~(a) combines Theorem~\ref{thm:products}(a) and Corollary~\ref{cor:lifts}(a).
+Part~(b) combines Theorem~\ref{thm:duality} and Lemma~\ref{lem:duality-map}(b).
+Part~(c) is Corollary~\ref{cor:blocks}. For part~(d),
+Proposition~\ref{prop:construction} factors $(p,q,D(p,q))$ without
+cancellation into $R(p,q)$ Lorentzian blocks, which are positive by
+Corollary~\ref{cor:blocks}. Theorem~\ref{thm:products}(a) and
+Corollary~\ref{cor:lifts}(a) then give positivity for all $d\ge D(p,q)$, and
+Proposition~\ref{prop:lower-bound} proves the lower bound.
+
+\emph{Lean~4:} Formally verified unconditionally in Lean~4 (\texttt{HGM.Monoid.theorem\_B\_a}, \texttt{HGM.Monoid.theorem\_B\_b}, \texttt{HGM.Monoid.theorem\_B\_b\_thin}, \texttt{HGM.Monoid.theorem\_B\_c}, \texttt{HGM.Monoid.theorem\_B\_d\_factorization}, \texttt{HGM.Monoid.theorem\_B\_d\_all\_dimensions}, \texttt{HGM.Monoid.theorem\_B\_d\_optimal}).
+\end{proof}
+
+\noindent\emph{Dimension at the block bound.}
+The factors in (d) need not be integral. For integral cores with
+$D\ge4$, thinness at $D$ follows from Theorem~\ref{thm:main} if
+$R\ge2$ and from Theorem~\ref{thm:complete-classification} if $R=1$
+(in that case $D$ is odd and at least $5$). For $(1,\Phi_6)$ one has
+$R=1$, $D=3$ and $\tau=4$. Theorem~\ref{thm:monoid} gives positivity
+at $3$ with no thinness conclusion there.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.98\linewidth]{figures/02-roots}
+  \caption{Multiplication of triples, illustrated by $T=(\Phi_3\Phi_4\Phi_6,\Phi_8,11)$. The filled red and open blue dots on each circle are the roots of the corresponding $f$ and $g$, respectively. Below each circle are the triple and its transfer function, with $P_\theta(t)=1+2\cos\theta\,t+t^2$. Row~(a) shows $T$ as the product of two integral triples. Row~(b) shows $T$ as the product of three Lorentzian blocks. Here $\Phi_8^\pm=x^2\pm\sqrt2\,x+1$.}
+  \label{fig:roots}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.92\linewidth]{figures/01-walk}
+  \caption{The height function for the core $(p,q)=(\Phi_3\Phi_4\Phi_6,\Phi_8)$, with red upward steps at the angles of $p$ and blue downward steps at those of $q$. Listing the angles in nondecreasing order, with $a$ for an angle of $p$ and $b$ for one of $q$, gives the word $baaab$ (Definition~\ref{def:height}). Here $\max H=2$, $\min H=-1$, $R(p,q)=3$, $D(p,q)=6+2+3=11$, and $\tau(p,q)=11$. Crossings of each dashed level alternate in direction. Adding a red endpoint at $0$ when the crossings of a level start downward, and a blue endpoint at $\pi$ when they end upward, gives a Lorentzian block. The three blocks have dimensions $5,3,3$ and give the factorization in Figure~\ref{fig:roots}(b). Here $\Phi_8^\pm=x^2\pm\sqrt2\,x+1$.}
+  \label{fig:walk}
+\end{figure}
+
+\section{From positivity to thinness}
+\label{sec:intro-thin}
+
+\begin{theoremx}[Positivity implies thinness]
+  \label{thm:thin}
+  \lean{HGM.Monoid.theorem_C_a, HGM.Monoid.theorem_C_b}
+  \leanok
+\begin{enumerate}
+\item Let $(p,q,d)$ be an integral positive triple with $d\ge4$. Then
+$\Gamma_d(p,q)$ is thin in each of the following cases:
+\begin{enumerate}
+\item $d$ is even. Then $\Gamma_d(p,q)$ is free on its two generators and
+Zariski dense in $\Sp(\Omega_d)$.
+\item $d$ is odd, and $(p,q,d)$ is a product, without cancellation, of two
+positive triples \textup{(}which need not be integral\textup{)}. Then
+$\Gamma_d(p,q)\cong\Z/2\Z*\Z$ and $\Gamma_d(p,q)$ is Zariski dense in
+$\Orth(Q_d)$.
+\item $d$ is odd and $(p,q,d)$ is not Lorentzian. Then $\Gamma_d(p,q)$ is
+Zariski dense in $\Orth(Q_d)$.
+\end{enumerate}
+\item If $(p,q,d_0)$ is an integral positive triple, then $\Gamma_d(p,q)$ is
+thin for every $d\ge\max\{d_0+1,4\}$ \textup{(}and for $d=d_0$ when $d_0\ge4$
+is even\textup{)}, with the group structure and Zariski density
+of~\textup{(i)} or~\textup{(ii)}.
+\end{enumerate}
+\end{theoremx}
+\begin{proof}
+  \leanok
+  \uses{thm:even-cones, cor:pingpong-thin, thm:products, thm:pingpong, cor:positive-density, prop:non-lorentzian-thin, cor:lifts}
+  
+In~(a)(i) ($d\ge4$ even), Theorem~\ref{thm:even-cones} supplies a two-cone
+certificate, and Corollary~\ref{cor:pingpong-thin} gives
+$\Gamma_d(p,q)\cong\Z*\Z$ (free on $(A,B)$), Zariski density in
+$\Sp(\Omega_d)$, and thinness.
+
+In~(a)(ii) ($d\ge5$ odd, and $T=T_1\circledast T_2$ without cancellation for
+positive triples $T_1,T_2$), because $d=d_1+d_2$ is odd, one factor has odd
+dimension and the other has even dimension. Ordering the odd-dimensional
+factor first, Theorem~\ref{thm:products}(a) supplies a separated two-cone
+certificate, and Corollary~\ref{cor:pingpong-thin} gives
+$\Gamma_d(p,q)\cong\Z/2\Z*\Z$, Zariski density in $\Orth(Q_d)$, and thinness.
+The same proof applies whenever $\gcd(q_1,p_2)=1$; moreover, over $\R$ without
+integrality, Theorem~\ref{thm:pingpong}(a),(c) and
+Corollary~\ref{cor:positive-density} still yield the free-product
+presentations and Zariski density in every dimension $d\ge2$.
+
+Case~(a)(iii) is Proposition~\ref{prop:non-lorentzian-thin}. For~(b), the
+case $d=d_0$ (when $d_0\ge4$ is even) is~(a)(i). For every
+$d\ge\max\{d_0+1,4\}$, the triple $(p,q,d)$ is the product without
+cancellation of $(p,q,d_0)$ and $(1,1,d-d_0)$ (which is positive by
+Corollary~\ref{cor:lifts}(a)), so~(a)(i) or~(a)(ii) applies according to the
+parity of $d$.
+
+\emph{Lean~4:} Formally verified unconditionally in Lean~4 (\texttt{HGM.Monoid.theorem\_C\_a}, \texttt{HGM.Monoid.theorem\_C\_b}).
+\end{proof}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.98\linewidth]{figures/03-pingpong}
+  \caption{The positive monoid $\cA^+$, finite-order positive base triples, and the resulting projective ping-pong groups. Panels~(a) and~(c) depict two-cone certificates (Definitions~\ref{def:even-pos} and~\ref{def:orth-cert}); panels~(b) and~(d) depict finite-order cone certificates (Definition~\ref{def:finite-order}). In symplectic panels~(a) and~(b), the $U$-side and $X$-side interiors automatically project to disjoint domains in $\PP(V_T)$; in orthogonal panels~(c) and~(d), they do so whenever the certificate is separated (indicated by the dashed vertical divider), yielding the projective ping-pong group $\langle\bar U,\bar B\rangle$ listed below each panel (Theorem~\ref{thm:pingpong}; in~(d) for $d>1$). The blue region depicts the positive monoid $\cA^+$ and the orange region the finite-order positive base triples; double arrows record closure under multiplication by a positive admissible factor in $\cA^+$ (\emph{orth.}\ or \emph{sympl.}) or a finite-order positive base triple in~\textup{(b)} (\emph{base}) (Theorem~\ref{thm:products}). An odd-dimensional positive triple whose shift has finite order $m$ admits both a two-cone certificate (necessarily unseparated, since $X^mC=C$ forces $C\subseteq Y$) and a finite-order cone certificate (which may be separated when $d>1$; Proposition~\ref{prop:orth-two-cone} and Theorem~\ref{thm:finite-cones}\textup{(b)}).}
+  \label{fig:pingpong}
+\end{figure}
+
+\section{The Lorentzian extreme: complete classification and thinness for \texorpdfstring{$n\ge5$}{n >= 5}}
+\label{sec:intro-lorentz}
+
+\begin{theoremx}[Complete Lorentzian classification and thinness for $n\ge5$]
+  \label{thm:complete-classification}
+  \lean{HGM.Lorentzian.theorem_D_raw_integral_companions, HGM.Lorentzian.theorem_D_universal, HGM.Lorentzian.theorem_D_complete_lorentzian, HGM.Lorentzian.theorem_D_seven_families, HGM.Lorentzian.ClassificationConverse.classify_lorentzian_converse, HGM.Lorentzian.ClassificationConverse.classify_lorentzian_iff, HGM.Lorentzian.ClassificationConverse.raw_companion_realizesOrigin_thin, HGM.Lorentzian.invariant_form_eq_seed_scalar, HGM.CompanionCoordinates.complexClosure_eq_map, HGM.CompanionCoordinates.complexClosure_eq_standardBasis, HGM.CompanionCoordinates.closureIntegralGroup, HGM.CompanionCoordinates.thin_iff_infinite_and_infinite_cosets}
+  \leanok
+Let $(f,g)$ be a coprime pair of monic integral products of cyclotomic
+polynomials of equal degree $n\ge5$ whose companion group
+$\Gamma(f,g)=\langle A,B\rangle$ preserves a nondegenerate real Lorentzian
+symmetric bilinear form $Q$. Then:
+\begin{enumerate}
+\item The matrix degree $n$ is odd, $\Gamma(f,g)$ is irreducible and
+primitive, and up to simultaneous sign $x\mapsto-x$ and interchange of $f$ and
+$g$, the pair $(f,g)$ arises from the exhaustive finite-core construction of
+Theorem~\ref{thm:classification}: taking a primitive cyclotomic interlacing
+seed from the two generic families $\cA(m,j)$, $\cD(m,j)$ or the $26$ sporadic
+McKee--Smyth seeds \textup{(}Appendix~\ref{app:seeds}\textup{)}, applying a
+pre-dilation sign, dilating by $x\mapsto x^\ell$ \textup{(}$\ell\ge1$\textup{)},
+and applying one of the four endpoint surgeries
+of~(3.1.10).
+\item Every such group $\Gamma(f,g)$ is Zariski dense in $\Orth(Q)$ and thin
+\textup{(}of infinite index in $\Orth(Q)(\Z)$\textup{)}. In particular, there
+are no arithmetic integral cyclotomic hypergeometric monodromy groups of
+Lorentzian type in dimension $n\ge5$.
+\end{enumerate}
+\end{theoremx}
+\begin{proof}
+  \leanok
+  \uses{thm:classification, thm:universal-ade, thm:uniform-ade, prop:star-witnesses, prop:doubled-E8, cor:separator-45, prop:named-nonreflective, cor:cusp-refl-closure, prop:deg5-nonrefl, prop:deg5-d4-congr, prop:m2-three-five, prop:deg7-congr, thm:deg9-eight, thm:poincare-deg9}
+  
+\emph{Manuscript proof and case counts.}
+Part~\textup{(i)} is Theorem~\ref{thm:classification}. For~\textup{(ii)},
+Zariski density in $\Orth(Q)$ holds for every integral Lorentzian pair of
+odd degree $n\ge5$ by Theorem~\ref{thm:universal-ade}\textup{(a)}.
+Thinness for every odd degree $n\ge11$ follows by combining
+Theorem~\ref{thm:uniform-ade} (all odd $n\ge19$, and all generic and
+$D_4^\ell$ cores for $n\ge11$),
+Proposition~\ref{prop:star-witnesses}\textup{(i)} (all twenty $E_6^2$ and
+$E_7^2$ classes in degrees $13$ and $15$), and
+Proposition~\ref{prop:doubled-E8} (all thirty $E_8^2$ classes in
+degree~$17$). In degrees $n\in\{5,7,9\}$, exhaustive exact enumeration of
+Theorem~\ref{thm:classification} yields exactly $17+38+69=124$ canonical
+spectral classes (Table~3), every one of which is
+proved thin by Proposition~\ref{prop:star-witnesses}\textup{(ii)--(iii)}
+($8$ classes), Corollary~\ref{cor:separator-45} ($45$ classes),
+Proposition~\ref{prop:named-nonreflective} ($30$ named nonreflective
+classes), Corollary~\ref{cor:cusp-refl-closure} ($28$ primary additional
+nonreflective classes, excluding the three degree-$9$ overlaps already
+counted in Proposition~\ref{prop:star-witnesses}\textup{(ii)}),
+Proposition~\ref{prop:deg5-nonrefl} (for $(\Phi_1^3\Phi_4,\Phi_2\Phi_{12})$),
+and the twelve reflective exceptions in Propositions~\ref{prop:deg5-d4-congr},
+\ref{prop:m2-three-five}, \ref{prop:deg7-congr} and
+Theorems~\ref{thm:deg9-eight} and~\ref{thm:poincare-deg9}.
+
+\emph{Scope of the Lean proof.}
+\texttt{HGM.Lorentzian.theorem\_D\_raw\_integral\_companions}
+starts with the given pair. After simultaneous conjugation the given
+form is a nonzero scalar multiple of the normalized form. The two
+forms have the same isometries. Thinness is measured using the
+standard integral lattice of the companion matrices.
+The case counts and assignment of a primary proof to each spectral
+class above are the manuscript's census. The theorem does not assert
+that census, existence for every admissible origin, or each intrinsic
+lattice identification used in the manuscript.
+\end{proof}
+
+\begin{theoremx}[Eight infinite free-product families]
+  \label{thm:eight-families}
+  \lean{HGM.Lorentzian.theorem_E_eight_families}
+  \leanok
+For every odd $n\ge5$, the projective monodromy group
+$\bar\Gamma(f,g)\le\POrth(Q)$ has the free-product presentation $\Z/2\Z*\Z$ in
+the first two rows and $\Z/2\Z*\Z/M\Z$ in the remaining six rows of
+Table~2.
+\end{theoremx}
+\begin{proof}
+  \leanok
+  \uses{thm:universal-ade, thm:separator}
+  
+Each row of Table~2 is a coprime integral Lorentzian
+pair with $\delta>2$ (by Theorem~\ref{thm:universal-ade}\textup{(a)}) and
+the indicated order $M=\ord(X)$. For the two infinite-order rows
+($\kappa_2=3$), formula~(3.3.3) gives
+\begin{align*}
+ H_{\M_3,1}(t)&=\frac1{1-t^2}
+  \left[\frac{1+t^{n-3}}{(1-t)(1-t^{n-2})}-\frac12\right],\\
+ H_{\N_4,1}(t)&=\frac1{1-t^2}
+  \left[\frac{1+t^{n-2}}{(1-t)(1-t^{n-1})}-\frac{n-2}{2(n-1)}\right],
+\end{align*}
+whose bracketed series have positive constant terms and nonnegative
+remaining coefficients. For the six finite-order rows ($\kappa_2=1$),
+substitution in~(3.3.3) yields
+\begin{align*}
+ H_{\M_2,1}(t)&=\frac{1-2t^{n-2}+t^{n-1}}{2(1-t)^2(1+t^{n-1})}, &
+ H_{\M_2,2}(t)&=\frac{t^{n-3}}{1+t^{n-1}},\\
+ H_{\N_3,1}(t)&=\frac{1-t^{n-1}}{(1-t)(1-t^2)(1+t^n)}-\frac{n-1}{2n(1-t^2)}, &
+ H_{\N_3,2}(t)&=\frac{2}{n(1-t^2)}+\frac{t^{n-2}}{1+t^n},\\
+ H_{\N_3,\mathrm{half}}(t)&=\frac{2}{(n+1)(1-t^2)}-\frac{t^{n-1}}{1-t^{n+1}}, &
+ H_{\N_2,2}(t)&=-\frac{t^{n-2}}{1-t^n}.
+\end{align*}
+In $H_{\M_2,1}$ (with $N=n-1$), twice the coefficient of $t^m$ is $m+1$ for
+$0\le m\le N-2$, $N-2$ for $m=N-1$, and $2N-m-3$ for $N\le m\le2N-3$, all
+nonnegative through $M-3=2N-3$. In $H_{\M_2,2}$, $H_{\N_3,2}$,
+$H_{\N_3,\mathrm{half}}$, and $H_{\N_2,2}$, the first negative terms occur
+at degrees $2n-4$, $2n-2$, $n-1$, and $n-2$, strictly beyond their cutoffs
+$M-3\in\{2n-5,2n-3,n-2,n-3\}$. For $H_{\N_3,1}$, setting $r=(n-1)/2$ and
+$F_m=\min(\lfloor m/2\rfloor+1,r)$ ($m\ge0$, $0$ for $m<0$), the $t^m$
+coefficient through $m\le2n-3$ is
+$F_m-F_{m-n}-\frac{n-1}{2n}\mathbf1_{2\mid m}\ge0$.
+Theorem~\ref{thm:separator} therefore applies to all eight rows.
+
+\emph{Lean proof.}
+The linked theorem gives the marked free products in the projective
+image, including the order of the finite factor in each of the last
+six families. It is independent of the historical census.
+\end{proof}
+
+\section{The split-signature extreme: the Dwork family}
+\label{sec:intro-dwork}
+
+\begin{theoremx}[Thinness of the Dwork family]
+  \label{thm:dwork-main}
+  \lean{HGM.Dwork.theorem_F_odd, HGM.Dwork.theorem_F_even, HGM.Dwork.dwork_full_qPoly_eq_int, HGM.Dwork.dworkQInt_mul_factor, HGM.Triple.polyToModel, HGM.Triple.companionRealGroup_eq_map}
+  \leanok
+For $N\ge5$, set $\Delta_N=\Z*\Z/N\Z$ for odd $N$ and
+$\Delta_N=\Z/2\Z*\Z/N\Z$ for even $N$.
+Let $A_N$ and $B_N$ be the companion matrices of $(x-1)^{N-1}$
+and $(x^N-1)/(x-1)$, respectively.
+The representation $\rho_N\colon\Delta_N\to\mathbf G_N(\R)$ sending
+the free-factor generators to $U_N=A_NB_N^{-1}$ and $B_N$ is faithful,
+as is its projectivization. Its image $\Gamma_N$ is discrete,
+Zariski dense in $\mathbf G_N$ and of infinite index in
+$\mathbf G_N(\Z)$, hence thin. For even $N$, the quadratic form $Q_N$
+has split signature $(N/2,N/2-1)$ up to sign.
+\end{theoremx}
+\begin{proof}
+  \leanok
+  \uses{thm:family, prop:form, thm:pingpong, prop:ambient-obstructions}
+  
+At $r=R$, the roots $-e^{\pm i\theta_k}$ ($1\le k\le R$) of $q_N=q_{N,R}$ are
+precisely all $N$-th roots of unity other than $1$ when $N$ is odd, and other
+than $\pm1$ when $N$ is even; thus $(x+1)^\varepsilon q_{N,R}=g_N$ and
+$d=2R+\varepsilon=N-1$, giving $\Gamma_N=\Gamma_{N,R}$ with $A=A_N$ and $B=B_N$.
+Theorem~\ref{thm:family} therefore shows that $\rho_N$ and its projectivization
+are faithful, that $\Gamma_N$ is discrete and Zariski dense in $\mathbf G_N$,
+and that $Q_N$ has signature $(R+1,R)=(N/2,N/2-1)$ up to sign when $N$ is even.
+
+By Section~\ref{sec:levelt} and Proposition~\ref{prop:form}(e),
+$\Gamma_N=\langle A_N,B_N\rangle$ preserves the polynomial lattice
+$\Z[x]_{<N-1}$ and the normalized invariant form $\Omega_N$ (or $Q_N$)
+takes rational values on $\Q[x]_{<N-1}$. Because $\Gamma_N\cong\Delta_N$ is a
+free product of cyclic groups, it contains no subgroup isomorphic to
+$\Z^2$ (Theorem~\ref{thm:pingpong}). On the other hand, since $N\ge5$, we have
+$d=N-1\ge4$ when $N$ is odd ($d$ even) and $d=N-1\ge5$ with
+$\delta=2+\sum_{k=1}^R w_k>2$ when $N$ is even ($d$ odd), so
+Proposition~\ref{prop:ambient-obstructions} (via commuting integral transvections for even $d$,
+and Meyer's theorem together with integral Eichler transformations for odd $d$)
+shows that every finite-index subgroup of $\mathbf G_N(\Z)$ contains a copy of
+$\Z^2$. Hence $[\mathbf G_N(\Z):\Gamma_N]=\infty$, and $\Gamma_N$ is thin.
+
+\emph{Lean proof.}
+The two parity theorems prove the marked free product and projective
+injectivity in recurrence coordinates, with thinness in the companion
+lattice. The algebraic results above use the free-product presentation
+of $\Delta_N$.
+\end{proof}
+
+\noindent\textbf{Geometric interpretation outside the Lean statement.}
+The manuscript identifies $\Delta_N$ with the orientation-preserving
+triangle group of type $(N,\infty,\infty)$ for odd $N$ and
+$(2,N,\infty)$ for even $N$. It invokes Katz's Theorem~8.4,
+Corollary~8.5 and Theorem~8.6 for the descended monodromy of the
+diagonal-invariant primitive cohomology summand on
+$\mathbb G_m\setminus\{1\}$. Under that identification the pullback
+along $\lambda\mapsto\lambda^N$ has image the kernel of
+$\Gamma_N\to\Z/N\Z$ sending $B_N\mapsto1$ and $U_N\mapsto0$.
+The index $N$ follows algebraically from surjectivity. The linked
+declarations do not state this kernel and index or the geometric
+identifications.
+
+\begin{theoremx}[Rank-by-rank spectral truncations of the Dwork family]
+  \label{thm:family}
+  \lean{HGM.Dwork.theorem_G_odd, HGM.Dwork.theorem_G_even, HGM.Dwork.dwork_qPoly_not_integral, HGM.Dwork.AngleConfig.lift_split_signature, HGM.Triple.polyToModel}
+  \leanok
+For every $N\ge3$ and every $1\le r\le R$, the group $\Gamma_{N,r}$ is discrete
+in $\GL_d(\R)$, maps injectively onto its projective image, and is isomorphic
+to $\Z*\Z/N\Z$ for odd $N$ and to $\Z/2\Z*\Z/N\Z$ for even $N$, with free
+factors generated by $U=AB^{-1}$ and $B$. Its Zariski closure is the symplectic
+group of a nondegenerate alternating form for odd $N$ and the orthogonal group
+of a symmetric form of split signature $(r+1,r)$, up to sign, for even $N$.
+\end{theoremx}
+\begin{proof}
+  \leanok
+  \uses{cor:certificates, thm:pingpong, prop:form, prop:density, lem:cyclicity, prop:criterion}
+  
+\emph{Group structure, Zariski closure, and signature.}
+By Corollary~\ref{cor:certificates} and Theorem~\ref{thm:pingpong}(b),(d) (using $N$
+odd in~(b), and $N\ge4$ even with $d=2r+1\ge3>1$ in~(d)), $\Gamma_{N,r}=\langle U,B\rangle$
+is the free product $\langle U\rangle*\langle B\rangle$, isomorphic to
+$\Z*\Z/N\Z$ for odd $N$ and to $\Z/2\Z*\Z/N\Z$ for even $N$, and maps
+injectively onto its projective image.
+
+The normalized invariant form $\Omega$ (odd $N$) or $Q^+$ (even $N$) is
+nondegenerate by Proposition~\ref{prop:form}(a). Because $\delta=\tr A-\tr B$
+equals $\sum_{k=1}^r w_k>0$ when $\varepsilon=0$ ($d=2r\ge2$) and
+$2+\sum_{k=1}^r w_k>2$ when $\varepsilon=1$ ($d=2r+1\ge3$),
+Proposition~\ref{prop:density} shows that the Zariski closure of $\Gamma_{N,r}$ is
+$\Sp(\Omega)$ for odd $N$ and $\Orth(Q^+)$ for even $N$. Moreover, when $N$ is
+even, $A^+$ is unipotent with characteristic polynomial $(x-1)^{2r+1}$ and a
+single Jordan block (as $e^+$ is cyclic for $A^+$
+by Lemma~\ref{lem:cyclicity}(a)), so $\mathfrak n=\log A^+\in\mathfrak{so}(Q^+)$ has
+$\mathfrak n^{2r+1}=0$ and $\rank\mathfrak n^{r+1}=r$. Since $\mathfrak n$ is
+$Q^+$-skew,
+\[
+ Q^+(\mathfrak n^{r+1}v,\mathfrak n^{r+1}v')
+ =(-1)^{r+1}Q^+(v,\mathfrak n^{2r+2}v')=0
+\]
+for all $v,v'\in V^+$. Hence $\operatorname{im}\mathfrak n^{r+1}$ is a
+totally isotropic subspace of dimension $r$ in the $(2r+1)$-dimensional
+nondegenerate space $(V^+,Q^+)$, forcing $Q^+$ to have split signature
+$(r+1,r)$ up to sign.
+
+For $r<R$, $\Gamma_{N,r}$ has entries in $\Z[2\cos(\pi/N)]$ rather than $\Z$
+except at $(N,r)=(6,1)$ \textup{(}$q_{6,1}=x^2+x+1$\textup{)}. Indeed,
+$B$ is integral if and only if $q_{N,r}\in\Z[x]$, and the roots of $q_{N,r}$
+are $-e^{\pm i\theta_k}=e^{\mp i(\pi-\theta_k)}$ ($1\le k\le r$): if $N$ is
+odd or $4\mid N$, then $-e^{-i\theta_1}=e^{i(\pi-\theta_1)}$ is a primitive
+$N$-th root of unity whose Galois orbit contains
+$e^{2\pi i/N}=-e^{-i\theta_R}$, forcing $r=R$; if $N=2M$ with $M\ge3$ odd,
+then $-e^{-i\theta_1}=e^{i\pi(M-1)/M}$ is a primitive $M$-th root whose Galois
+orbit contains $e^{2\pi i/M}=-e^{-i\theta_{R-1}}$, forcing $r\ge R-1$, and for
+$M\ge5$ this retains $k=2$, where $-e^{-i\theta_2}=e^{2\pi i(M-2)/N}$ is a
+primitive $N$-th root and again forces $r=R$. Thus discreteness does not
+follow from integrality for $r<R$; we deduce it from
+Corollary~\ref{cor:certificates}.
+
+\emph{Discreteness in symplectic type ($N\ge3$ odd).}
+Fix $p\in\Int C_r$, set $q=Ep\in\Int EC_r$, and write $Y_j=X^j(C_r\cup EC_r)$
+for $0<j<N$. Because $c,\ph\ge0$ on $C_r$ are nonzero linear functionals (with
+$c(e)=1$ and $\ph\binom w0=\lambda_\Theta(w)>0$), they cannot vanish at an
+interior point, so $c>0$, $\ph>0$, and $h=-c-\ph<0$ on $\Int C_r$; since
+$cE=-h$ and $hE=-c$, we likewise have $c>0$ and $h<0$ on $\Int EC_r$. By
+contrast, $c,h\ge0$ on every iterate $Y_j$ ($0<j<N$), so $h\ge0$ separates
+$+Y_j$ and $c\le0$ separates $-Y_j$ from $\Int C_r\cup\Int EC_r$. Thus the
+closed set $K=\bigcup_{0<j<N}(Y_j\cup-Y_j)$ contains neither $p$ nor $q$.
+
+Consider any reduced word $\gamma\in\langle U\rangle*\langle B\rangle$
+beginning on the left with a nontrivial power of $B$. Applying the certificate
+transitions from right to left (using $U^{-k}=EU^kE$ and $EY_j=-Y_{N-j}$) shows
+that $\gamma$ sends $p$ into $K$ if its rightmost letter is a nontrivial power
+of $B$ or a positive power of $U$, and sends $q$ into $K$ if its rightmost
+letter is a negative power of $U$. Every element
+$\gamma\in\Gamma_{N,r}\setminus\langle U\rangle$ either begins with a
+nontrivial power of $B$ or acquires that form upon conjugation by $B$. If a
+sequence $(\gamma_\ell)$ in $\Gamma_{N,r}$ converges to $I$, then
+$B\gamma_\ell B^{-1}\to I$ as well; since $K$ is closed and misses $p$ and $q$,
+$\gamma_\ell$ must lie in $\langle U\rangle=\{I+ke\ph:k\in\Z\}$ for all large
+$\ell$, whence $\gamma_\ell=I$ eventually as $e\ph\ne0$.
+
+\emph{Discreteness in orthogonal type ($N\ge4$ even).}
+Fix $p\in\Int C_r^+$, write $Y_j^+=(X^+)^jC_r^+$ for $0<j<N$, and set
+$K^+=\bigcup_{0<j<N}(Y_j^+\cup-Y_j^+)$.
+By the proof of Proposition~\ref{prop:criterion}(b), the nonzero separating
+linear form $\ell_+$ satisfies $\ell_+>0$ on $\Int C_r^+$ and $\ell_+\le0$ on
+$Y_j^+$ ($0<j<N$); likewise, $c^+\ge0$ on $C_r^+$ with $c^+(e^+)=1>0$ forces
+$c^+>0$ on $\Int C_r^+$, while $c^+\le0$ on $-Y_j^+$ ($0<j<N$).
+Thus $K^+$ is closed and $p\notin K^+$. Any reduced word in
+$\langle U^+\rangle*\langle B^+\rangle$ whose first and last letters are
+nontrivial powers of $B^+$ sends $p$ into $K^+$. Every word involving $U^+$ and distinct from $U^+$ has the form
+$(B^+)^a w (B^+)^b$, where $w$ is a reduced word beginning and ending with
+$U^+$ (possibly $w=U^+$) and $a,b\in\Z/N\Z$; conjugating by $(B^+)^c$ replaces
+the outer exponents by $a+c$ and $b-c$, which are both nonzero modulo $N$
+whenever $c\not\equiv-a,b\pmod N$, so since $N\ge4$ at least one of
+$c\in\{0,1,2\}$ conjugates the word into the required form. Since the remaining elements
+$\{(B^+)^j:0\le j<N\}\cup\{U^+\}$ form a finite set, any sequence in
+$\Gamma_{N,r}$ converging to $I$ is eventually constant at $I$.
+
+\emph{Scope of the Lean proof.}
+Lean computes the split signature by a change of coordinates.
+The logarithm calculation and its particular isotropic subspace
+are part of the manuscript argument. The nonintegrality result for
+$q_{N,r}$ does not assert that every group entry lies in
+$\Z[2\cos(\pi/N)]$. The discreteness proof works at every indicated
+rank without requiring this ring assertion.
+\end{proof}
+
+\begin{propositionx}[Domination]
+  \label{prop:domination}
+  \lean{HGM.Dwork.proposition_H_domination}
+  \leanok
+For every $N\ge3$ and every $1\le r\le R$, we have $\lambda_1\ge|\lambda_i|$ on
+the cone $M^u=\Kmul M_0^u$ \textup{(}see~(4.3.2)\textup{)}
+for all $1\le i\le r$.
+\end{propositionx}
+\begin{proof}
+  \leanok
+  \uses{lem:positive-cutoffs, lem:domination-reduction}
+  
+Combine Lemma~\ref{lem:positive-cutoffs} and Lemma~\ref{lem:domination-reduction}.
+
+\emph{Lean~4:} Formally verified unconditionally in Lean~4 (\texttt{HGM.Dwork.proposition\_H\_domination}).
+\end{proof}

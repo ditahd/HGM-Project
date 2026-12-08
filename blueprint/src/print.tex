@@ -1,0 +1,24 @@
+% Printable PDF version of the HGM Blueprint (compiled via `leanblueprint pdf`)
+\documentclass[11pt,openany]{amsbook}
+
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{expl3}
+\usepackage{amssymb, amsthm, mathtools, mathrsfs}
+\usepackage{graphicx}
+\DeclareGraphicsExtensions{.pdf}
+\usepackage[unicode,colorlinks=true,linkcolor=blue,urlcolor=magenta,citecolor=blue]{hyperref}
+\usepackage[warnings-off={mathtools-colon,mathtools-overbracket}]{unicode-math}
+\usepackage{blueprint}
+
+\input{macros/common}
+\input{macros/print}
+\renewcommand{\thesection}{\thechapter.\arabic{section}}
+
+\title{Hypergeometric Monodromy Groups}
+\author{J. Maxwell Riestenberg, Diaaeldin Taha, and Anna Wienhard}
+
+\begin{document}
+\maketitle
+\tableofcontents
+\input{content}
+\end{document}

@@ -1,0 +1,64 @@
+name: Build and deploy blueprint
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "blueprint/**"
+      - "home_page/**"
+      - ".github/workflows/blueprint.yml"
+  workflow_dispatch:
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  build_blueprint:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Graphviz, TeX Live (XeLaTeX), and Python tooling
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            graphviz libgraphviz-dev pkg-config python3-venv python3-dev build-essential \
+            texlive-xetex texlive-latex-extra texlive-science texlive-fonts-recommended texlive-fonts-extra lmodern latexmk
+          python3 -m venv .venv
+          .venv/bin/pip install --upgrade pip
+          .venv/bin/pip install leanblueprint
+
+      - name: Build HTML blueprint, PDF blueprint, declaration lookup, and site
+        run: |
+          export PATH="$PWD/.venv/bin:$PATH"
+          leanblueprint web
+          python3 blueprint/scripts/build_doc_index.py
+          leanblueprint pdf
+          python3 blueprint/scripts/build_site.py
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build_blueprint
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,78 @@
+% Common environments and mathematical macros shared by web.tex and print.tex
+
+% Standard theorem environments recognized by plastexdepgraph
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{theoremx}{Theorem}
+\renewcommand{\thetheoremx}{\Alph{theoremx}}
+\newtheorem{propositionx}[theoremx]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+% Number systems and algebraic groups (outer braces for unicode-math subscript safety)
+\newcommand{\Q}{{\mathbb{Q}}}
+\newcommand{\R}{{\mathbb{R}}}
+\newcommand{\Z}{{\mathbb{Z}}}
+\newcommand{\C}{{\mathbb{C}}}
+\newcommand{\F}{{\mathbb{F}}}
+\newcommand{\PP}{{\mathbb{P}}}
+\newcommand{\HH}{{\mathbb{H}}}
+\newcommand{\Sp}{\operatorname{Sp}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\PGL}{\operatorname{PGL}}
+\newcommand{\Orth}{\operatorname{O}}
+\newcommand{\POrth}{\operatorname{PO}}
+\newcommand{\SO}{\operatorname{SO}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\End}{\operatorname{End}}
+
+% Linear algebra, convexity, and operators
+\newcommand{\Comp}{\operatorname{Comp}}
+\newcommand{\cone}{\operatorname{cone}}
+\newcommand{\Int}{\operatorname{int}}
+\newcommand{\cl}{\operatorname{cl}}
+\newcommand{\Fix}{\operatorname{Fix}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\Id}{\operatorname{id}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\spec}{\operatorname{spec}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Aut}{\operatorname{Aut}}
+
+% Part I (Monoid) objects
+\newcommand{\ph}{\varphi}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\cA}{\mathcal{A}}
+\newcommand{\cG}{\mathcal{G}}
+\newcommand{\cD}{\mathcal{D}}
+\newcommand{\cO}{\mathcal{O}}
+\newcommand{\Npos}{N_{+}}
+\newcommand{\tX}{\widetilde{X}}
+\newcommand{\tU}{\widetilde{U}}
+\newcommand{\tE}{\widetilde{E}}
+
+% Part II (Lorentzian) objects
+\newcommand{\M}{\mathcal{M}}
+\newcommand{\N}{\mathcal{N}}
+\newcommand{\Aff}{W_{\mathrm{aff}}}
+\newcommand{\LL}{\mathsf{L}}
+\newcommand{\cid}[1]{\texttt{#1}}
+
+% Part III (Dwork) objects
+\newcommand{\A}{\mathbb{A}}
+\newcommand{\Uk}{\mathsf{U}}
+\newcommand{\Dk}{\mathsf{D}}
+\newcommand{\Vk}{\mathsf{V}}
+\newcommand{\ee}{\mathbf{e}}
+\newcommand{\Kmul}{\mathcal{K}}
+\newcommand{\pd}{\partial}
+\newcommand{\Rop}{\mathcal{R}}
+\newcommand{\mat}[4]{\begin{pmatrix}#1&#2\\#3&#4\end{pmatrix}}

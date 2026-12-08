@@ -1,0 +1,21 @@
+% Macros specific to the printable (XeLaTeX) version
+% Provide no-op fallbacks for leanblueprint macros in PDF mode
+\providecommand{\lean}[1]{}
+\providecommand{\leanok}{}
+\providecommand{\uses}[1]{}
+\providecommand{\proves}[1]{}
+\providecommand{\mathlibok}{}
+\tolerance=2000
+\emergencystretch=4em
+\ExplSyntaxOn
+\RenewDocumentCommand{\texttt}{m}{%
+  \begingroup
+  \small\ttfamily
+  \tl_set:Nn \l_tmpa_tl { #1 }%
+  \tl_replace_all:Nnn \l_tmpa_tl { \_ } { \_\discretionary{}{}{} }%
+  \tl_replace_all:Nnn \l_tmpa_tl { . } { .\discretionary{}{}{} }%
+  \tl_replace_all:Nnn \l_tmpa_tl { / } { /\discretionary{}{}{} }%
+  \tl_use:N \l_tmpa_tl
+  \endgroup
+}
+\ExplSyntaxOff

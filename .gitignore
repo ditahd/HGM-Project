@@ -1,0 +1,57 @@
+# Lean / Lake dependencies, build products, and compiler caches.
+.lake/
+.lake.old/
+lake-packages/
+lean_packages/
+*.olean
+*.olean.private
+*.olean.server
+*.ilean
+*.trace
+
+# Machine-local agent configuration and editor state.
+/.codex/
+.idea/
+.vscode/
+
+# Local Python environments and caches.
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Local credentials; sanitized examples may be committed.
+.env
+.env.*
+!.env.example
+!.env.template
+
+# Scratch work, ad hoc audit drivers, and temporary scripts.
+/scratch/
+/tmp/
+/.local/
+/*Audit.lean
+*.log
+*.tmp
+*.temp
+*.bak
+*.orig
+*.rej
+*~
+.*.swp
+.*.swo
+
+# Operating-system metadata.
+.DS_Store
+._*
+Thumbs.db
+Desktop.ini
+
+# Generated leanblueprint outputs (rebuilt via `leanblueprint web` / `leanblueprint pdf`).
+blueprint/web/
+blueprint/print/
+blueprint/src/web.paux
+_site/

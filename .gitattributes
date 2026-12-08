@@ -1,0 +1,18 @@
+# Normalize source files to LF on every machine.
+* text=auto eol=lf
+
+*.lean text
+*.toml text
+*.json text
+*.py text
+*.sh text
+*.md text
+*.tex text
+
+# Binary documents and figures must not undergo text conversion.
+*.pdf binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary

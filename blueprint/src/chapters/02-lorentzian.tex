@@ -1,0 +1,2337 @@
+\chapter{Lorentzian Hypergeometric Monodromy Groups}
+\label{part:lorentzian}
+
+\section{The polynomial model, transfer function, and complete classification}
+\label{sec:polynomial-model}
+
+In the normalized companion model, $f,g\in\R[x]$ are coprime and
+monic of the same odd degree $n\ge3$, with all roots on the unit
+circle, $f(1)=g(-1)=0$ and $g(1)>0$. Write
+$f=(x-1)^{\kappa_1}p$ and $g=(x+1)^{\kappa_2}q$, where $p,q$ are
+reciprocal and avoid $\pm1$. On $V=\R[x]_{<n}$ put
+\[
+ \begin{gathered}
+ A=\Comp(f),\quad B=\Comp(g),\quad X=-B,\quad U=AB^{-1},\quad J=-U,\\
+ e=\frac{g-f}{g(1)},\qquad \mu(z)=g(1)z(0).
+ \end{gathered}
+\]
+Write $\Gamma(f,g)=\langle A,B\rangle$, $W(t)=-f(-t)/g(-t)$ and
+$\delta=\tr A-\tr B$. Statements starting from arbitrary polynomial
+pairs or subgroups specify their own hypotheses.
+
+\begin{proposition}
+  \label{prop:polynomial-form}
+  \lean{HGM.Lorentzian.orthogonalForm_e_X_pow, HGM.Lorentzian.orthogonalForm_unique, HGM.Lorentzian.RationalRealizationAndEichler.orthogonalForm_unique_of_A_U, HGM.Triple.model_cyclic_A_B, HGM.Triple.model_cyclic_X, HGM.Triple.orthogonalForm_e_left, HGM.Triple.orthogonalForm_e_e, HGM.Lorentzian.orthogonalForm_symm, HGM.Lorentzian.orthogonalForm_nondegenerate, HGM.RankOneSystem.orthogonalForm_A, HGM.Lorentzian.integral_core_of_integral_spectra, HGM.Triple.orthogonalForm_rational, HGM.Core.CompanionEichlerRank.paperSeed_coordinates, HGM.Core.CompanionEichlerRank.paperForm_seed}
+  \leanok
+The vector $e$ is cyclic for both $A$ and $X$. There is a unique
+$A$-invariant symmetric bilinear form $Q$ on $V$ satisfying
+$Q(e,z)=\mu(z)$. It is nondegenerate, preserved by $A,B,X,U,J$, satisfies
+$Q(e,e)=2$, and is rational on $\Q[x]_{<n}$ whenever $f,g\in\Z[x]$.
+\end{proposition}
+\begin{proof}
+  \leanok
+  \uses{prop:form, lem:poly-identities}
+  
+Modulo $g$, the vector $e$ represents $-f/g(1)$, which is a unit by
+coprimality; thus $e$ is cyclic for $B$ and $X$, and symmetrically for $A$.
+The involution $\iota z=x^nz(1/x)-z(0)f$ on $V$ satisfies
+$\iota A\iota=A^{-1}$, $\iota e=e$, and $\mu\iota=\mu$, giving
+$\mu(A^{-k}e)=\mu(A^ke)$. Hence
+$Q(\sum_ia_iA^ie,\sum_jb_jA^je)=\sum_{i,j}a_ib_j\mu(A^{j-i}e)$
+defines a symmetric $A$-invariant form with $Q(e,z)=\mu(z)$, unique by
+cyclicity. By~(3.1.2) and $Q(e,e)=2$, $U$ preserves
+$Q$, hence so do $J=-U$, $B=UA$, and $X=-B$. Any nonzero radical would be
+$A$-invariant and annihilated by $\mu$, making $A=B$ on it and contradicting
+$\gcd(f,g)=1$. For integral $f,g$, the basis $\{A^ke\}_{k=0}^{n-1}$ lies in
+$\Q[x]_{<n}$ and the pairings $\mu(A^ke)$ are rational.
+
+\emph{Lean coverage.}
+In coefficient coordinates multiplication by $-g(1)$ sends the paper
+seed $(g-f)/g(1)$ to the model seed $f-g$ and commutes with both
+companions. The pullback of the model form by this map is $g(1)^2$
+times that form. This normalization gives the pairings above. The integrality of the core polynomial coefficients gives rationality of the form in
+rational model coordinates.
+\end{proof}
+
+\begin{lemma}[Rational realization]
+  \label{lem:rational-realization}
+  \lean{HGM.Lorentzian.realizationMap, HGM.Lorentzian.realizationMap_isometry, HGM.Lorentzian.RationalRealizationAndEichler.rationalRealizationEquiv, HGM.Lorentzian.RationalRealizationAndEichler.rationalRealizationMap_isometry, HGM.Lorentzian.RationalRealizationAndEichler.rationalRealizationMap_X, HGM.Lorentzian.RationalRealizationAndEichler.rationalRealizationMap_U, HGM.Lorentzian.RationalRealizationAndEichler.rationalRealizationMap_A, HGM.Lorentzian.RationalRealizationAndEichler.rationalRealizationMap_B}
+  \leanok
+Let $(V',Q')$ be an $n$-dimensional rational quadratic space, let
+$X'\in\Orth(Q')$, and let $e'\in V'$ be cyclic for $X'$ with $Q'(e',e')=2$.
+Set $J'=e'Q'(e',\cdot)-I$, $A'=J'X'$, and $B'=-X'$. If $X'$ has
+characteristic polynomial $F_X(x)=-g(-x)$ and
+$1+W(t)=\sum_{k\ge0}Q'(e',(X')^ke')t^k$ for a coprime integral pair $(f,g)$
+as above, then $X^ke\mapsto(X')^ke'$ \textup{(}$0\le k<n$\textup{)} is a
+rational isometry $(\Q[x]_{<n},Q)\xrightarrow{\sim}(V',Q')$ intertwining
+$(A,B,X,J)$ with $(A',B',X',J')$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{prop:polynomial-form, lem:realization-uniqueness}
+  
+Cyclicity makes $\{X^ke\}_{k=0}^{n-1}$ and $\{(X')^ke'\}_{k=0}^{n-1}$
+rational bases. Equal characteristic polynomials intertwine $X$ with $X'$;
+equal moment series equate the Gram matrices, yielding an isometry, which
+automatically intertwines $J=eQ(e,\cdot)-I$ with $J'$ and $A=JX$ with $A'$.
+
+\emph{Lean coverage.}
+The rational equivalence preserves the form and intertwines $X,U,A,B$.
+Intertwining $J$ follows from $J=-U$. The characteristic polynomial
+hypothesis supplies the required annihilation by Cayley--Hamilton.
+\end{proof}
+
+\begin{proposition}[Zariski density]
+  \label{lor:prop:density}
+  \lean{HGM.Lorentzian.zariski_dense_of_abs_delta_gt_two, HGM.Lorentzian.GeneralObstructions.zariski_dense_of_spanning_timelike_reflections}
+  \leanok
+Let $Q$ be a nondegenerate rational Lorentzian form of signature $(1,n-1)$
+on $V$ \textup{(}$n\ge3$\textup{)}, and let $\Gamma\le\Orth(Q)(\Q)$.
+\begin{enumerate}
+\item If $\Gamma=\Gamma(f,g)$ satisfies $|\delta|>2$, then $\Gamma$ is
+Zariski dense in $\Orth(Q)$.
+\item More generally, if $\Gamma$ contains reflections $\rho_{v_1},\dots,\rho_{v_n}$
+in timelike vectors $v_1,\dots,v_n$ spanning $V$, then $\Gamma$ is Zariski
+dense in $\Orth(Q)$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+  \leanok
+  \uses{prop:density}
+  
+For any pair of linearly independent timelike vectors $u,v$ with
+$Q(u,v)^2>Q(u,u)Q(v,v)$, the plane $\Pi=\Span(u,v)$ has signature $(1,1)$
+and $\rho_u\rho_v$ acts trivially on $\Pi^\perp$ and with determinant~$1$
+and trace $4Q(u,v)^2/(Q(u,u)Q(v,v))-2>2$ on $\Pi$. The Zariski closure of
+$\langle\rho_u\rho_v\rangle$ is the corresponding $1$-dimensional special
+orthogonal torus, whose Lie algebra is spanned by the wedge operator
+$(u\wedge v)(z)=Q(v,z)u-Q(u,z)v$. In~\textup{(b)}, reverse Cauchy--Schwarz
+supplies $Q(v_i,v_j)^2>Q(v_i,v_i)Q(v_j,v_j)$ for all $i\ne j$, so the
+$v_i\wedge v_j$ span $\mathfrak{so}(Q)$. In~\textup{(a)}, put $v_i=X^ie$
+($0\le i<n$) and $U_i=B^iUB^{-i}=\rho_{v_i}\in\Gamma$. Since
+$Q(v_i,v_{i+1})^2=\delta^2>4=Q(v_i,v_i)Q(v_{i+1},v_{i+1})$, the Lie algebra
+of the Zariski closure contains $v_i\wedge v_{i+1}$ for all $i$; the
+bracket identity
+\[
+ [u\wedge v,v\wedge w]
+ =Q(v,v)\,u\wedge w-Q(u,v)\,v\wedge w-Q(v,w)\,u\wedge v
+\]
+and $Q(v_i,v_i)=2$ produce every $v_i\wedge v_j$ by induction, again
+spanning $\mathfrak{so}(Q)$. In either case the closure contains $\SO(Q)$,
+and a determinant-$(-1)$ reflection gives all of $\Orth(Q)$.
+
+\emph{Lean~4:} Both parts are verified unconditionally in Lean~4: part~\textup{(a)} in \texttt{HGM.Lorentzian.zariski\_dense\_of\_abs\_delta\_gt\_two} and the full general part~\textup{(b)} for arbitrary subgroups containing $n$ spanning timelike reflections in \texttt{HGM.Lorentzian.GeneralObstructions.zariski\_dense\_of\_spanning\_timelike\_reflections}.
+\end{proof}
+
+\begin{lemma}[Free-product thinness obstruction]
+  \label{lem:free-product-thin}
+  \lean{HGM.Lorentzian.thin_of_projective_free_product, HGM.Lorentzian.thin_of_rational_isometry_index_eq_zero, HGM.Lorentzian.GeneralObstructions.free_product_thinness_obstruction, HGM.Lorentzian.GeneralObstructions.lorentzian_free_product_thinness_obstruction}
+  \leanok
+Let $n\ge5$, let $Q$ be rational and Lorentzian, and let an integral
+Zariski-dense subgroup $\Gamma\le\Orth(Q)(\Z)$ have projective image
+$\Z/2\Z*\Z$ or $\Z/2\Z*\Z/M\Z$ with $M\ge3$. Then $\Gamma$ is thin.
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{def:pingpong-table, prop:ambient-obstructions}
+  
+By Meyer's theorem~[Se, Ch.~IV, \S3.2, Cor.~2], $Q$ admits a nonzero
+rational isotropic vector $u$. Pick a rational isotropic $v$ with
+$Q(u,v)=1$ and set $E=\langle u,v\rangle^\perp$. For $a\in E$, the Eichler
+transformations
+\[
+ T_a(z)=z+Q(z,u)a-Q(z,a)u-\tfrac12Q(a,a)Q(z,u)u
+\]
+preserve $Q$ and satisfy $T_aT_b=T_{a+b}$. Clearing denominators on a full
+lattice in $E$ produces a subgroup $\Z^{n-2}\le\Orth(Q)(\Z)$, hence a
+$\Z^2$ inside every finite-index subgroup of $\Orth(Q)(\Z)$. Since the
+scalar kernel lies in $\{\pm I\}$, such a $\Z^2$ would inject into
+$\bar\Gamma$, impossible in $\Z/2\Z*\Z$ or $\Z/2\Z*\Z/M\Z$ by their
+actions on the Bass--Serre tree~[Se2].
+
+\emph{Lean~4:} Verified unconditionally in full generality for an arbitrary integral subgroup $\Gamma\le\Orth(Q)(\Z)$ on any $n$-dimensional rational Lorentzian space ($n\ge5$) in \texttt{HGM.Lorentzian.GeneralObstructions.lorentzian\_free\_product\_thinness\_obstruction} (via Meyer's theorem, integral Eichler transvections, and Bass--Serre free-product $\Z^2$-obstruction).
+\end{proof}
+
+\begin{theorem}[Exhaustive classification, primitivity, and equivalence]
+  \label{thm:classification}
+  \lean{HGM.Lorentzian.ClassificationBridge.classify_lorentzian, HGM.Lorentzian.McKeeSmyth.mcKeeSmythExhaustive_proved, HGM.Lorentzian.lorentzian_complex_pair_primitive, HGM.Lorentzian.scalar_shift_rigidity, HGM.Lorentzian.ClassificationConverse.classify_lorentzian_converse, HGM.Lorentzian.ClassificationConverse.classify_lorentzian_iff, HGM.Lorentzian.ClassificationConverse.raw_companion_realizesOrigin_thin, HGM.Lorentzian.RationalRealizationAndEichler.manuscriptLorentzian_dual_iff, HGM.Lorentzian.theorem_D_raw_integral_companions, HGM.Lorentzian.exists_integral_lorentzian_triple_of_literal_companions, HGM.Lorentzian.exists_triple_of_oriented_endpoints, HGM.Triple.model_irreducible_complex}
+  \leanok
+Let $(f,g)$ be a coprime pair of monic integral products of cyclotomic
+polynomials of equal degree $n\ge5$.
+\begin{enumerate}
+\item $\Gamma(f,g)$ preserves a nondegenerate real Lorentzian symmetric
+form if and only if $n$ is odd and, up to interchange of $f$ and $g$ and
+simultaneous monic sign change $(f(x),g(x))\mapsto(-f(-x),-g(-x))$,
+$(f,g)$ is produced by the finite-core
+construction~(3.1.8)--(3.1.10).
+\item Every such group $\Gamma(f,g)$ is irreducible and primitive
+\textup{(}for all odd $n\ge3$\textup{)}.
+\item If a common scalar $\lambda\in\C^\times$ shifts the roots of one
+integral Lorentzian pair $(f,g)$ onto those of another, then
+$\lambda=\pm1$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{thm:bh-signature, lem:signature, prop:lorentz}
+  
+\textup{(a)} Suppose $\Gamma(f,g)$ preserves a real Lorentzian form $Q$.
+Every real Lorentz isometry with spectrum on the unit circle has an
+eigenvalue $\pm1$: replacing it by its negative if necessary so that it
+preserves a nappe of the light cone, Brouwer's fixed-point theorem on the
+compact projective ball produces a fixed ray in the closed future cone with
+positive real eigenvalue, necessarily $1$. Thus both $f$ and $g$ have a root
+in $\{\pm1\}$, and since $\gcd(f,g)=1$, the eigenvalues $1$ and $-1$ lie in
+distinct polynomials. On the other hand, $U=AB^{-1}$ is an orthogonal
+reflection, so $\det(AB^{-1})=-1$. Because nonreal unit-circle roots occur in
+conjugate pairs of product~$1$, the determinant of a real companion matrix with
+unit-circle spectrum is $(-1)^{m_{-1}}$, where $m_{-1}$ is the multiplicity of
+$-1$ as a root. Hence $\det(AB^{-1})=-1$ forces the multiplicity $b$ of $-1$ in
+whichever polynomial contains it to be odd; by coprimality, the other
+polynomial avoids $-1$ and must therefore contain $1$. Exchanging $f$ and $g$ if needed, we have
+$f=(x-1)^a p$ and $g=(x+1)^b q$, where $p,q$ avoid $\pm1$, their roots
+occur in nonreal conjugate pairs (so $\deg p,\deg q$ are even), and $b$ is
+odd. Consequently $n=\deg g=b+\deg q$ is odd, and hence $a=n-\deg p$ is
+also odd.
+
+Now apply Beukers--Heckman's signature formula~[BH, Theorem~4.5]
+(which requires only cross-coprimality $\gcd(f,g)=1$ and allows repeated
+roots within each polynomial, ordered with weak inequalities on $[0,1)$).
+In the Lorentzian case, the sign sequence has exactly one minority sign.
+The $a$ signs attached to the root $1$ alternate, whereas conjugate
+non-endpoint roots of $p$ carry equal signs; hence $a\in\{1,3\}$. Write
+$r=\deg p/2$ and list the positive angles of $p$ in $(0,\pi)$ with
+multiplicity. Let $\eta_0$ be the count of $q$-angles before the first
+$p$-angle, $\eta_i$ ($1\le i<r$) the count between the $i$th and
+$(i+1)$st $p$-angles, and $\eta_r$ the count after the last. The parity of
+each sign in~[BH, Theorem~4.5] forces
+\[
+ \eta_0=\frac{a-1}{2}+2y_0,\qquad
+ \eta_i=1+2y_i\quad(1\le i<r),\qquad y_i\in\Z_{\ge0}.
+\]
+A repeated non-endpoint root of $p$ would force an intervening $\eta_i=0$,
+impossible since $\eta_i\ge1$; thus $p$ is squarefree. Summing the counts
+against $\deg q/2=(n-b)/2=r+(a-b)/2$ gives
+\[
+ \frac{3-b}{2}=2\sum_{i=0}^{r-1}y_i+\eta_r.
+\]
+Since $b\ge1$ is odd and $y_i,\eta_r\ge0$, we obtain $b\in\{1,3\}$,
+$y_0=\cdots=y_{r-1}=0$, and $\eta_r=(3-b)/2$. If $q$ had a repeated root,
+either two $q$-angles would fall into the same gap (contradicting
+$\eta_i\le1$ for $1\le i<r$ and $\eta_0,\eta_r\le1$) or $\eta_0\ge2$
+(impossible since $(a-1)/2\le1$); thus $q$ is also squarefree. (If $p=1$,
+then $r=0$ and $\deg q=a-b\le2$, forcing $n\le3$, excluded by $n\ge5$.)
+
+For the four possible endpoint multiplicities $(a,b)\in\{1,3\}^2$, define
+$(P_0,Q_0)$ by the inverse operations
+\[
+\begin{array}{c|c|c|c}
+(a,b) & P_0(x) & Q_0(x) & M=\deg P_0 \\\hline
+(1,1) & (x+1)f/(x-1) & (x-1)g/(x+1) & n \\
+(1,3) & f/(x-1) & (x-1)g/(x+1)^2 & n-1 \\
+(3,1) & g/(x+1) & (x+1)f/(x-1)^2 & n-1 \\
+(3,3) & g/(x+1)^2 & f/(x-1)^2 & n-2.
+\end{array}
+\]
+The angle counts $\eta_0=(a-1)/2$, $\eta_i=1$ ($1\le i<r$), and
+$\eta_r=(3-b)/2$ mean precisely that $(P_0,Q_0)$ is a coprime, squarefree,
+strictly interlacing cyclotomic pair with $Q_0(1)=0$. Factoring out the
+maximal $\ell\ge1$ such that $P_0(x)=P(x^\ell)$ and $Q_0(x)=Q(x^\ell)$
+yields a primitive interlacing pair $(P,Q)$, which by McKee--Smyth's
+theorem~[MS13, Theorem~1.1] lies in~(3.1.9) or
+Appendix~A up to the pre-dilation sign~(3.1.8).
+Conversely, reversing the table preserves the angle counts and therefore
+produces a Lorentzian form by~[BH, Theorem~4.5].
+
+\smallskip
+\textup{(b)} Irreducibility is immediate from cyclicity and observability:
+if $W\subset\C^n$ is a nonzero $(A,B)$-invariant subspace, then either
+$\mu(W)=0$ (making $A=B$ on $W$ and yielding a common eigenvector, contrary
+to $\gcd(f,g)=1$) or $e\in(A-B)W\subset W$ (so $W=\C^n$ by cyclicity).
+
+Suppose for contradiction that $\Gamma(f,g)$ permutes a nontrivial direct
+sum decomposition $\C^n=\bigoplus_{i=1}^k W_i$ ($k\ge2$) into blocks of
+common complex dimension $d=n/k$. Equip $\C^n$ with the invariant Hermitian
+extension $H$ of $Q$ (signature $(1,n-1)$). If $d\ge2$, the rank-one
+reflection $U$ cannot move any block $W_i$ (otherwise $U-I$ would be
+injective on $W_i$, contradicting $\rank(U-I)=1$); hence its exceptional
+line $\C e$ lies in one block $W_1$ and is $H$-orthogonal to every other
+block. Since $\Gamma$ is irreducible, the $\Gamma$-orbit of $\C e$ spans
+$\C^n$, so the blocks are pairwise $H$-orthogonal. Transitivity of the
+block action gives all blocks the same Hermitian signature, contradicting
+positive index~$1$. If $d=1$, the finite-index diagonal normal subgroup
+$K\triangleleft\Gamma$ is abelian. If every eigenvalue of $K$ had modulus
+$1$, then $\overline{K}$ would be compact; since $[\Gamma:K]<\infty$,
+$\overline{\Gamma}$ would itself be compact and preserve a
+$\Gamma$-invariant positive-definite Hermitian form, relative to which the
+$1$-dimensional positive eigenspace for $H$ would be $\Gamma$-invariant,
+contradicting irreducibility (for $n\ge3$). Otherwise
+$K$ contains a hyperbolic Lorentz isometry; all commuting elements preserve
+its unique pair of isotropic eigenlines, so normality makes $\Gamma$
+preserve their $2$-dimensional span, contradicting irreducibility since
+$n\ge3$.
+
+\smallskip
+\textup{(c)} If $(f(\lambda x),g(\lambda x))$ has real unit-circle
+spectra, complex conjugation implies that multiplication by $\lambda^2$
+preserves the root multisets of both $f$ and $g$. If $\lambda^2\ne1$, then
+$\lambda^2$ is a primitive $k$th root of unity ($k>1$), forcing both $f$ and
+$g$ to be polynomials in $x^k$, so the companion group permutes the $k$
+coordinate residue subspaces modulo $k$, contradicting primitivity
+in~\textup{(b)}. Hence $\lambda=\pm1$.
+
+\emph{Lean coverage.}
+This is a classification of a supplied pair. The forward implication
+starts with the two integral companion matrices and their common Lorentzian
+form, which is identified up to nonzero scale. For the converse, the
+surgery identities orient the given coprime spectra at $1$ and $-1$.
+The classification equivalence applies to the resulting triple, and
+duality supplies the other orientation. Complex irreducibility and
+primitivity also apply in degree three. Constructing a coprime pair
+realizing each admissible origin is a separate existence question.
+\end{proof}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.92\linewidth]{figures/07-surgeries}
+  \caption{The four endpoint surgeries of Theorem~\ref{thm:classification} on the unit circle, illustrated by the odd-$M$ seed $\cA(3,1)$ ($P_0=\Phi_2\Phi_4$, $Q_0=\Phi_1\Phi_3$) and the even-$M$ seed $\cD(4,1)$ ($P_0=\Phi_8$, $Q_0=\Phi_1\Phi_2\Phi_6$). Filled red dots mark roots of $f$ and open blue dots mark roots of $g$; the non-endpoint roots remain strictly interlacing separately on each open semicircle while $(\kappa_1,\kappa_2)\in\{1,3\}^2$ controls whether the first and last open-arc roots belong to $f$ or $g$.}
+  \label{fig:endpoint-surgeries}
+\end{figure}
+
+\begin{proposition}[An infinite family from sporadic seed A]
+  \label{prop:omitted-family}
+  \lean{HGM.Lorentzian.SeedARealization.seedAOrigin, HGM.Lorentzian.SeedARealization.seed_A_family_realization, HGM.Lorentzian.Classification.seed_A_family_classification, HGM.Lorentzian.Classification.seedA_surgery_f, HGM.Lorentzian.Classification.seedA_g_deg_and_trace, HGM.Lorentzian.scalar_shift_rigidity}
+  \leanok
+For every integer $\ell\ge1$ and $\epsilon\in\{\pm1\}$, the pair
+\[
+ f_{\ell,\epsilon}(x)=\frac{(x-1)^2(x^{2\ell}-1)(x^{2\ell}+\epsilon x^\ell+1)}{x+1},
+ \qquad
+ g_\ell(x)=(x+1)(x^{4\ell}-x^{2\ell}+1)
+\]
+of odd degree $n=4\ell+1$ arises from sporadic seed~\textup{A}
+\textup{(}$P=\Phi_{12}$, $Q=\Phi_1\Phi_2\Phi_3$ and its sign variant\textup{)}
+by dilation $x\mapsto x^\ell$ and the second surgery
+of~(3.1.10). The two signs $\epsilon=\pm1$ are
+inequivalent, and neither occurs in Table~1 under
+interchange or scalar shift.
+\end{proposition}
+\begin{proof}
+  \leanok
+  \uses{thm:classification}
+  
+The generator $B=\Comp(g_\ell)$ has finite projective order $12\ell$
+(the ratio of its roots $-1$ and $e^{2\pi i/(12\ell)}$ has order $12\ell$
+since $\gcd(6\ell+1,12\ell)=1$), while $A=\Comp(f_{\ell,\epsilon})$ has a
+size-$3$ Jordan block at $1$ and infinite projective order. This excludes
+$\M_1,\N_1$ (both generators finite) and $\M_3,\N_4$ (both infinite). In
+$\M_2$, the finite order divides $2(n-1)=8\ell$; in $\N_2$ and $\N_3$, it
+divides $\operatorname{lcm}(2,4\ell+s)$ for a positive divisor $s\mid4\ell$.
+Divisibility by $12\ell$ would force $4\ell+s=6\ell$, which is even and
+gives $\operatorname{lcm}(2,6\ell)=6\ell$, a contradiction. Finally,
+$\tr(\Comp(g_\ell))=-1\ne0$ forces any scalar shift identifying the spectra
+to be $+1$, separating $\epsilon=+1$ from $\epsilon=-1$.
+
+\emph{Lean~4:} Verified unconditionally in \texttt{HGM.Lorentzian.SeedARealization.seed\_A\_family\_realization}, which constructs the explicit integral Lorentzian triple realizing $(f_{\ell,\epsilon},g_\ell)$ from sporadic seed~A for every $\ell\ge1$ and $\epsilon\in\{\pm1\}$, proves sign inequivalence, and rules out all seven Table~1 families under interchange and scalar shift.
+\end{proof}
+
+\section{Universal ADE realization and uniform thinness for \texorpdfstring{$n\ge11$}{n >= 11}}
+\label{sec:ade}
+
+\begin{proposition}[Universal ADE root lattice]
+  \label{prop:ade-lattice}
+  \lean{HGM.Lorentzian.RationalCore.universal_ade_decomposition, HGM.Lorentzian.RationalCore.Model, HGM.Lorentzian.RationalCore.LatticeProperties, HGM.Lorentzian.RationalCore.core_moment_resolvent, HGM.Lorentzian.RationalCore.ADEDecomposition, HGM.Lorentzian.RationalCore.CartanSum, HGM.Lorentzian.RationalCore.origin_cartan_sum, HGM.Lorentzian.seed_ade_cartan}
+  \leanok
+Let $S_0,S_1$ be the companions of the degree-$M$ interlacing
+pair $(P_0,Q_0)$ from Theorem~\ref{thm:classification}, in either
+order. Put $C:=S_1S_0^{-1}$ and fix a nonzero rational vector
+$a\in\operatorname{im}(I-C)\subset E=\Q^M$. Then $E$ admits a unique
+$(S_0,S_1)$-invariant positive-definite rational inner product
+$\langle\cdot,\cdot\rangle$ such that $\langle a,a\rangle=2$, and for this
+inner product $C=I-a\langle a,\cdot\rangle$. Setting $R:=-S_0\in\Orth(E)$, the
+orbit lattice
+\[
+ \Lambda:=\sum_{k\in\Z}\Z R^ka\subset E
+\]
+is a full positive-definite even integral lattice generated by norm-$2$
+vectors, hence an orthogonal direct sum of simply-laced root lattices of
+type $A,D,E$, and both $R$ and $-I$ normalize its root system.
+\end{proposition}
+\begin{proof}
+  \leanok
+  \uses{prop:polynomial-form, lem:rational-realization}
+  
+Because $(P_0,Q_0)$ strictly interlaces, Beukers--Heckman's signature
+theorem~[BH, Theorem~4.5] supplies a positive-definite rational
+invariant inner product on $E$, unique up to positive scaling. Since
+$C=S_1S_0^{-1}$ is an orthogonal reflection, its exceptional line is
+$\operatorname{im}(I-C)$. For the fixed nonzero rational vector $a$ on this
+line, rescaling the form by the unique positive rational factor making
+$\langle a,a\rangle=2$ yields $C=I-a\langle a,\cdot\rangle$, establishing the
+normalized existence and uniqueness assertions. Coprimality makes
+$a$ cyclic for $S_0$, hence for $R=-S_0$. By the rank-one matrix
+determinant lemma,
+\[
+ 1+F_0(t)=1+\frac{\det(I+tS_1)}{\det(I+tS_0)}
+ =2+t\langle a,R(I-tR)^{-1}a\rangle
+ =\sum_{k\ge0}\langle a,R^ka\rangle t^k.
+\]
+Both $\det(I+tS_0)$ and $\det(I+tS_1)$ are integral polynomials with
+constant term~$1$, so every coefficient $\langle a,R^ka\rangle$ is an
+integer. Because $R$ has finite order and $a$ is cyclic, $\Lambda$ is a
+full even integral lattice generated by vectors of squared norm~$2$. The
+norm-$2$ vectors of $\Lambda$ form a simply-laced crystallographic
+root system. They span $\Lambda$ over $\Z$ because they include
+the generating orbit. Thus $\Lambda$ splits orthogonally into $A,D,E$
+root lattices. Both $R$ and $-I$ preserve the full root system.
+
+\emph{Lean proof.}
+The first $M$ orbit vectors form an integral basis of $\Lambda$.
+To identify its Gram matrix, Lean writes the interlacing pair as
+a dilation of a primitive pair and applies the McKee--Smyth
+classification. Orbit indices in distinct residue classes modulo
+the dilation are orthogonal. In each class an integral change of
+basis gives the Cartan matrix of the primitive seed, including
+$E_6,E_7,E_8$ for the exceptional seeds. The resulting isometry
+is onto and identifies the full sets of norm-two vectors. This
+argument works for either order and any prescribed $a$ on the
+exceptional line other than zero.
+\end{proof}
+
+\begin{theorem}[Universal ADE realization and Coxeter containment]
+  \label{thm:universal-ade}
+  \lean{HGM.Lorentzian.RationalCore.universal_ade_realization, HGM.Lorentzian.RationalCore.UniversalConclusion, HGM.Lorentzian.RationalCore.realization_of_interlacing, HGM.Lorentzian.RationalCore.realization_of_lorentzian, HGM.Lorentzian.RationalCore.realization_of_raw_integral_companions, HGM.Lorentzian.RationalCore.Model.coreSeries_eq_det, HGM.Lorentzian.RationalCore.OrbitShape.series, HGM.Lorentzian.RationalCore.Ambient.PaperRealization, HGM.Lorentzian.RationalCore.OrbitShape, HGM.Lorentzian.RationalCore.section_conclusion, HGM.Lorentzian.RationalCore.SectionConclusion, HGM.Lorentzian.HalfSpace.upperDistance_speed, HGM.Lorentzian.RationalCore.Model.delta_normal, HGM.Lorentzian.RationalCore.Model.delta_finiteIndex, HGM.Lorentzian.RationalCore.Model.signedDelta_discrete, HGM.Lorentzian.RationalCore.Model.companion_ambient_embedding, HGM.Lorentzian.RationalCore.Model.CompanionEmbedding, HGM.Lorentzian.RationalCore.Model.faithful_on_orbit, HGM.Lorentzian.projective_companion_closure}
+  \leanok
+Let $(f,g)$ be an oriented pair of odd degree $n\ge5$ obtained by
+one of the four surgeries on the interlacing core in
+Theorem~\ref{thm:classification}. Take $S_0=\Comp(P_0)$ when
+$1$ is a triple root of $f$ and $S_0=\Comp(Q_0)$ when it is simple.
+Extend the core to $E_{\R}$ and set $\beta=(I+R)a$.
+On $\widehat V=\R\oplus E_{\R}\oplus\R$ take the form with
+$\widehat Q((s,u,t),(s,u,t))=st-\|u\|^2$ and set $e=(2,0,1)$.
+The signed operators are
+\[
+ X(s,u,t)=(s+2\langle\beta,Ru\rangle+\|\beta\|^2t,\ Ru+t\beta,\ t),
+ \qquad J(s,u,t)=(2t,-u,s/2).
+\]
+In upper half-space, $X(y,h)=(Ry+\beta,h)$ and $J=ZS_{\sqrt2}$,
+where $Z(y,h)=(-y,h)$ and $S_{\sqrt2}$ inverts in the hemisphere
+$\|y\|^2+h^2=2$. Write $W_{\mathrm{aff}}(\Lambda)$ for the affine Weyl
+group and put
+\[
+ \Delta=\langle W_{\mathrm{aff}}(\Lambda),S_{\sqrt2}\rangle,\qquad
+ \Delta'=\langle\Delta,R,Z\rangle.
+\]
+Set $\mathcal L(t)=(1+t)/(1-t)$ and $\beta_k=\sum_{i=0}^{k-1}R^i\beta$
+for $k\ge0$. Let $V=\Span\{X^ke:k\in\Z\}\subset\widehat V$ and
+$S=\Span\{R^k\beta:k\in\Z\}\subset E_{\R}$.
+\begin{enumerate}
+\item[(a)] The moment series $1+W_{\mathrm{amb}}(t)=\sum_{k\ge0}\widehat Q(e,X^ke)t^k$
+equals $1+\mathcal L(t)^2F_0(t)=1+W(t)$. Consequently $(V,\widehat Q|_V,X|_V,J|_V)$
+is rationally isometric to the $n$-dimensional companion space
+with the signed operators $-B,-U$, and $\delta=\widehat Q(e,Xe)=2+\|\beta\|^2/2>2$.
+\item[(b)] \textup{(Finite-order case: $1\notin\spec(R)$.)} Putting
+$z_0=(I-R)^{-1}\beta\in S$, we have $z_0\ne0$, $\dim S=n-1$,
+\[
+ V=\{(s,u,t):u\in S,\ s=2t+2\langle z_0,u\rangle\},
+\]
+and the invariant hyperbolic subspace $\mathcal H\subset\HH(E)$ is the
+shifted hemisphere $\{(y,h):y\in S,\ \|y\|^2+h^2-2\langle z_0,y\rangle=2\}$.
+\item[(c)] \textup{(Unipotent case: $1\in\spec(R)$.)} We have $\dim S=n-2$,
+$V=\R\oplus S\oplus\R$, and $\mathcal H=S\times\R_{>0}$ is a vertical
+hyperbolic subspace.
+\end{enumerate}
+In particular, $\Gamma(f,g)$ is Zariski dense in $\Orth(Q)$ for every odd
+$n\ge5$. In the ambient space $\langle X,J\rangle\le\Delta'$, and
+the assignment $A\mapsto JX$, $B\mapsto-X$ on all of $\widehat V$
+gives an isomorphism
+\[
+ \Gamma(f,g)\simeq \langle JX,-X\rangle\le\langle\Delta',-I\rangle.
+\]
+It induces an embedding $\bar\Gamma(f,g)\hookrightarrow\bar\Delta'$
+with image generated by $\bar X$ and $\bar J$.
+The group $\Delta$ is normal of finite index in $\Delta'$, and the
+signed extension is discrete.
+The subspace $T:=S\cap z_0^\perp$ in~\textup{(b)} or $T:=S$
+in~\textup{(c)} always has dimension $n-2$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{prop:ade-lattice, lem:rational-realization, lor:prop:density}
+  
+\textup{(a)} Put $c_k=\langle a,R^ka\rangle$, $C_a(t)=\sum_{k\ge0}c_kt^k=1+F_0(t)$,
+and $C_\beta(t)=\sum_{k\ge0}\langle\beta,R^k\beta\rangle t^k$. By
+orthogonality of $R$ and $c_0=2$,
+\[
+ tC_\beta(t)=(1+t)^2C_a(t)-2+c_1t,\qquad \frac{\|\beta\|^2}{2}=2+c_1.
+\]
+Write $q_k=\widehat Q(e,X^ke)=2+\|\beta_k\|^2/2$. Then $q_0=2$,
+$q_1=2+(2+c_1)$, and $q_{k+1}-2q_k+q_{k-1}=\langle\beta,R^k\beta\rangle$
+for $k\ge1$. Multiplying $1+W_{\mathrm{amb}}(t)=\sum_{k\ge0}q_kt^k$ by
+$(1-t)^2$ gives
+\[
+ (1-t)^2W_{\mathrm{amb}}(t)
+ =1-t^2-(2+c_1)t+tC_\beta(t)=(1+t)^2F_0(t),
+\]
+so $W_{\mathrm{amb}}(t)=\mathcal L(t)^2F_0(t)=W(t)$. Since $V$ contains the
+timelike vector $e$ and $V^\perp\subset e^\perp$ is negative definite,
+$\widehat Q|_V$ is nondegenerate and Lorentzian. A polynomial relation on a
+cyclic vector holds precisely when its pairings with every orbit vector
+vanish; equality of moments therefore identifies the minimal polynomial of
+$X|_V$ with $F_X(x)$ (giving $\dim V=n$) and matches Gram matrices, so
+Lemma~\ref{lem:rational-realization} identifies the companion generators
+rationally with $(JX)|_V$ and $(-X)|_V$. Moreover, $\beta=0$ would force $Ra=-a$,
+contradicting cyclicity since $M\ge n-2\ge3$; hence
+$\delta=2+\|\beta\|^2/2>2$, and Proposition~\ref{lor:prop:density}\textup{(a)}
+gives Zariski density.
+
+\smallskip
+\textup{(b)--(c)} Since $a$ is cyclic for $R$ and $R$ has simple spectrum,
+$S=\Span\{R^k(I+R)a\}$ is obtained from $E$ by omitting the
+$(-1)$-eigenspace of $R$ if present. When $1\notin\spec(R)$, we have
+$\beta=(I-R)z_0$ and $\beta_k=(I-R^k)z_0$; the vector $w=(2,-z_0,-1)$
+satisfies $\widehat Q(e,w)=0$, $Xw=w$, and $Jw=-w$, so $V\subset w^\perp$
+consists of $(s,u,t)$ with $u\in S$ and $s=2t+2\langle z_0,u\rangle$, which
+has dimension $\dim S+1$ and contains $X^ke=(\|\beta_k\|^2+2,\beta_k,1)$
+spanning the full $(u,t)$-projection $S\oplus\R$; hence $\dim S=n-1$ and
+$\dim(S\cap z_0^\perp)=n-2$. When $1\in\spec(R)$, write $\beta=b+(I-R)w$
+with $0\ne b\in\ker(R-I)$ and $w\in S\cap b^\perp$. Then
+$\R\oplus S\oplus\R$ splits as $W_3\oplus V_0'$, where
+$W_3=\Span\{(1,0,0),(0,b,0),(0,w,1)\}$ carries a single size-$3$ Jordan
+block of $X$ at $1$ and $V_0'=\{(2\langle w,u\rangle,u,0):u\in S\cap b^\perp\}$
+intertwines $X$ with $R|_{S\cap b^\perp}$; the component of $e=(2,0,1)$ is
+cyclic on both summands, giving $V=\R\oplus S\oplus\R$, $\mathcal H=S\times\R_{>0}$,
+and $\dim T=\dim S=n-2$.
+
+Since $\beta\in\Lambda$, translation by $\beta$ lies in
+$W_{\mathrm{aff}}(\Lambda)$. Thus $X,J\in\Delta'$. The finite
+group $\langle R,Z\rangle$ normalizes the affine Weyl group and
+commutes with $S_{\sqrt2}$. In the paper, discreteness follows
+from the Coxeter chamber over the product of affine alcoves cut
+out by $\|y\|^2+h^2\ge2$.
+
+\emph{Lean proof.}
+Given an interlacing core and a surgery allowed by the parity
+of its degree, Lean constructs the companion triple when the
+resulting degree is at least five. It uses the prescribed
+exceptional vector $a$. For all four surgeries the core series
+is the expansion of $\det(I+tS_1)/\det(I+tS_0)$ and
+$W_{\mathrm{amb}}=\mathcal L^2 F_0=W$. In rational companion
+coordinates the isometry takes $(g-f)/g(1)$ to $e$,
+preserves the paper's normalized form and intertwines the generators
+on $V$. In the hemisphere case, equality of dimensions turns
+inclusion in the graph into equality. In either case the chart
+$(y,h)\mapsto h^{-1}(\|y\|^2+h^2,y,1)$ identifies the section
+with a complete, totally geodesic copy of hyperbolic $(n-1)$-space.
+Lean also identifies its finite ideal boundary. The theorem for
+integral companions recovers the core and surgery from the original
+Lorentzian pair, interchanging the polynomials if necessary.
+
+For discreteness, Lean uses the full lattice
+$2\Z\oplus\Lambda\oplus\Z$ preserved by the signed extension.
+The affine reflections use every norm-two root of $\Lambda$ at
+every integer level. This proof does not establish that the
+polyhedron in~(3.2.6) is a fundamental chamber.
+
+To show that the ambient generators satisfy every companion
+relation, let $g\in\langle X,J,-I\rangle$ fix $V$ pointwise.
+For either $p=(2,0,0)$ or $p=(1,a/2,1/2)$, the vectors $p$ and
+$e-p$ are null and $\widehat Q(e,p)=1$. The generators $X,J,-I$
+preserve the coset of $p$ modulo the even ambient lattice. Thus
+$\widehat Q(p,gp)=-\widehat Q(gp-p,gp-p)/2$ is an integer.
+If $gp$ differs from both $p$ and $e-p$, negative definiteness on
+$e^\perp$ gives $0<\widehat Q(p,gp)<1$. For both choices,
+$\widehat Q(Xe,p)=1$ and $\widehat Q(Xe,e-p)=1+\|\beta\|^2/2$.
+Since $\beta\ne0$, the fixed vector $Xe$ distinguishes the two summands.
+Hence $gp=p$ for both choices of $p$.
+
+Together with $e$, these two fixed vectors give both scalar axes
+and $(0,a,0)$. Successive differences in the orbit of $e$ then
+give $(0,R^k\beta,0)$ after subtracting the scalar components.
+As $\beta=a+Ra$, induction shows that $g$ fixes every
+$(0,R^ka,0)$. Cyclicity of $a$ gives $g=I$. Thus restriction
+to $V$ is faithful on $\langle X,J,-I\rangle$. This yields
+the stated embedding with the exact generator images on
+$\widehat V$. Including the central sign in the argument
+also gives faithfulness after projectivization.
+\end{proof}
+
+\begin{lemma}[Finite-chamber restriction]
+  \label{lem:star-restriction}
+  \lean{HGM.Lorentzian.star_restriction_thin}
+If a subgroup $\Gamma\le\Delta'$ preserves a totally geodesic subspace
+$\mathcal H\subset\HH(E)$ whose finite ideal boundary meets
+$\mathcal O_\Lambda$, then $\Gamma$ has infinite covolume on $\mathcal H$.
+\end{lemma}
+\begin{proof}
+  \uses{thm:universal-ade}
+  
+The finite chamber union
+$D=\bigcup_{w\in W_0}wP=\{(y,h):y\in K_\Lambda,\ h>0,\ \|y\|^2+h^2\ge2\}$
+has bounded overlap under $\Delta$: if
+$\gamma\Int(D)\cap\Int(D)\ne\varnothing$ ($\gamma\in\Delta$), picking a
+point off all walls forces $\gamma\in W_0$. A point of
+$\partial\mathcal H\cap\mathcal O_\Lambda$ admits an upper-half-space
+neighborhood whose intersection with $\mathcal H$ lies in $\Int(D)$,
+yielding an intrinsic ideal-boundary collar of $\mathcal H$
+(Figure~\ref{fig:coxeter-restriction}) of infinite hyperbolic volume. Its
+projection to $(\Gamma\cap\Delta)\backslash\mathcal H$ has multiplicity at
+most $|W_0|$, so that quotient---and hence the finite-index quotient
+$\Gamma\backslash\mathcal H$---has infinite volume.
+
+\emph{Remark on external literature (Borel--Harish-Chandra covolume).}
+Lemma~\ref{lem:star-restriction} states the manuscript's infinite-covolume criterion for arbitrary $\Gamma\le\Delta'$ on $\mathcal H$, which enters the paper's proof via Borel--Harish-Chandra~[BHC]. In Lean~4, Corollary~\ref{cor:star-witness} bypasses Borel--Harish-Chandra completely by routing through the unconditional collar-thinness engine of Theorem~\ref{eng:collar-thinness} (\texttt{HGM.Core.CollarThinness}); Lemma~\ref{lem:star-restriction} itself is therefore preserved verbatim without weakening.
+\end{proof}
+
+\begin{corollary}[Star witness criterion]
+  \label{cor:star-witness}
+  \lean{HGM.Lorentzian.RationalCore.Model.alcoveStar, HGM.Lorentzian.RationalCore.Model.rootSystemData_of_ge_two, HGM.Lorentzian.RationalCore.Model.exists_coxeterStarData, HGM.Lorentzian.RationalCore.Model.thin_of_boundary_star_witness, HGM.Lorentzian.RationalCore.Model.intrinsic_vertical, HGM.Lorentzian.RationalCore.Model.intrinsic_hemisphere, HGM.Lorentzian.RationalCore.Model.intrinsic_star_witness, HGM.Lorentzian.star_witness_vertical, HGM.Lorentzian.star_witness_hemisphere, HGM.Lorentzian.UniversalADE.RootSystemData.universal_ade_vertical_thin, HGM.Lorentzian.UniversalADE.RootSystemData.universal_ade_hemisphere_thin, HGM.Lorentzian.star_restriction_thin}
+  \leanok
+Let $T$ be the $(n-2)$-dimensional subspace of
+Theorem~\ref{thm:universal-ade} \textup{(}$T=S$ in the vertical case and
+$T=S\cap z_0^\perp$ in the hemisphere case\textup{)}. If there exists
+$y\in T\cap K_\Lambda$ with $\|y\|^2>2$, then
+$\partial\mathcal H\cap\mathcal O_\Lambda\ne\varnothing$, and hence
+$\Gamma(f,g)$ is thin.
+\end{corollary}
+\begin{proof}
+  \leanok
+  \uses{thm:universal-ade, eng:collar-thinness}
+  
+In the vertical case, scaling $y$ slightly toward $0$ places it in
+$S\cap\mathcal O_\Lambda$. In the hemisphere case, scale $y$ into
+$\Int(K_\Lambda)$ preserving $\|y\|^2>2$, then perturb slightly in the
+positive $z_0$ direction to obtain $y'\in S\cap\Int(K_\Lambda)$ with
+$c=\langle z_0,y'\rangle>0$ and $F(y')=\|y'\|^2-2c>2$. Choosing
+$\lambda\in(0,1)$ with $F(\lambda y')=2$ keeps $\lambda y'\in\Int(K_\Lambda)$
+by convexity while $\|\lambda y'\|^2=2+2\lambda c>2$, so
+$\lambda y'\in\partial\mathcal H\cap\mathcal O_\Lambda$.
+In the manuscript, Lemma~\ref{lem:star-restriction} gives infinite covolume and Borel--Harish-Chandra~[BHC] yields infinite index in $\Orth(Q)(\Z)$; Zariski density holds by Theorem~\ref{thm:universal-ade}\textup{(a)}.
+
+\emph{Lean~4:} Verified intrinsically on \texttt{HGM.Lorentzian.RationalCore.Model} for every ADE root lattice (including $A_1^\ell$, $A_m^\ell$, $D_m^\ell$, $E_6^\ell$, $E_7^\ell$, $E_8^\ell$) in \texttt{HGM.Lorentzian.RationalCore.Model.intrinsic\_star\_witness} (\texttt{intrinsic\_vertical}, \texttt{intrinsic\_hemisphere}), connecting the intrinsic alcove star \texttt{Model.alcoveStar} directly to Coxeter-Tits chamber disjointness and the unconditional collar-thinness engine (Theorem~\ref{eng:collar-thinness}).
+\end{proof}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.92\linewidth]{figures/08-alcove-star}
+  \caption{Finite-chamber restriction (Lemma~\ref{lem:star-restriction} and Corollary~\ref{cor:star-witness}). \textup{(a)}~The alcove star $K_\Lambda$ (containing the dashed cube section) protrudes past $\|y\|=\sqrt2$ into $\mathcal O_\Lambda$. \textup{(b)}~Both vertical subspaces \textup{(i)} and shifted hemispheres \textup{(ii)} meet $\mathcal O_\Lambda$ along an ideal-boundary collar inside $\Int(D)$, forcing infinite covolume.}
+  \label{fig:coxeter-restriction}
+\end{figure}
+
+\begin{lemma}[Cube section]
+  \label{lem:cube-section}
+  \lean{HGM.Lorentzian.cube_section_bound}
+  \leanok
+If a linear subspace $T\subset\R^N$ has dimension $d$, then
+\[
+ \max_{y\in T\cap[-\rho,\rho]^N}\|y\|^2\ge d\rho^2
+ \qquad(\rho>0).
+\]
+\end{lemma}
+\begin{proof}
+  \leanok
+  
+At any vertex of the compact polytope $T\cap[-\rho,\rho]^N$, the active
+coordinate functionals must span $T^*$, so at least $d$ coordinates have
+absolute value $\rho$.
+
+\emph{Lean coverage.}
+The linked bound gives a point at radius $1/2$ of squared norm at
+least $d/4$. Rescaling by $2\rho$ gives the displayed bound.
+\end{proof}
+
+\begin{theorem}[Uniform ADE thinness]
+  \label{thm:uniform-ade}
+  \lean{HGM.Lorentzian.RationalCore.lattice_of_pureAD_origin, HGM.Lorentzian.RationalCore.origin_orbit_lattice, HGM.Lorentzian.RationalCore.OriginLatticeType, HGM.Lorentzian.RationalCore.IsOrthogonalSum, HGM.Lorentzian.Classification.FiniteCoreOrigin.interlacingPair_pureAD, HGM.Lorentzian.genericA_seed_isometry, HGM.Lorentzian.genericD_seed_isometry, HGM.Lorentzian.genericD3_seed_isometry, HGM.Lorentzian.sporadicA_seed_isometry, HGM.Lorentzian.RationalCore.lattice_switch, HGM.Lorentzian.dilated_orbit_isometry, HGM.Lorentzian.theorem_D_raw_integral_companions, HGM.Lorentzian.UniformADEEngine.uniform_ade_universal, HGM.Lorentzian.UniversalADE.uniform_thin_rank_ge_19, HGM.Lorentzian.UniversalADE.uniform_AD_thin_rank_ge_11}
+  \leanok
+Let $(f,g)$ be an integral cyclotomic Lorentzian pair of odd degree $n$.
+\begin{enumerate}
+\item[(a)] For every odd $n\ge19$, $\Gamma(f,g)$ is thin.
+\item[(b)] If the finite core of $(f,g)$ arises from a generic seed $\cA(m,j)$
+or $\cD(m,j)$ \textup{(}with either pre-dilation sign and any dilation
+$\ell\ge1$\textup{)}, or from sporadic seed~\textup{A} \textup{(}type
+$D_4^\ell$\textup{)}, then $\Lambda$ is an orthogonal sum of $A$- and
+$D$-type root lattices and $\Gamma(f,g)$ is thin for every odd $n\ge11$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{thm:classification, lem:cube-section, cor:star-witness}
+  
+\textup{(a)} Embed each irreducible $A$- or $D$-type summand of $\Lambda$
+into its standard orthonormal coordinate space (where every root has
+coordinate $\ell^1$-norm $2$), and embed each $E_6,E_7,E_8$ summand as a
+root subsystem of $E_8\subset\R^8$. On $\R^8$, rotate coordinates in four
+orthogonal pairs
+\[
+ u_{2j-1}=\frac{e_{2j-1}+e_{2j}}{\sqrt2},\qquad
+ u_{2j}=\frac{e_{2j-1}-e_{2j}}{\sqrt2}\qquad(1\le j\le4).
+\]
+Every $E_8$ root then has either one coordinate of absolute value $\sqrt2$
+or four coordinates of absolute value $1/\sqrt2$, so its $\ell^1$-norm is
+at most $2\sqrt2$. In the resulting common orthonormal space $\R^N$, every
+root of $\Lambda$ has $\ell^1$-norm at most $2\sqrt2$, whence
+\[
+ E\cap\bigl[-1/(2\sqrt2),\,1/(2\sqrt2)\bigr]^N\subseteq K_\Lambda.
+\]
+Applying Lemma~\ref{lem:cube-section} with $\rho=1/(2\sqrt2)$ to the
+$(n-2)$-dimensional subspace $T$ yields $y\in T\cap K_\Lambda$ with
+$\|y\|^2\ge(n-2)/8>2$ whenever $n\ge19$. Corollary~\ref{cor:star-witness}
+proves thinness.
+
+\smallskip
+\textup{(b)} We first identify $\Lambda$ on the primitive seeds. For
+$\cA(m,j)$, take $S_0$ to be an $(m+1)$-cycle on the sum-zero hyperplane of
+$\R^{m+1}$ and $a=e_0-e_j$; reflection in $a$ is the transposition
+$(0\ j)$, splitting $S_0$ into cycles of lengths $j$ and $m+1-j$, and since
+$\gcd(j,m+1)=1$, the orbit roots $e_i-e_{i+j}$ generate $A_m$. For
+$\cD(m,j)$, take $S_0$ to be the negative signed $m$-cycle on $\R^m$ and
+$a=e_0-e_j$; since $\gcd(j,2m)=1$, $S_0^j$ is again a negative signed
+$m$-cycle, and the orbit lattice $(I-S_0^j)\Z^m$ has index~$2$ in $\Z^m$
+with even coordinate sums, hence equals $D_m$. For sporadic seed~A
+($P=\Phi_{12}$, $Q=\Phi_1\Phi_2\Phi_3$), closing the $4$-dimensional orbit
+basis from~(3.2.1) under reflections produces $24$ roots
+(type $D_4$).
+
+Three invariances preserve $A/D$ type: negating both $(S_0,S_1)$ leaves
+$\Lambda$ unchanged; reversing $(S_0,S_1)$ leaves $\Lambda$ unchanged
+because $\Lambda$ is $C$-stable and $S_1=CS_0$; and dilating $x\mapsto x^\ell$
+produces an orthogonal sum of $\ell$ copies of the seed lattice (the moment
+series~(3.2.1) is supported on multiples of $\ell$, so
+distinct residue classes modulo $\ell$ are orthogonal). Thus every such
+core has $\Lambda$ of pure $A/D$ type, whose standard roots have
+$\ell^1$-norm~$2$. Hence $E\cap[-1/2,1/2]^N\subseteq K_\Lambda$, and
+Lemma~\ref{lem:cube-section} with $\rho=1/2$ gives $y\in T\cap K_\Lambda$
+with $\|y\|^2\ge(n-2)/4>2$ for all odd $n\ge11$.
+Corollary~\ref{cor:star-witness} concludes the proof.
+
+\emph{Lean proof.}
+Classification and the uniform thinness theorem give the two degree
+bounds. For the lattice assertion Lean derives interlacing from the
+seed, sign and dilation and constructs the normalized companion form
+for either order and every permitted $a$. Grouping the orbit basis by
+residue modulo $\ell$ gives an integral isometry onto $\ell$
+orthogonal copies of $A_m$, $D_m$ or $D_4$, respectively. This
+includes $A_1$ and the identification $D_3\cong A_3$. The lattice
+isometry has no lower bound on the surgery degree.
+\end{proof}
+
+\begin{proposition}[Doubled $E_6,E_7$ and low-rank star witnesses]
+  \label{prop:star-witnesses}
+  \lean{HGM.Lorentzian.IntrinsicStarWitness.star_witnesses_intrinsic, HGM.Lorentzian.IntrinsicStarWitness.star_witness_origins_intrinsic, HGM.Lorentzian.IntrinsicStarWitness.star_witness_cyc20_intrinsic, HGM.Lorentzian.IntrinsicStarWitness.star_witness_generic_deg9_intrinsic, HGM.Lorentzian.IntrinsicStarWitness.star_witness_M3_endpoint_intrinsic, HGM.Lorentzian.IntrinsicStarWitness.star_witness_low_rank_intrinsic, HGM.Lorentzian.RationalCore.Model.even_dilated_minuscule_star_witness, HGM.Lorentzian.UniversalADECases.star_witness_doubled_E6_E7, HGM.Lorentzian.UniversalADECases.star_witness_generic_deg9, HGM.Lorentzian.UniversalADECases.star_witness_low_rank_stars, HGM.Lorentzian.FMSParam.N3_eq_N2_dual_of_even_ell, HGM.Lorentzian.thin_N2_2_4_9, HGM.Lorentzian.thin_N2_1_2_9}
+  \leanok
+Each of the following classes has a representative, possibly after
+spectral duality, admitting an explicit star witness
+$y\in T\cap K_\Lambda$ with $\|y\|^2>2$. Hence these groups are thin.
+\begin{enumerate}
+\item all $10$ doubled-$E_6$ classes in degree $n=13$ \textup{(}sporadic
+seeds~\textup{B--F}, both signs, $\ell=2$\textup{)} and all $10$
+doubled-$E_7$ classes in degree $n=15$ \textup{(}sporadic
+seeds~\textup{G--K}, both signs, $\ell=2$\textup{)};
+\item the three generic degree-$9$ pairs
+$(\Phi_1^3\Phi_4\Phi_{12},\Phi_2\Phi_{20})$ \textup{(}\cid{A1.1.1.4.12\_B2.20}\textup{)},
+$(\Phi_1^3\Phi_4\Phi_8,\Phi_2\Phi_{24})$ \textup{(}\cid{A1.1.1.4.8\_B2.24}\textup{)},
+and $(\Phi_1^3\Phi_4\Phi_8,\Phi_2\Phi_{20})$ \textup{(}\cid{A1.1.1.4.8\_B2.20}\textup{)};
+\item the five named low-rank classes $\M_3(5,7)$, $\M_3(7,9)$,
+$\N_3(4,8,9)$, $\N_2(2,4,9)$, and $\N_2(1,2,9)$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+  \leanok
+  \uses{thm:uniform-ade, cor:star-witness}
+  
+For any even dilation $x\mapsto x^\ell$ of a seed $(P,Q)$, the two
+even-degree surgeries of~(3.1.10) are spectral duals
+($f_-(x)=-g_+(-x)$), so we may choose the vertical realization with
+$S_0=\Comp(Q(x^\ell))$ and $R=-S_0$. Under the orthogonal decomposition
+$E=E_0^{\perp\ell}$ by orbit powers modulo $\ell$, the unique
+$(-1)$-eigenvector of $R$ has block form $(v,-v,v,-v,\dots)$ where
+$S_{\mathrm{seed}}v=v$, so the diagonal vector $(w,w,\dots,w)$ lies in
+$T=S\subset\ker(R+I)^\perp$ and in $K_{\Lambda_0^\ell}$ whenever
+$w\in K_{\Lambda_0}$, with squared norm $\ell\|w\|^2$.
+
+\smallskip
+\textup{(i)} Closing the orbit-basis roots from~(3.2.1)
+confirms $72$ roots (type $E_6$) for seeds B--F and $126$ roots (type
+$E_7$) for seeds G--K, for both signs. Labeling the $E_6$ diagram by the
+chain $0\text{--}1\text{--}2\text{--}3\text{--}4$ with branch $2\text{--}5$
+and $E_7$ by $0\text{--}1\text{--}2\text{--}3\text{--}4\text{--}5$ with
+branch $2\text{--}6$, the highest roots have simple-root coefficients
+$(1,2,3,2,1,2)$ and $(2,3,4,3,2,1,2)$, respectively. The minuscule weights
+\[
+ w_6=\bigl(\tfrac43,\tfrac53,2,\tfrac43,\tfrac23,1\bigr),\qquad
+ w_7=\bigl(1,2,3,\tfrac52,2,\tfrac32,\tfrac32\bigr)
+\]
+pair as $1$ with simple root $0$ (for $E_6$) and simple root $5$ (for
+$E_7$)---both having highest-root coefficient~$1$---and as $0$ with all
+other simple roots. Hence $w_6\in K_{E_6}$ with $\|w_6\|^2=4/3$ and
+$w_7\in K_{E_7}$ with $\|w_7\|^2=3/2$, so $(w_6,w_6)$ and $(w_7,w_7)$ lie
+in $T\cap K_\Lambda$ with squared norms $8/3>2$ and $3>2$.
+
+\smallskip
+\textup{(ii)} In $A_m$, every highest-root coefficient equals~$1$, so the
+$j$th fundamental weight belongs to $K_{A_m}$ with squared norm
+$j(m+1-j)/(m+1)$. For \cid{A1.1.1.4.12\_B2.20} and \cid{A1.1.1.4.8\_B2.20} (core $A_4^2$,
+$\ell=2$), the repeated weight $(w_{A_4,2},w_{A_4,2})$ has squared norm
+$2\cdot(6/5)=12/5>2$; for \cid{A1.1.1.4.8\_B2.24} (core $A_2^4$, $\ell=4$), the
+repeated weight $(w_{A_2,1})^4$ has squared norm $4\cdot(2/3)=8/3>2$.
+
+\smallskip
+\textup{(iii)} For $\M_3(m,m+2)=\N_4(1,1,m+2)$ with $m\in\{5,7\}$
+(\cid{A1.1.1.5\_B2.2.2.10} and \cid{A1.1.1.7\_B2.2.2.14}), the finite core is
+$(P_0,Q_0)=(x^m+1,x^m-1)$, the $m$-fold dilation of $\cA(1,1)$. Taking
+$S_0=\Comp(x^m+1)$ gives $R=-S_0=P_m$ (the unsigned $m$-cycle on $\R^m$),
+orthogonal root basis $\{R^ka\}_{k=0}^{m-1}$ of norm~$2$ generating
+$\Lambda=A_1^m$, and vertical space $T=S=E$ (since $1\in\spec R$ and
+$-1\notin\spec R$). The repeated $A_1$ fundamental weight
+$y=\frac12\sum_{k=0}^{m-1}R^ka$ lies in $T\cap K_{A_1^m}$ with squared norm
+$\|y\|^2=m/2\in\{5/2,7/2\}>2$ (and likewise for every odd $m\ge5$).
+
+For the hemisphere argument take $\N_3(4,8,9)$ (\cid{A1.1.1.4.5\_B2.3.9}), and the
+spectral duals $\N_2(2,4,9)^\vee=\N_3(2,4,9)$ (\cid{A1.1.1.3.4.6\_B2.5.10}) and
+$\N_2(1,2,9)^\vee=\N_3(1,2,9)$ (\cid{A1.1.1.4.8\_B2.3.6.12}) \textup{(}the two original
+$\N_2$ pairs have $\kappa_1=1$, $\kappa_2=3$, so their realizations are
+vertical, whereas their spectral duals have $\kappa_1=3$, $\kappa_2=1$ and
+hemisphere realizations; thinness transfers back by
+Theorem~\ref{thm:monoid}\textup{(b)}\textup{)}.
+The finite cores are the $\ell$-fold dilations of $\cA(m,j)$ with
+$(N,\ell,m,j)\in\{(9,1,8,4),(10,2,4,2),(12,4,2,1)\}$ (where $N=\ell(m+1)$
+and $\ell j=4$). By Theorem~\ref{thm:uniform-ade}\textup{(b)}, $\Lambda$ is
+$A_8$, $A_4^2$, and $A_2^4$ on the $8$-dimensional block sum-zero space
+$E=\{y\in\R^N:\sum_{i\equiv r\pmod\ell}y_i=0\text{ for }0\le r<\ell\}$,
+with $S_0=P_N|_E$, $R=-P_N|_E$, $a=e_0-e_4$, and $\beta=(I-P_N)(e_0-e_4)$.
+The vector $v=(1,-2,2,-2,1,0^{N-5})$ satisfies $(I+P_N)v=\beta$; for $N=9$
+we already have $v\in E$ and $z_0=(I-R)^{-1}\beta=v$, while for even
+$N\in\{10,12\}$ the orthogonal projection $z_0=(I-R)^{-1}\beta\in E$ differs
+from $v$ by a multiple of the alternating block-constant vector
+$(1,-1,1,-1,\dots)\in\ker(I+P_N)\cap E^\perp$ (with coefficients $\frac45$
+and $\frac23$, respectively). Hence in all three cases,
+$y\in T=E\cap z_0^\perp$ if and only if $y_0-2y_1+2y_2-2y_3+y_4=0$.
+Writing $\omega(B,I)$ for the vector on coordinate block $B$ (of size $q$)
+with entries $1-|I|/q$ on $I$ and $-|I|/q$ on $B\setminus I$, the
+three maximum-norm fundamental-weight vectors
+\begin{align*}
+ y_9&=\omega(\{0,\ldots,8\},\{0,1,4,5\}),\\
+ y_{10}&=\omega(\{0,2,4,6,8\},\{0,4\})+\omega(\{1,3,5,7,9\},\{1,5\}),\\
+ y_{12}&=\omega(\{0,4,8\},\{8\})+\omega(\{1,5,9\},\{5\})
+        +\omega(\{2,6,10\},\{2\})+\omega(\{3,7,11\},\{3\})
+\end{align*}
+all lie in $E\cap K_\Lambda$ by~(3.2.9), satisfy $y_0=y_1=y_4$
+and $y_2=y_3$ (making $y_0-2y_1+2y_2-2y_3+y_4=0$ immediate), and have
+squared norms $20/9$, $12/5$, and $8/3$, all strictly greater than~$2$.
+Corollary~\ref{cor:star-witness} completes all cases.
+
+\emph{Lean~4:} All $28$ star-witness classes in parts~\textup{(i)--(iii)} are formally verified intrinsically on \texttt{HGM.Lorentzian.RationalCore.Model} in \texttt{HGM.Lorentzian.IntrinsicStarWitness.star\_witnesses\_intrinsic}, constructing every explicit witness $y\in T\cap K_\Lambda$ with the exact squared norm ($8/3$, $3$, $12/5$, $8/3$, $5/2$, $7/2$, $20/9$, $12/5$, $8/3$) and applying Corollary~\ref{cor:star-witness} (\texttt{Model.intrinsic\_vertical} and \texttt{Model.intrinsic\_hemisphere}).
+\end{proof}
+
+\begin{proposition}[The alcove-star radius $R^2(\Lambda)$ and the $R^2(\Lambda)\le2$ boundary]
+  \label{prop:alcove-radius}
+  \lean{HGM.Lorentzian.UniversalADE.alcove_radius_bound, HGM.Lorentzian.Classification.inventory387_audit}
+Let $\Lambda$ be a simply-laced root lattice.
+\begin{enumerate}
+\item On each irreducible summand $\Lambda_0$ with simple roots $\alpha_i$,
+fundamental weights $\varpi_i$, and highest root $\theta=\sum_i n_i\alpha_i$,
+we have $R^2(\Lambda_0)=\max_i\|\varpi_i/n_i\|^2$, taking the exact values
+in Table~4; on an orthogonal sum
+$\Lambda=\bigoplus_k\Lambda_k$, $R^2(\Lambda)=\sum_k R^2(\Lambda_k)$. In
+particular, $R^2(\Lambda)\ge\rank(\Lambda)/8$ \textup{(}with equality if
+and only if $\Lambda=E_8^\ell$\textup{)}, and $R^2(\Lambda)\ge\rank(\Lambda)/4$
+whenever $\Lambda$ has pure $A/D$ type.
+\item Across all odd degrees $n\ge5$, the condition $R^2(\Lambda)\le2$ holds
+for a sporadic core if and only if
+$\Lambda\in\{D_4,D_4^2,E_6,E_7,E_8,E_8^2\}$, yielding exactly $84$ sporadic
+classes \textup{(}$2$ in $n=5$, $15$ in $n=7$, $37$ in $n=9$, and $30$ in
+$n=17$\textup{)}, and for a generic core only in $n\in\{5,7,9\}$, yielding
+exactly $45$ generic classes \textup{(}$14$ in $n=5$, $20$ in $n=7$, and
+$11$ in $n=9$\textup{)}, for $129$ classes with $R^2(\Lambda)\le2$ in total.
+\item At the critical boundary $R^2(\Lambda)=2$ for $\Lambda=E_8^2$
+\textup{(}$n=17$\textup{)} and $\Lambda=D_4^2$ \textup{(}$n=9$\textup{)},
+the finite ideal boundary $h=0$ of the ambient Coxeter chamber $\overline P$
+of~(3.2.6) \textup{(}noting $(v^*,h)\in P$ for all $h>0$ when $\|v^*\|^2=2$\textup{)}
+meets $\|y\|=\sqrt2$ only at isolated ideal vertices \textup{(}$1$ vertex for
+$E_8^2$ and $9$ vertices for $D_4^2$\textup{)}, whose active walls form the
+affine Coxeter diagrams $\widetilde D_{16}$ and $\widetilde D_8$,
+respectively. Consequently $P$ and $\Delta'$ have finite hyperbolic volume
+in $\HH^{17}$ and $\HH^9$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+  \uses{lem:star-restriction}
+  
+\textup{(a)} By $W_0$-invariance, $R^2(\Lambda_0)=\max_{y\in\mathcal A}\|y\|^2$.
+Since $\|y\|^2$ is convex, its maximum on the affine alcove
+$\mathcal A=\operatorname{conv}\{0,\varpi_1/n_1,\dots,\varpi_m/n_m\}$ is
+attained at a nonzero vertex $\varpi_i/n_i$, where
+$\|\varpi_i\|^2=(C^{-1})_{ii}$ for the Cartan matrix $C$. For $A_m$ all
+$n_i=1$ and $\|\varpi_i\|^2=i(m+1-i)/(m+1)$, maximized at
+$i=\lfloor(m+1)/2\rfloor$. For $D_m$ ($m\ge4$), the vector weight
+$\varpi_1$ ($n_1=1$) has $\|\varpi_1\|^2=1$, the half-spin weights
+$\varpi_{m-1},\varpi_m$ ($n_i=1$) have squared norm $m/4$, and every interior node
+has $n_i=2$ and $\|\varpi_i/2\|^2=i/4\le(m-2)/4<m/4$. Direct evaluation of
+$C^{-1}$ for $E_6,E_7,E_8$ yields $4/3$, $3/2$, and $1$, with the unique
+maximizer $\varpi_1/2$ in $E_8$ (where $n_1=2$, $\|\varpi_1\|^2=4$, and the
+other seven vertices have squared norms
+$1/2,2/3,3/4,4/5,5/6,7/8,8/9<1$). Additivity on orthogonal sums and the
+ratio bounds $R^2(\Lambda_0)/\rank(\Lambda_0)\ge1/8$ (attained only for
+$E_8$) and $\ge1/4$ on $A/D$ follow immediately.
+
+\smallskip
+\textup{(b)} Because $R^2(\Lambda)\ge\rank(\Lambda)/8$, any class with
+$\rank(\Lambda)\ge17$ (hence every odd $n\ge19$) has $R^2(\Lambda)>2$.
+Evaluating $\ell R^2(\Lambda_0)\le2$ over the $26$ sporadic seeds of
+Appendix~A leaves precisely
+$\Lambda\in\{D_4,D_4^2,E_6,E_7,E_8,E_8^2\}$: seed~A ($\ell=1,2$) gives
+$2+2=4$ classes ($n=5,9$), seeds~B--F ($\ell=1$) give $10$ classes ($n=7$),
+seeds~G--K ($\ell=1$) give $5+5=10$ classes ($n=7,9$), and seeds~L--Z
+($\ell=1,2$) give $30+30=60$ classes ($n=9,17$), totaling $84$ classes
+with no overlap with generic seeds. On generic seeds,
+$\ell R^2(\Lambda_0)\le2$ restricts to $A_m^\ell$ with
+$(m,\ell)\in\{(1,3),(1,4),(2,2),(2,3),(3,1),(3,2),(4,1),(5,1),(6,1),(7,1)\}$
+and $D_m^\ell$ with $(m,\ell)\in\{(4,1),(4,2),(5,1),(6,1),(7,1),(8,1)\}$
+(noting $D_3=A_3$), all lying in $n\in\{5,7,9\}$ and producing
+$14+20+11=45$ canonical classes.
+
+\smallskip
+\textup{(c)} For $E_8^2$, the $81$ vertices of $\mathcal A_{E_8}\times\mathcal A_{E_8}$
+reach $\|y\|^2=2$ at the unique point $v^*=(\varpi_1/2,\varpi_1/2)$. The
+$17$ walls of $P$ passing through $(v^*,0)\in\partial\HH^{17}$ are the
+seven simple walls $\alpha_2,\dots,\alpha_8$ and affine wall $-\theta$ from
+each $E_8$ factor (forming two $D_8$ chains whose affine ends meet
+$S_{\sqrt2}$ at angle $\pi/3$) together with the hemisphere $S_{\sqrt2}$;
+joining the two $D_8$ chains through $S_{\sqrt2}$ yields the affine Coxeter
+diagram $\widetilde D_{16}$, so the cusp link of $P$ at $(v^*,0)$ is a
+compact Euclidean $16$-simplex. Likewise, for $D_4^2$, the $25$ vertices of
+$\mathcal A_{D_4}\times\mathcal A_{D_4}$ reach $\|y\|^2=2$ at the $9$
+isolated pairs of nonzero norm-$1$ vertices; deleting one leaf from each
+$\widetilde D_4$ leaves two $D_4$ trees joined at their affine walls by
+$S_{\sqrt2}$, forming $\widetilde D_8$ (compact Euclidean $8$-simplex
+link). Near each isolated finite ideal boundary point $(v^*,0)$ with
+$\|v^*\|^2=2$, the linear bound $2-\|y\|^2\ge c\|y-v^*\|$ on $P$ makes
+$h^{1-n}$ integrable over the cusp link, so both chambers $P$---and hence
+$\Delta'$---have finite hyperbolic volume.
+
+\emph{Remark on external geometric volume statement.}
+Parts~\textup{(a)} and~\textup{(b)} of Proposition~\ref{prop:alcove-radius} are verified in Lean~4 by \texttt{HGM.Lorentzian.UniversalADE.alcove\_radius\_bound} and \texttt{HGM.Lorentzian.Classification.inventory387\_audit}. Part~\textup{(c)} (the boundary ideal vertices, active walls $\widetilde D_{16},\widetilde D_8$, and finite hyperbolic volume of the ambient chamber~(3.2.6) at $R^2(\Lambda)=2$) explains why uniform star witnesses stop at $E_8^2$ and $D_4^2$, and is not used in any Lean thinness proof; the full statement is retained verbatim without weakening.
+\end{proof}
+
+\section{Slicing the light cone and projective free products}
+\label{sec:separating}
+
+\begin{proposition}
+  \label{prop:hyperplane-pingpong}
+  \lean{HGM.Lorentzian.hyperplane_pingpong_infinite, HGM.Lorentzian.hyperplane_pingpong_finite, HGM.Lorentzian.hyperplane_pingpong_linear_lift, HGM.PingPong.oddPeriod_linearEquiv}
+  \leanok
+Suppose $Q$ is Lorentzian of signature $(1,n-1)$ and $X$ preserves
+$\mathcal C_Q$. Let $v\ne0$ satisfy $Q(v,e)=0$. Assume $v+X^kv\in\mathcal C_Q$
+for every $k\ge1$ if $X$ has infinite order, or for $1\le k<M$ if $X$ has
+finite order $M$. Then
+\[
+ \bar\Gamma(f,g)=\langle\bar U,\bar B\rangle
+ =\langle\bar U\rangle*\langle\bar B\rangle
+ \cong
+ \begin{cases}
+  \Z/2\Z*\Z, & \ord(X)=\infty,\\
+  \Z/2\Z*\Z/M\Z, & \ord(X)=M.
+ \end{cases}
+\]
+\end{proposition}
+\begin{proof}
+  \leanok
+  \uses{def:pingpong-table, thm:pingpong}
+  
+The hyperplane $v^\perp$ splits $\Int(\mathcal C_Q)$ into the nonempty open
+half-cones
+\[
+ D_-=\{y\in\Int(\mathcal C_Q):Q(y,v)<0\},\qquad
+ D_+=\{y\in\Int(\mathcal C_Q):Q(y,v)>0\}.
+\]
+The hypothesis extends to negative powers because
+$v+X^{-k}v=X^{-k}(v+X^kv)$. For $y\in D_-$ and every nontrivial power
+$X^k$, self-duality of $\mathcal C_Q$ gives
+$Q(X^ky,v)=Q(y,v+X^{-k}v)-Q(y,v)>0$, so $X^kD_-\subset D_+$. Meanwhile,
+$Uv=v$ (hence $Jv=-v$) yields $JD_+=D_-$
+(Figure~\ref{fig:separator-cone}\textup{(a)}). Projectivizing produces a
+ping-pong table in $\PP(V)$. Because $X$ has eigenvalue $1$, its projective
+order equals its linear order; cyclicity and odd degree $n\ge3$ with
+$-1\notin\spec X$ force $M\ge3$.
+
+\emph{Lean coverage.}
+The two ping-pong theorems give projective presentations; see Remark~\ref{rem:linear-presentations} for the linear lift.
+\end{proof}
+
+\begin{remark}[Linear presentations]
+  \label{rem:linear-presentations}
+  \lean{HGM.Lorentzian.hyperplane_pingpong_linear_lift, HGM.PingPong.oddPeriod_linearEquiv, HGM.PingPong.oddPeriod_linearEquiv_scalar, HGM.Lorentzian.RationalRealizationAndEichler.oddPeriod_linearAmalgam}
+  \leanok
+When $\ord(X)=\infty$, the linear group is also $\Z/2\Z*\Z$. When
+$\ord(X)=M<\infty$, we have $B^M=(-1)^MI$: the linear group is
+$\Z/2\Z*\Z/M\Z$ if $M$ is even, and the central amalgam
+$(\Z/2\Z\times\Z/2\Z)*_{\Z/2\Z}\Z/2M\Z$ if $M$ is odd.
+\end{remark}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.92\linewidth]{figures/09-separator-pingpong}
+  \caption{Separating-hyperplane ping-pong (Proposition~\ref{prop:hyperplane-pingpong} and Theorem~\ref{thm:separator}). \textup{(a)}~The hyperplane $v^\perp$ through $e$ splits $\Int(\mathcal C_Q)$ into $D_-$ and $D_+$, exchanged by $J$ while every nontrivial $X^k$ maps $D_-$ into $D_+$. \textup{(b)}~When $\kappa_1=3$, the canonical separator ray $\R_{>0}v$ \textup{(}$v=X(I+X)^{-2}e$\textup{)} is uniquely forced \textup{(}up to positive rescaling\textup{)} by tangency of $v^\perp$ and $X(v^\perp)$ at the future null ray $[u]=[(I+X)v]\in\partial\HH^{n-1}$.}
+  \label{fig:separator-cone}
+\end{figure}
+
+\begin{lemma}
+  \label{lem:finite-A-obstruction}
+  \lean{HGM.Lorentzian.finite_A_obstruction}
+  \leanok
+If $A$ has finite order, then $\bar\Gamma(f,g)$ is not the free product
+$\langle\bar U\rangle*\langle\bar B\rangle$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{prop:hyperplane-pingpong}
+  
+Both factors are nontrivial since $n\ge3$, so the reduced word
+$\bar U\bar B=\bar A$ would have infinite order in the free product.
+
+\emph{Lean coverage.}
+The obstruction concerns the projective generators $\bar U,\bar B$.
+\end{proof}
+
+\begin{theorem}[Separating-series criterion]
+  \label{thm:separator}
+  \lean{HGM.Lorentzian.separating_series_criterion_infinite, HGM.Lorentzian.separating_series_criterion_finite, HGM.Lorentzian.canonicalSeparator_unique, HGM.Lorentzian.zariski_dense_of_abs_delta_gt_two, HGM.Lorentzian.thin_of_projective_free_product}
+  \leanok
+In the normalized companion model assume $Q$ is Lorentzian,
+$\delta>2$, $\kappa_1=3$ and $\kappa_2\in\{1,3\}$. If $\kappa_2=1$,
+assume $X$ has finite order $M$. As in~(3.3.1)--(3.3.2), put
+$v=X(I+X)^{-2}e$ and $\lambda=p(1)/g(1)$. Define
+\[
+ H(t)=\frac{W(t)}{(1+t)^4}-\frac{2\lambda}{1-t^2}.
+\]
+There exists a nonzero vector satisfying the hypotheses of
+Proposition~\ref{prop:hyperplane-pingpong} if and only if the canonical
+vector $v$ of~(3.3.2) does so, and every certifying
+vector is a positive multiple of $v$. This holds precisely when
+\begin{enumerate}
+\item $[t^m]H\ge0$ for all $m\ge0$, if $\kappa_2=3$;
+\item $[t^m]H\ge0$ for $0\le m\le M-3$, if $\kappa_2=1$ and $\ord(X)=M$.
+\end{enumerate}
+In these cases $\bar\Gamma(f,g)\cong\Z/2\Z*\Z$ in~\textup{(a)} and
+$\Z/2\Z*\Z/M\Z$ in~\textup{(b)}; if $(f,g)$ is integral and $n\ge5$, then
+$\Gamma(f,g)$ is Zariski dense in $\Orth(Q)$ and thin.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{prop:hyperplane-pingpong, lor:prop:density, lem:free-product-thin}
+  
+Since $X^*=X^{-1}$, we have $K^*=K$. Putting $u=(I+X)v$, we get
+$(I+X)^*u=e$, hence $Q(u,u)=Q(v,e)=0$, while direct polynomial reduction
+gives $u=(g-x(x-1)^2p)/g(1)$ and $Q(e,u)=g(1)u(0)=1$. Thus $u$ is future
+null. Any $z\in e^\perp$ with $Q((I+X)z,(I+X)z)\ge0$ satisfies
+$Q((I+X)z,u)=Q(z,e)=0$, forcing $(I+X)z\in\R u$ because $u^\perp$ is
+negative semidefinite with radical $\R u$; invertibility of $I+X$ gives
+$z\in\R v$, and $Q((I+X)z,e)\ge0$ selects positive multiples of $v$
+(Figure~\ref{fig:separator-cone}\textup{(b)}).
+
+For $a\in V$, put $F_a(t)=\mu(I-tX)^{-1}a$, regular at $t=-1$. Resolvent
+division gives $F_{(I+X)^{-1}a}(t)=(tF_a(t)+F_a(-1))/(1+t)$. Writing
+$W(t)=(1+t)^3S(t)$ (so $S(-1)=\lambda$) and applying this twice to
+$F_e=1+W$, then twice to $v$ (with $F_{(I+X)^{-1}v}=t^2S(t)$), yields by
+self-adjointness of $K$:
+\[
+ \sum_{k\ge0}Q(X^ke,v)t^k=\frac{tW(t)}{(1+t)^2},\qquad
+ \sum_{k\ge0}Q(X^kv,v)t^k=\frac{t^2W(t)}{(1+t)^4}-\frac{\lambda}{1+t}.
+\]
+Setting $R(t)=W(t)/(1+t)^4=\lambda/(1+t)+R_0(t)$ and
+$H(t)=\sum_{m\ge0}h_mt^m=R_0(t)-\lambda/(1-t)$, we obtain
+\[
+ Q(v+Xv,v+Xv)=0,\qquad
+ Q(v+X^kv,v+X^kv)=2h_{k-2}\quad(k\ge2),
+\]
+and $G_k:=Q(v+X^kv,e)=[t^{k-1}](1+t)^2R(t)$, with $G_1=1$. Since
+$(1+t)^2R(t)=(1+t)^2H(t)+2\lambda(1+t)/(1-t)$, nonnegativity of the stated
+$h_m$ forces $G_k\ge0$ for all $k\ge1$ in~\textup{(a)} and for
+$1\le k\le M-2$ in~\textup{(b)}, while $G_{M-1}=Q(X^{-1}e,Ke)=G_1=1$.
+Conversely, $v+X^kv\in\mathcal C_Q$ forces the stated inequalities
+by~(3.3.4). Proposition~\ref{prop:hyperplane-pingpong},
+Proposition~\ref{lor:prop:density}\textup{(a)}, and
+Lemma~\ref{lem:free-product-thin} finish the proof.
+
+\emph{Lean coverage.}
+The two coefficient criteria and the uniqueness theorem apply to the
+normalized companion triple. The trace gap and projective free product
+give full orthogonal density and companion thinness in the stated
+integral range.
+\end{proof}
+
+\begin{proposition}[Additional low-rank named separating series]
+  \label{prop:low-rank-separators}
+  \lean{HGM.Lorentzian.low_rank_separator_families}
+  \leanok
+For each of the following groups, the given pair or its spectral dual
+satisfies the criterion of Theorem~\ref{thm:separator}. Hence the
+original companion group is thin.
+\begin{enumerate}
+\item $\M_3(j,n)$ for odd $n\in\{5,7,9\}$ and all proper odd $j<n-2$,
+together with $\M_3(3,5)$;
+\item $\N_4(j,k,n)$ with $n\ge5$ whenever $L=\ell(k+1)\le8$;
+\item $\N_3(3,6,7)$ and $\N_3(1,2,7)$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+  \leanok
+  \uses{thm:separator}
+  
+\textup{(i)} With $m=n-2\in\{3,5,7\}$ and proper odd $j<m$ \textup{(}first
+replacing a pair by its spectral dual $(f^\vee,g^\vee)$ and transporting
+thinness back when needed, e.g.\ for $\M_3(3,7)$, whose Table~1 orientation
+gives $H(0)=-1/2$ while the dual orientation gives $H(0)=3/8$\textup{)}, the
+dual separating series is
+\[
+ H(t)=\frac1{1-t^2}\left[\frac{(1+t^m)(1+t^2+\cdots+t^{m-j-2})}
+ {(1-t^j)(1-t^{2(m-j)})}-\frac m8\right],
+\]
+whose inner series has constant term $1-m/8>0$ and nonnegative remaining
+coefficients; for $\M_3(3,5)$,
+$H(t)=(1-t^2)^{-1}[(1+t^3)/((1-t^2)(1-t^3))-3/4]$ is likewise nonnegative.
+
+\textup{(ii)} Up to $a\leftrightarrow b$, the pairs $(a,b)$ with
+$L=a+b\le8$ are $(1,3),(1,5),(3,3),(1,7),(3,5)$. Their series
+$H(t)=(1-t^2)^{-1}[(1+t^a)(1+t^b)/((1-t^2)(1-t^{a+b}))-ab/(2(a+b))]$ have
+nonnegative nonconstant inner coefficients and positive constant terms
+$5/8,7/12,1/4,9/16,1/16$.
+
+\textup{(iii)} For $\N_3(3,6,7)$ ($M=14$) and $\N_3(1,2,7)$ ($M=18$), the
+exact coefficient vectors through degree $M-3$ are
+\begin{align*}
+ ([t^m]7H)_{m=0}^{11}&=(1,0,8,7,8,14,8,7,8,0,1,0),\\
+ ([t^m]H)_{m=0}^{15}&=(0,0,1,1,2,2,2,3,2,2,2,1,1,0,0,0),
+\end{align*}
+all nonnegative.
+
+\emph{Lean coverage.}
+The linked theorem gives thinness for the listed families. Its
+individual proofs check the separating series, using the dual pair
+in the proper $\M_3$ cases.
+\end{proof}
+
+\begin{lemma}[Canonical Separator Certificate Lemma]
+  \label{lem:separator-cert}
+  \lean{HGM.Lorentzian.SeparatorAndCongruence.canonical_separator_certificate, HGM.Lorentzian.SeparatorAndCongruence.unitCircle_of_cyclic_repeated_one, HGM.Lorentzian.SeparatorAndCongruence.orderOf_X_eq_of_minimal_dvd, HGM.Lorentzian.SeparatorAndCongruence.coeff_eq_residue_interpolant, HGM.Lorentzian.SeparatorAndCongruence.quad_nonneg_of_convex_check, HGM.Lorentzian.SeparatorCert.separator_cert_finite, HGM.Lorentzian.SeparatorCert.separator_cert_infinite}
+  \leanok
+Let $(f,g)$ be monic integral polynomials of odd degree $n\ge5$ with
+companion matrices $A=\Comp(f)$, $B=\Comp(g)$, $X=-B$, and $U=AB^{-1}$.
+Then $\Gamma(f,g)$ is Zariski dense in $\Orth(Q)$ and thin \textup{(}with
+$\bar\Gamma\cong\Z/2\Z*\Z$ if $\kappa_2=3$ and $\Z/2\Z*\Z/M\Z$ if
+$\kappa_2=1$\textup{)}, provided that, after possibly replacing $(f,g)$ by
+$(f^\vee,g^\vee)$, the following five exact-arithmetic conditions hold:
+\begin{enumerate}
+\item $\gcd(f,g)=1$, $A^{\pm1},B^{\pm1}\in\GL_n(\Z)$, $f=(x-1)^3p$, and
+$g=(x+1)^{\kappa_2}q$ with $\kappa_2\in\{1,3\}$, $p,q\in\Z[x]$ reciprocal
+and avoiding $\pm1$, and $p(1)>0$, $g(1)>0$ \textup{(}so
+$\lambda=p(1)/g(1)>0$\textup{)};
+\item the invariant bilinear forms of $\Gamma(f,g)$ form a line spanned by
+a nondegenerate symmetric form $Q$ of exact Lorentzian signature
+$(1,n-1)$, normalized so that the Cartan vector $e$ spanning
+$\operatorname{im}(U-I)$ satisfies $Q(e,e)=2$;
+\item $Q(e,Xe)>2$ and $\{e,Xe,\dots,X^{n-1}e\}$ spans $\Q^n$
+\textup{(}so $X$ preserves $\mathcal C_Q$ and $\Gamma(f,g)$ is Zariski
+dense\textup{)};
+\item $\det(I+X)\ne0$, $W(t)=-f(-t)/g(-t)$ satisfies
+$1+W(t)=\sum_{k\ge0}Q(e,X^ke)t^k$, $H(t)=W(t)/(1+t)^4-2\lambda/(1-t^2)$ is
+strictly proper, and either
+\begin{itemize}
+\item $\kappa_2=1$, $F_X(x)=-g(-x)$ divides $x^M-1$ minimally for $M\ge3$,
+and $[t^m]H\ge0$ for all $0\le m\le M-3$; or
+\item $\kappa_2=3$, $(1-t^P)^3H(t)$ is a polynomial of degree $<3P$
+for an explicit $P\ge1$, and for each $0\le r<P$ the quadratic
+$q_r(k)=a_rk^2+b_rk+c_r$ interpolating $(h_r,h_{P+r},h_{2P+r})$ at
+$k=0,1,2$ satisfies $a_r>0$ \textup{(}or $a_r=0,b_r\ge0$\textup{)} and
+$q_r(k)\ge0$ for all integers $k\ge0$;
+\end{itemize}
+\item $n\ge5$ and either $\ord(X)=\infty$ or $\ord(X)=M\ge3$
+\textup{(}free-product thinness obstruction\textup{)}.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{thm:separator, lor:prop:density, lem:free-product-thin}
+  
+Conditions~\textup{(1)}--\textup{(4)} verify the hypotheses of
+Theorem~\ref{thm:separator} and Proposition~\ref{lor:prop:density}\textup{(a)}
+directly from $(f,g)$ \textup{(}in particular, every cyclic Lorentzian isometry
+with $(x-1)^2$ dividing its characteristic polynomial fixes a nonzero null
+vector and hence has unit-circle spectrum, so $f$ and $g$ both have
+unit-circle spectrum from~\textup{(1)}, \textup{(2)}, and~\textup{(4)}\textup{)}.
+Under~\textup{(4)}, if $\kappa_2=1$ then
+Theorem~\ref{thm:separator}\textup{(b)} applies directly; if $\kappa_2=3$,
+writing $R(t)=(1-t^P)^3H(t)$ of degree $<3P$ and expanding
+$(1-t^P)^{-3}=\sum_{k\ge0}\binom{k+2}{2}t^{kP}$ gives
+$h_{kP+r}=R_r\binom{k+2}{2}+R_{P+r}\binom{k+1}{2}+R_{2P+r}\binom{k}{2}$,
+which is quadratic in $k$ for all $k\ge0$ and therefore coincides with
+$q_r(k)$; convexity of $q_r$ (checked at $k=0$ and, if $a_r>0$ and $b_r<0$,
+at $\lfloor-b_r/(2a_r)\rfloor$ and $\lceil-b_r/(2a_r)\rceil$) certifies
+$h_m\ge0$ for all $m\ge0$, giving Theorem~\ref{thm:separator}\textup{(a)}.
+Condition~\textup{(5)} invokes Lemma~\ref{lem:free-product-thin}.
+
+\emph{Lean~4:} Formally verified unconditionally for arbitrary monic integral companion pairs $(f,g)$ of odd degree $n\ge5$ (with optional spectral dualization, automatic unit-circle spectrum derivation from repeated root $1$ or minimal $X^M-1$ divisibility, and general period-$P$ residue-class quadratic interpolation) in \texttt{HGM.Lorentzian.SeparatorAndCongruence.canonical\_separator\_certificate}.
+\end{proof}
+
+\begin{corollary}
+  \label{cor:separator-45}
+  \lean{HGM.Lorentzian.SeparatorAndCongruence.separator_45_thin, HGM.Lorentzian.SeparatorAndCongruence.separator_primary_partition, HGM.Lorentzian.SeparatorCases.separator_49_thin, HGM.Lorentzian.Classification.inventory387_audit}
+  \leanok
+All $45$ primary canonical-separator classes in degrees $n\in\{5,7,9\}$
+\textup{(}$9$ in degree~$5$, $15$ in degree~$7$, and $21$ in degree~$9$,
+comprising $30$ classes from Table~1 and $15$
+additional classes with LMFDB labels \cid{A1.1.1.6\_B2.12}, \cid{A1.1.1.10\_B2.18},
+\cid{A1.1.1.8\_B2.3.12}, \cid{A1.1.1.8\_B2.9}, \cid{A1.1.1.4.6\_B2.9}, \cid{A1.1.1.14\_B2.24}, \cid{A1.1.1.14\_B2.20},
+\cid{A1.1.1.14\_B2.15}, \cid{A1.1.1.6.12\_B2.20}, \cid{A1.1.1.6.12\_B2.15}, \cid{A1.1.1.3.12\_B2.2.2.18}, \cid{A1.1.1.3.12\_B2.2.2.14}, \cid{A1.1.1.6.10\_B2.15}, \cid{A1.1.1.9\_B2.2.2.14},
+\cid{A1.1.1.9\_B2.2.2.6.10}\textup{)} are Zariski dense and thin, with projective
+free-product presentations $\Z/2\Z*\Z$ or $\Z/2\Z*\Z/M\Z$.
+\end{corollary}
+\begin{proof}
+  \leanok
+  \uses{lem:separator-cert}
+  Each of the $45$ primary classes (and the four overlap classes \cid{A1.1.1.10\_B2.6.12}, \cid{A1.1.1.18\_B2.30}, \cid{A1.1.1.18\_B2.24}, \cid{A1.1.1.18\_B2.20}) satisfies Lemma~\ref{lem:separator-cert}, establishing Zariski density, thinness, and the exact projective free-product presentations $\Z/2\Z*\Z$ or $\Z/2\Z*\Z/M\Z$.
+
+\emph{Lean~4:} Verified unconditionally in \texttt{HGM.Lorentzian.SeparatorAndCongruence.separator\_45\_thin} (all $45=9+15+21$ primary classes with exact projective free products) and \texttt{HGM.Lorentzian.SeparatorAndCongruence.separator\_primary\_partition} (exact kernel verification of the $30+15$ partition against all admissible Table~1 families modulo spectral duality and pairwise distinctness of all $45$ spectral classes).
+\end{proof}
+
+\section{Cusp quotients and reflection paths}
+\label{sec:cusp-reflection}
+
+\begin{lemma}[Cusp Quotient Lemma]
+  \label{lem:cusp-quotient}
+  \lean{HGM.Lorentzian.RationalCore.vertical_of_raw_integral_companions, HGM.Lorentzian.RationalCore.HasVerticalModel, HGM.Lorentzian.RationalCore.vertical_of_polynomials, HGM.Lorentzian.RationalCore.vertical_of_companions, HGM.Lorentzian.RationalCore.VerticalConclusion, HGM.Lorentzian.VerticalOrbitLattice.CuspLattice, HGM.Lorentzian.VerticalRealization.cusp_quotient_of_core, HGM.Lorentzian.VerticalRealization.odd_vertical_lattices, HGM.Lorentzian.VerticalRealization.even_vertical_lattices, HGM.Lorentzian.VerticalRealization.even_vertical_sphere, HGM.Lorentzian.VerticalRealization.Data.cuspLattice, HGM.Lorentzian.VerticalRealization.Data.cuspLattice_of_mem, HGM.Lorentzian.VerticalRealization.Data.rootRefl_mem_orthPlus, HGM.Lorentzian.VerticalRealization.Data.cuspStab_iff_line, HGM.Lorentzian.VerticalRealization.Data.reflectionQuotient_virtuallyAbelian, HGM.Lorentzian.VerticalRealization.Data.reflectionQuotient_index_eq_zero, HGM.Lorentzian.VerticalRealization.Data.thin_of_reflectionQuotient, HGM.Lorentzian.VerticalRealization.Data.vertical_fixed_projection, HGM.Lorentzian.VerticalSphereIdentity.sphereCore_factorization, HGM.Lorentzian.VerticalSphereIdentity.sphereCore_eval_one, HGM.Lorentzian.VerticalSphereIdentity.model_minpoly_eq_sphere, HGM.Lorentzian.CanonicalCusp.canonical_cusp}
+  \leanok
+Let $(f,g)$ arise from an interlacing core $(P_0,Q_0)$ by either
+vertical surgery of odd degree. In the realization constructed in
+Theorem~\ref{thm:universal-ade}\textup{(c)}, put $c=(2,0,0)$,
+$r_0=e-2c$ and $Z=J\sigma_{r_0}$, where $\sigma_{r_0}$ is reflection
+in $r_0$. Set $\LL_0=\sum_{k\in\Z}\Z X^ke$.
+Let $\LL$ be either $\LL_0$ \textup{(}if
+$r_0\in\LL_0$\textup{)} or the canonical saturation $\LL^+=\LL_0+\Z r_0$.
+\begin{enumerate}
+\item[(a)] $\LL$ is a full even integral lattice preserved by $X$, $J$,
+$\sigma_{r_0}$, and $Z$.
+\item[(b)] The image of $\langle X,J\rangle$ in $\Orth^+(\LL)/R_{-2}(\LL)$ is
+virtually abelian. Hence $\Gamma(f,g)$ is thin whenever
+$\Orth^+(\LL)/R_{-2}(\LL)$ is neither finite nor virtually abelian.
+\item[(c)] \textup{(Algebraic sphere-root criterion.)} For an even-degree core
+$(P_0,Q_0)$ in the vertical orientation $S_0=\Comp(Q_0)$, setting
+$k(x)=(x-1)^2Q_0(-x)/(x^2-1)\in\Z[x]$, we have the exact identity
+\[
+ k(X)e=2P_0(-1)c.
+\]
+In particular, if $P_0(-1)=1$, then $r_0=e-k(X)e$ already lies in $\LL_0$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+  \uses{thm:universal-ade}
+  \leanok
+\textup{(a)} Direct calculation gives $Q(r_0,X^ke)=Q(e,X^ke)-2\in\Z$,
+$Q(r_0,r_0)=-2$, $Xr_0=r_0+Xe-e$, and $Jr_0=-r_0$, so $\LL^+$ is even,
+integral, and $(X,J)$-invariant; hence $Z=J\sigma_{r_0}$ preserves $\LL$.
+
+\textup{(b)} Modulo $R_{-2}(\LL)$, $J$ has the same image as $Z$, so
+$\langle X,J\rangle$ maps into the image of the cusp stabilizer
+$\operatorname{Stab}_{\Orth^+(\LL)}(\R c)$. That stabilizer acts on the
+definite lattice $(c^\perp\cap\LL)/(\R c\cap\LL)$ \textup{(}quotienting by
+the primitive integral generator of the rational null line $\R c\cap\LL$\textup{)}
+through a finite group, with
+abelian unipotent kernel; hence it is virtually abelian, and its image in
+any non-virtually-abelian quotient has infinite index.
+
+\textup{(c)} The minimal polynomial of $X$ on $V$ is
+$(x-1)^3\widetilde Q_0(x)$ where $\widetilde Q_0(x)=Q_0(-x)/(x^2-1)$, so
+$k(X)e$ is annihilated by $X-I$ and is therefore a multiple of $c$. Taking
+second differences of the quadratic growth in~(3.2.5)
+gives $k(X)e=(\|b\|^2/2)\widetilde Q_0(1)\cdot2c$, where $b$ is the
+$1$-fixed component of $\beta$. Computing the residue of
+$1-P_0(-t)/Q_0(-t)$ at $t=1$ gives $\|b\|^2=-4P_0(-1)/Q_0'(-1)$, while
+$\widetilde Q_0(1)=-Q_0'(-1)/2$; multiplying yields~(3.4.2).
+
+\emph{Lean coverage.}
+Lean constructs the vertical realization with $S_0=\Comp(P_0)$
+for odd $M$ and $S_0=\Comp(Q_0)$ for even $M$. The inputs can also be
+the original coprime integral cyclotomic pair of degree $n\ge5$ and
+its invariant Lorentzian form. If either polynomial has a repeated
+root at $-1$, Lean interchanges the pair as needed and selects the
+vertical surgery. All conclusions apply on the resulting model,
+with~(c) restricted to even $M$. Both lattices are full, discrete, integral and
+even. The four operators preserve $\LL^+$ and also $\LL_0$ when
+$r_0\in\LL_0$.
+
+Lean proves virtual abelianness in the actual positive-sheet
+reflection quotient using bounded integral pairings. Only the
+thinness implication needs a non-virtually-abelian ambient quotient.
+Finite groups are virtually abelian. Identifying which lattices are
+reflective or Borcherds is a separate classification problem.
+
+For even $M$ Lean proves exact division over $\Z$, the vector
+formula and $\LL^+=\LL_0$ in the unit endpoint case. It derives the
+fixed-projection norm by polynomial identities and second differences.
+In this row the model has a unique fixed vector pairing to $1$ with the seed,
+proved directly in companion recurrence coordinates.
+\end{proof}
+
+\begin{proposition}[All thirty doubled-$E_8$ classes in degree $17$]
+  \label{prop:doubled-E8}
+  \lean{HGM.Lorentzian.CuspReflectionData.doubled_E8_cusp, HGM.Lorentzian.InventoryDispatch.residualDispatchS_ok, HGM.Lorentzian.InventoryDispatch.residual_origin_thin, HGM.Core.HoroballCusp.HoroballCert.cusp_sup_reflections_index_eq_zero, HGM.Lorentzian.theorem_D_raw_integral_companions}
+  \leanok
+Every one of the $30$ integral Lorentzian classes in degree $n=17$ arising
+from the $15$ degree-$8$ sporadic seeds~\textup{L--Z} \textup{(}both
+pre-dilation signs, $\ell=2$\textup{)} is thin. Consequently, \emph{every}
+integral cyclotomic Lorentzian hypergeometric monodromy group of odd degree
+$n\ge11$ is thin.
+\end{proposition}
+\begin{proof}
+  \leanok
+  \uses{lem:cusp-quotient, thm:uniform-ade, prop:star-witnesses, eng:horoball-cusp, eng:compatible-cusp}
+  
+For every seed L--Z (both signs), the reciprocal polynomial $P$ is
+$\Phi_{30}$, $\Phi_{20}$, $\Phi_{24}$, or $\Phi_{15}$, so $P(1)=1$ and
+after dilation $x\mapsto x^2$ we have $P_0(-1)=P(1)=1$. Since the two
+even-degree surgeries are spectral duals, take the vertical realization;
+Lemma~\ref{lem:cusp-quotient}\textup{(c)} puts $r_0=e-k(X)e$ directly into
+the \emph{original} orbit lattice $\LL_0$. Exact Smith normal form
+computation on the $30$ Toeplitz orbit Gram matrices (verified in
+\texttt{certificates/cusp\_reflection/}) shows that $\LL_0^*/\LL_0\cong\Z/d\Z$
+is cyclic with
+\[
+ d\in\{16,32,48,64,96,112,160,240\}
+\]
+occurring with multiplicities $9,6,5,2,2,3,2,1$, respectively. None is
+$2$-elementary, so by Table~5 none is $2$-reflective; and
+none matches the two rank-$17$ Borcherds groups~(3.4.1).
+Lemma~\ref{lem:cusp-quotient}\textup{(b)} proves thinness for all $30$
+classes. Combining this with Theorem~\ref{thm:uniform-ade} and
+Proposition~\ref{prop:star-witnesses}\textup{(i)} exhausts every finite
+core in every odd degree $n\ge11$.
+
+\emph{Remark on proof route (Nikulin / [BM23] vs.\ Lean horoball/compatible-cusp engines).}
+In the manuscript, non-reflectivity and non-Borcherds exclusion of the $30$ lattices are read off from Smith normal forms via Table~5 (Nikulin) and~[BM23]. In Lean~4, \texttt{CuspReflectionData.doubled\_E8\_cusp} and \texttt{theorem\_D\_raw\_integral\_companions} prove thinness of all $30$ doubled-$E_8$ classes (both signs and dual surgeries) and every integral Lorentzian group of odd degree $n\ge11$ unconditionally via the horoball and compatible-cusp engines (Theorems~\ref{eng:horoball-cusp} and~\ref{eng:compatible-cusp}), without invoking Nikulin or~[BM23].
+\end{proof}
+
+\begin{lemma}[Full-Group Cartan-Path Lemma]
+  \label{lem:cartan-path}
+  \lean{HGM.Lorentzian.CartanPath.IsCartanPath, HGM.Lorentzian.CartanPath.exists_refl_of_cartan_path, HGM.Lorentzian.CartanPath.cartan_path_finite_quotient, HGM.Lorentzian.CartanPath.cartan_path_finite_quotient_plus, HGM.Lorentzian.CartanPath.cartan_path_index_eq_zero, HGM.Lorentzian.CartanPath.cartan_finite_order_alt_finite_quotient, HGM.Lorentzian.CartanPath.cartan_finite_order_alt_index_eq_zero, HGM.Lorentzian.CartanPath.cartan_finite_order_alt_signed_plus, HGM.Lorentzian.CuspReflection.index_eq_zero_of_cartan_path, HGM.Lorentzian.RationalRealizationAndEichler.subgroup_index_eq_zero_of_commuting_finite_quotient, HGM.Lorentzian.RationalRealizationAndEichler.root_norm_neg_two_of_pairing_three, HGM.Lorentzian.cartan_root_edge, HGM.Lorentzian.CuspReflection.lineStab_finite, HGM.Lorentzian.CuspReflection.reflSubgroup_normal, HGM.Core.HoroballCusp.reflection_quotient_index_eq_zero, HGM.Lorentzian.cusp_reflection_quotient}
+  \leanok
+Let $\LL$ be an even integral lattice of signature $(1,n-1)$ and
+put $R=R_{-2}(\LL)$.
+\begin{enumerate}
+\item Let $X,J\in\Orth^+(\LL)$ with $J$ stabilizing $\R e$ for
+$e\in\LL$ of norm $2$. Suppose $e=v_0,\ldots,v_r=Xe$ is a path
+of norm-$2$ vectors in $\LL$ with $Q(v_{i-1},v_i)=3$ at each step.
+Then $\langle X,J\rangle$ has finite image in $\Orth^+(\LL)/R$.
+It suffices more generally that some $w\in R$ sends $e$ to $Xe$.
+\item Let $X,U\in\Orth(\LL)$ with $X$ of finite order and $U^2=I$.
+If $sUs^{-1}=XUX^{-1}$ for some $s\in R$, then both
+$\langle U,X\rangle$ and $\langle U,-X\rangle$ have finite image
+in $\Orth(\LL)/R$. This applies to $U=I-eQ(e,\cdot)$ for a real
+vector $e$ of norm $2$ whenever $U$ preserves $\LL$.
+\end{enumerate}
+In either case, if $R$ has infinite index in $\Orth(\LL)$, then so
+does each indicated subgroup.
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{prop:polynomial-form}
+
+For each step, $r_i=v_{i-1}-v_i\in\LL$ has norm $-2$ and
+$\sigma_{r_i}(v_{i-1})=v_i$. Thus $w=\sigma_{r_r}\cdots\sigma_{r_1}\in R$
+sends $e$ to $Xe$. For any such $w$, both $w^{-1}X$ and $J$ lie in
+the stabilizer of $\R e$ in $\Orth^+(\LL)$, which is finite because
+$e^\perp$ is negative definite. Hence $\langle X,J\rangle$ has finite
+image in $\Orth^+(\LL)/R$ and therefore also in $\Orth(\LL)/R$.
+
+In the second case, work in $\Orth(\LL)/R$ since $U$ may reverse
+the positive sheet. The conjugacy identity gives commuting images of
+$U$ and $X$, both of finite order. They generate a finite subgroup,
+which remains finite on adjoining the central sign. In either case a
+finite image in an infinite quotient forces infinite index.
+
+\emph{Lean~4:} Both parts—including the inductive construction of $w\in R$ from an arbitrary Cartan path (\texttt{exists\_refl\_of\_cartan\_path}), the unconditional finite-image conclusions in $\Orth^+(\LL)/R$ and $\Orth(\LL)/R$ independently of the index of $R$ (\texttt{cartan\_path\_finite\_quotient}, \texttt{cartan\_path\_finite\_quotient\_plus}, \texttt{cartan\_finite\_order\_alt\_finite\_quotient}), and the infinite-index consequences—are formally verified in \texttt{HGM.Lorentzian.CartanPath}.
+\end{proof}
+
+\begin{proposition}[Full-spectrum named families and two special lattices]
+  \label{prop:named-nonreflective}
+  \lean{HGM.Lorentzian.CuspReflection.named_nonreflective_cusps}
+  \leanok
+For every $n\in\{5,7,9\}$, all admissible groups in
+$\M_1(j,n)$, $\M_2(j,n)\setminus\{\M_2(3,5)\}$, $\N_1(j,n,n)$,
+$\N_2(j,n-1,n)$, $\N_1(1,1,n)$, and $\N_2(1,2,7)$ are thin.
+\end{proposition}
+\begin{proof}
+  \leanok
+  \uses{thm:eight-families, lem:cartan-path}
+  
+\emph{Four full-spectrum families.} In the $D_N$ orientation
+$W(t)=\mathcal L(t)^2(1-t^a)(1-\sigma t^{N-a})/(1-\sigma t^N)$
+($\sigma\in\{\pm1\}$), if $a=1$ (or $N-a=1$, $\sigma=+1$) then
+$Q(e,Xe)=3$ gives a direct length-$1$ Cartan path in $\LL'=\LL_0$. For
+$2\le a\le N-2$, set $S_a(z)=1+z+\cdots+z^{a-1}$,
+$R_a(z)=z(1-z^{a-1})/((1+z)S_a(z))$, and
+$\Psi_a(z)=((1+z)/(1-z))^2(1-z^a)(1-z^{-a})$. Then
+$\Psi_a(z)R_a(z)=P_a(z):=z^a+2\sum_{h=2}^{a-1}z^h+z-1-2\sum_{h=1}^{a-2}z^{-h}-z^{1-a}$
+and $\Psi_a(z)R_a(z)R_a(z^{-1})=z^{a-1}-2+z^{1-a}$. Since $(1+x)S_a(x)$ is
+coprime to $F_X(x)/(x-1)$, the rational vector $r=R_a(X)e$ is well defined,
+and the spectral weights $c_\lambda=\Psi_a(\lambda)/N$ ($\lambda\ne1$;
+$c_1=4a$ for $\sigma=-1$, $4a(N-a)/N$ for $\sigma=+1$) give integral
+correlations $Q(e,X^kr),Q(r,X^kr)\in\Z$, with $Q(r,r)=-2$, $Q(e,r)=-1$,
+$Q(Xe,r)=1$. Thus $w=e-r$ gives a length-$2$ path $e,w,Xe$ in the even
+$(X,U)$-invariant overlattice $\LL'=\LL_0+\sum_{i=0}^{2N-1}\Z X^ir$.
+Moreover, the $X$-fixed projection $v_{\mathrm{fix}}=|X|^{-1}\sum_kX^ke$
+satisfies $y:=v_{\mathrm{fix}}/c_1\in(\LL')^*$ with $Q(2y,2y)=4/c_1$,
+which equals $1/a\notin2\Z$ ($\sigma=-1$) or $N/(a(N-a))\notin\Z$
+($\sigma=+1$), proving $\LL'$ is never $2$-elementary.
+
+Finally, $|\det(Q|_{\LL_0})|=|\Res(F_X,f(-x))|$, excluding Table~5:
+\begin{itemize}
+\item $\M_1(j,n)$: $|\det(Q|_{\LL_0})|=4nj\,4^{d-1}$ ($d=\gcd(n,j)$), and
+for $j\ge3$, $\Res(S_j,(x^n+1)/(x+1))=2^{d-1}$ forces $[\LL':\LL_0]$ to be
+a power of~$2$, leaving odd determinant part $nj\ge15$ (absent from
+Table~5); for $j=1$, $|\det|=4n\in\{20,28,36\}$.
+\item $\M_2(j,n)\setminus\{\M_2(3,5)\}$: $j=1,2$ are in
+Theorem~\ref{thm:eight-families}; $a=1$ ($n=7,9$) has $|\det|=64$; the five
+remaining pairs $(n,a)\in\{(7,3),(9,3),(9,4),(9,5),(9,6)\}$ have
+$[\LL':\LL_0]\in\{4,1,16,1,4\}$ (determined by $2r\bmod2\LL_0$) and
+$|\det(Q|_{\LL'})|\in\{192,192,64,320,96\}$, all exceeding the rank-$7$
+and rank-$9$ discriminants in Table~5.
+\item $\N_1(j,n,n)$: $\Res(S_a,(x^{n+1}-1)/(x^2-1))=1$ gives $r\in\LL_0$
+with $|\det|=(n+1)a(n+1-a)\in\{30,56,120,90,210\}$, absent from
+Table~5.
+\item $\N_2(j,n-1,n)$: $\Res((1+x)S_a,(x^n-1)/(x-1))=1$ gives $r\in\LL_0$
+with $|\det|=4a(n-a)\ge24$ for $n=7,9$ and $|\det|=24$ for $n=5,a=2$; for
+$n=5,a=1$, $\LL_0$ has Gram first row $(2,3,4,4,3)$ and cyclic SNF $(16)$,
+whereas the unique rank-$5$ determinant-$16$ entry in Table~5
+is $\langle-4\rangle\oplus D_4$ with SNF $(2,2,4)$.
+\end{itemize}
+
+\emph{Two special lattices.} For $\N_1(1,1,n)$ ($n\in\{5,7,9\}$; also
+in~[Park2013, Corollary~2.5.4]), on $\LL_0$ the rescaled form $q=Q/2$
+is integral with determinant $n^2$, its index-$2$ even sublattice
+$\LL_{\mathrm{even}}=\{\sum v_ie_i:\sum v_i\text{ even}\}$ has determinant
+$4n^2\in\{100,196,324\}$ (non-$2$-elementary and absent from
+Table~5), and $r=e-Xe\in\LL_{\mathrm{even}}$ satisfies
+$q(r,r)=-2$ and $s_rUs_r=XUX^{-1}$. For $\N_2(1,2,7)$, the dual orbit
+lattice has Gram first row $(2,4,8,11,12,12,11)$ and determinant~$216$;
+adjoining $v_{\mathrm{fix}}=(e_0+e_3+e_6)/3$ produces an even
+$(X,U)$-invariant overlattice $\LL_1$ of index~$3$ and determinant~$24$
+(absent from Table~5), in which
+$w=v_{\mathrm{fix}}+e_1-e_2+e_3-e_4$ satisfies $Q(w,w)=2$ and
+$Q(e,w)=Q(Xe,w)=3$. Lemma~\ref{lem:cartan-path} finishes every case.
+
+\emph{Lean coverage.}
+Lean proves thinness for all the indicated parameters. Its direct
+index arguments and the earlier free-product results suffice for this
+conclusion. The displayed lattice determinants, resultant calculations
+and comparisons with Table~5 are separate parts of the paper's proof.
+\end{proof}
+
+\begin{lemma}[Reflection- and Cusp-Quotient Certificate Lemma]
+  \label{lem:cusp-refl-cert}
+  \lean{HGM.Lorentzian.CuspReflection.cusp_cert, HGM.Lorentzian.CuspReflection.cartan_path_cert}
+Let $(f,g)$ be monic integral polynomials of odd degree $n\ge5$ with
+companion matrices $A=\Comp(f)$, $B=\Comp(g)$, $X=-B$, $U=AB^{-1}$, and
+$J=-U$. Then $\Gamma(f,g)$ is Zariski dense and thin provided the following
+six exact-arithmetic conditions hold on a full lattice $\LL\subset\Q^n$
+\textup{(}specified by an invertible matrix $M\in\GL_n(\Q)$ and positive
+rational scale $q_{\mathrm{scale}}$\textup{)}:
+\begin{enumerate}
+\item $\gcd(f,g)=1$ and $A^{\pm1},B^{\pm1}\in\GL_n(\Z)$;
+\item the invariant bilinear forms of $\Gamma(f,g)$ form a line spanned by
+a nondegenerate symmetric form $Q$ of exact Lorentzian signature $(1,n-1)$,
+normalized so that the Cartan vector $e$ spanning $\operatorname{im}(U-I)$
+satisfies $Q(e,e)=2$;
+\item $|Q(e,Xe)|>2$ and $\{e,Xe,\dots,X^{n-1}e\}$ spans $\Q^n$
+\textup{(}Zariski density\textup{)};
+\item under $Q_\LL=q_{\mathrm{scale}}Q$, the lattice $\LL=M\Z^n$ is even,
+integral, and preserved by $X$ and $U$;
+\item one of the following two quotient conditions holds on $(\LL,Q_\LL)$:
+\begin{itemize}
+\item \emph{Cusp quotient:} there is $r_0\in\LL$ with $Q_\LL(r_0,r_0)=-2$
+such that $c=e-r_0$ is nonzero isotropic, $Xc=c$, and $Z=J\sigma_{r_0}$
+fixes $c$;
+\item \emph{Cartan path:} explicit $(-2)$-roots $r_1,\dots,r_k\in\LL$
+satisfy $\sigma_{r_k}\cdots\sigma_{r_1}(e)=Xe$;
+\end{itemize}
+\item the exact Smith normal form of the Gram matrix of $(\LL,Q_\LL)$ is
+not $2$-elementary \textup{(}maximum invariant factor $>2$\textup{)}, is
+absent from Table~5, and in the cusp-quotient case is also
+absent from the rank-$n$ Borcherds list of~[BM23].
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+  \uses{lor:prop:density, lem:cusp-quotient, lem:cartan-path}
+  
+Conditions~\textup{(1)}--\textup{(4)} establish Zariski density
+(Proposition~\ref{lor:prop:density}\textup{(a)}) and integrality on $\LL$.
+The cusp-quotient and Cartan-path alternatives in~\textup{(5)}--\textup{(6)}
+verify Lemma~\ref{lem:cusp-quotient}\textup{(b)} and
+Lemma~\ref{lem:cartan-path}, respectively, using Table~5
+and~[BM23].
+
+\emph{Remark on external literature (Nikulin / [BM23]).}
+Lemma~\ref{lem:cusp-refl-cert} states the manuscript's broader certificate formulation relying on Table~5 (Nikulin's $2$-reflective classification) and~[BM23] for condition~\textup{(6)} on arbitrary scaled lattices. In Lean~4, every thinness application in Corollary~\ref{cor:cusp-refl-closure} bypasses Table~5 and~[BM23] completely via the unconditional horoball and compatible-cusp engines (Theorems~\ref{eng:horoball-cusp} and~\ref{eng:compatible-cusp}); Lemma~\ref{lem:cusp-refl-cert} is preserved verbatim without weakening.
+\end{proof}
+
+\begin{corollary}
+  \label{cor:cusp-refl-closure}
+  \lean{HGM.Lorentzian.CuspReflectionData.deg9_cusp_quotients_thin, HGM.Lorentzian.CuspReflectionData.cartan_path_25_thin, HGM.Lorentzian.CuspReflectionData.doubled_E8_cusp}
+  \leanok
+The following classes are Zariski dense and thin \textup{(}proved in the
+manuscript via Lemma~\ref{lem:cusp-refl-cert}, and unconditionally in Lean~4
+via Theorems~\ref{eng:horoball-cusp}--\ref{eng:compatible-cusp}\textup{)}:
+\begin{enumerate}
+\item all $23$ additional nonreflective classes in degrees $7$ and $9$
+admitting Cartan paths of length $k\le3$ in $\LL_0$ \textup{(}$9$ in
+degree~$7$ and $14$ in degree~$9$\textup{)}, together with the degree-$9$
+pair $(\Phi_1^3\Phi_7,\Phi_2^3\Phi_6\Phi_{10})$ \textup{(}\cid{A1.1.1.7\_B2.2.2.6.10},
+length-$1$ Cartan path in $\LL_0$, SNF $(2,16,16)$\textup{)} and the
+degree-$7$ pair $(\Phi_1^3\Phi_5,\Phi_2\Phi_3\Phi_{12})$
+\textup{(}\cid{A1.1.1.5\_B2.3.12}, length-$2$ Cartan path $e,w,Xe$ with
+$w=r_0-e_1+2e_2-2e_3+e_4$ in the dual index-$3$ canonical saturation
+$\LL^+=\LL_0+\Z r_0$, $r_0=e-\frac13k(X)e=(2,1,0,0,0,1,-1)/3$, cyclic
+discriminant $24$, absent from Table~5\textup{)};
+\item the $6$ degree-$9$ cusp-quotient classes
+\cid{A1.1.1.4.12\_B2.24}, \cid{A1.1.1.4.12\_B2.20}, \cid{A1.1.1.6.8\_B2.20}, \cid{A1.1.1.4.8\_B2.24},
+\cid{A1.1.1.4.8\_B2.20}, \cid{A1.1.1.3.4.6\_B2.24} \textup{(}on $\LL_0$, with discriminants
+$256,400,48,2592,800,768$, absent from Table~5 and the
+rank-$9$ Borcherds list of~[BM23]\textup{)}, and all $30$
+doubled-$E_8$ degree-$17$ classes of Proposition~\ref{prop:doubled-E8}.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+  \leanok
+  \uses{lor:prop:density, lem:cusp-quotient, lem:cartan-path, prop:doubled-E8, prop:star-witnesses, eng:horoball-cusp, eng:compatible-cusp}
+  In the manuscript, exact-arithmetic certificates verify conditions~\textup{(1)}--\textup{(6)} of Lemma~\ref{lem:cusp-refl-cert} for all $25$ Cartan-path classes in~\textup{(i)} and all $6+30$ cusp-quotient classes in~\textup{(ii)}.
+
+\emph{Remark on proof route (Lemma~\ref{lem:cusp-refl-cert} vs.\ Lean horoball/compatible-cusp engines).}
+In Lean~4, \texttt{CuspReflectionData.cartan\_path\_25\_thin}, \texttt{CuspReflectionData.deg9\_cusp\_quotients\_thin}, and \texttt{CuspReflectionData.doubled\_E8\_cusp} prove Zariski density and thinness unconditionally for all $25+6+30$ classes via Theorems~\ref{eng:horoball-cusp} and~\ref{eng:compatible-cusp} (and via Proposition~\ref{prop:star-witnesses}\textup{(ii)} for the three overlapping degree-$9$ ADE classes \cid{A1.1.1.4.12\_B2.20}, \cid{A1.1.1.4.8\_B2.24}, \cid{A1.1.1.4.8\_B2.20}), without invoking Table~5 (Nikulin),~[BM23], or asserting the Smith-normal-form exclusions of Lemma~\ref{lem:cusp-refl-cert}\textup{(6)}.
+\end{proof}
+
+\section{Congruence barriers and the twelve reflective exceptions}
+\label{sec:twelve}
+
+Table~6 of the manuscript identifies the $12$ reflective residual classes with their classical ambient lattices ($\Z\oplus D_4$, $U\oplus A_1\oplus A_2^2$, $U\oplus A_7$, etc.); all twelve integral Gram isometries are certified in Lean~4 by \texttt{HGM.Lorentzian.CuspReflectionData.table\_6\_reflective\_isometries}.
+
+\begin{lemma}[Congruence Separating-Hyperplane Certificate Lemma]
+  \label{lem:congruence-separator}
+  \lean{HGM.Lorentzian.SeparatorAndCongruence.congruence_separator_orbit_barrier, HGM.Lorentzian.SeparatorAndCongruence.exists_int_transverse_of_isotropic, HGM.Lorentzian.SeparatorAndCongruence.congruence_separator_null_escape, HGM.Lorentzian.SeparatorAndCongruence.signed_companion_thin_transfer, HGM.Lorentzian.SeparatorAndCongruence.congruence_separator_complete, HGM.Lorentzian.CongruenceBarrier.congruence_separator_two_reflections, HGM.Lorentzian.RationalRealizationAndEichler.index_eq_zero_of_eichler_escape, HGM.Lorentzian.RationalRealizationAndEichler.eichlerTransvIntOrth, HGM.Lorentzian.RationalRealizationAndEichler.forall_eichlerTransv_iterate_bilin_pos, HGM.Lorentzian.CuspReflectionData.table_6_reflective_isometries}
+  \leanok
+Let $(f,g)$ be monic integral polynomials of odd degree $n\ge3$ with
+companion matrices $A=\Comp(f)$, $B_0=\Comp(g)$, and
+$\Gamma_0=\langle A,B_0\rangle$. Then $\Gamma_0$ is Zariski dense in its
+orthogonal group and thin provided there exist a rational space $(V,B)$ of
+signature $(n-1,1)$, full lattices $L_{\mathrm{root}}\subset L\subset V$
+with $B(L_{\mathrm{root}},L_{\mathrm{root}})\subset\Z$, matrices
+$X,J\in\Orth^+(V,B)$ and $T\in\GL_n(\Q)$, a timelike vector $p\in L$, a
+spacelike vector $v\in L_{\mathrm{root}}$, and a finite-index sublattice
+$M\subset L$ satisfying:
+\begin{enumerate}
+\item $A^{\pm1},B_0^{\pm1}\in\GL_n(\Z)$;
+\item the invariant bilinear forms of $\Gamma_0$ form a line spanned by a
+nondegenerate symmetric form of exact Lorentzian signature $(n-1,1)$;
+\item $\Gamma_0$ is Zariski dense \textup{(}certified either by
+$|\delta|>2$ and cyclic orbit, or by a list $D$ of words giving timelike
+reflections whose exceptional vectors span $\Q^n$\textup{)};
+\item $T$ intertwines $(A,B_0)$ with $(JX,-X)$ \textup{(}up to sign\textup{)},
+$\Gamma=\langle X,J\rangle\le\Orth^+(V,B)$ preserves both $L$ and
+$L_{\mathrm{root}}$, and $B(p,p)<0$, $Xp=p$, $J^2=I$, $B(p,Jp)<0$;
+\item $M\subset L$ is $\Gamma$-invariant, $v\in L_{\mathrm{root}}$
+satisfies $B(v,v)=N>0$ and $B(p,v)<0$, and $\cO\subset\overline L:=(L/M)/\{\pm1\}$
+is a finite $\Gamma$-invariant subset containing $\pi(v)$
+\textup{(}$\pi\colon L\to\overline L$\textup{)};
+\item the crossing set
+\[
+ S_{\mathrm{cross}}:=\bigl\{r\in L_{\mathrm{root}}:B(r,r)=N,\ B(p,r)<0,\ B(Jp,r)\ge0\bigr\}
+\]
+satisfies $\pi(S_{\mathrm{cross}})\cap\cO=\varnothing$;
+\item \textup{(Escape to infinite index.)} Either there exists
+$w\in L_{\mathrm{root}}$ with $B(w,w)=N$, $B(p,w)<0$, and $B(v,w)=-M_0$
+with $M_0>N$ such that the reflections $s_v,s_w$ preserve $L$
+\textup{(}so $h:=s_vs_w\in\Orth^+(L)$\textup{)}, or there exists a nonzero
+rational isotropic vector $y\in V$ with $B(y,y)=0$, $B(y,p)<0$, and
+$B(y,v)>0$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{lor:prop:density}
+  
+Conditions~\textup{(1)}--\textup{(4)} establish integrality, Zariski
+density (Proposition~\ref{lor:prop:density}), and rational conjugacy of
+$\Gamma_0$ with $\Gamma$ up to $-I$. We prove $B(p,\gamma^{-1}v)<0$ for
+all $\gamma\in\Gamma$ by induction on the word length of $\gamma^{-1}$ in
+$\{X^{\pm1},J\}$. For $\gamma=I$ this is~\textup{(5)}. Assume
+$r=\gamma^{-1}v\in L_{\mathrm{root}}$ satisfies $B(p,r)<0$; since $\Gamma$
+preserves $B$, $L_{\mathrm{root}}$, and $\cO$, we have $B(r,r)=N$ and
+$\pi(r)\in\cO$. Left-multiplying by $X^{\pm1}$ keeps
+$B(p,X^{\pm1}r)=B(X^{\mp1}p,r)=B(p,r)<0$ by~\textup{(4)}. Left-multiplying
+by $J$ gives $B(p,Jr)=B(Jp,r)$, which cannot be $\ge0$ without placing
+$r\in S_{\mathrm{cross}}$ and contradicting~\textup{(6)}. Hence
+$B(\gamma p,v)=B(p,\gamma^{-1}v)<0$ for all $\gamma\in\Gamma$.
+
+Under the first alternative of~\textup{(7)}, set $h=s_vs_w\in\Orth^+(L)$
+and $c=2M_0/N>2$. Put $a_k=B(h^kp,v)$ and $b_k=-B(h^kp,w)$. Direct
+evaluation of $s_v,s_w$ gives
+$a_{k+1}=-a_k+cb_k$ and $b_{k+1}=-b_k+ca_{k+1}$. Since $a_0<0$, $b_0>0$,
+and $c>2$, we get $a_1=-a_0+cb_0>b_0>0$ and
+$b_1=(c-1)a_1+(a_1-b_0)>a_1>0$. By immediate induction on $k\ge1$,
+$0<a_k<b_k$ yields $a_{k+1}=(c-1)b_k+(b_k-a_k)>b_k>0$ and
+$b_{k+1}=(c-1)a_{k+1}+(a_{k+1}-b_k)>a_{k+1}>0$. Thus $B(h^kp,v)=a_k>0$ for
+every $k\ge1$, whence $h^k\notin\Gamma$ for all $k\ge1$ and
+$[\Orth^+(L):\Gamma]=\infty$. Under the second alternative, the open
+half-space $\{B(x,v)>0\}$ contains an open ideal patch around $[y]$, so
+$\Gamma\cdot[p]$ misses an open ideal set and has infinite covolume.
+
+\emph{Lean~4:} Verified unconditionally in full generality in \texttt{HGM.Lorentzian.SeparatorAndCongruence.congruence\_separator\_complete}, covering arbitrary odd degree $n\ge3$, arbitrary signed rational companion intertwiners $T\in\GL_n(\Q)$ (\texttt{signed\_companion\_thin\_transfer}), both Zariski-density routes ($|\delta|>2$ and spanning timelike reflections via Proposition~\ref{lor:prop:density}\textup{(b)}), and both escape alternatives~\textup{(7a)} (two-reflection hyperbolic escape) and~\textup{(7b)} (rational null-vector escape via integral transverse construction \texttt{exists\_int\_transverse\_of\_isotropic} and Eichler transvection \texttt{congruence\_separator\_null\_escape}).
+\end{proof}
+
+\begin{proposition}[The pair $(\Phi_1^3\Phi_4,\Phi_2\Phi_{12})$]
+  \label{prop:deg5-nonrefl}
+  \lean{HGM.Lorentzian.CongruenceBarrier.congruence_barrier_A1_1_1_4_B2_12}
+  \leanok
+The degree-$5$ hypergeometric monodromy group with
+$f=\Phi_1^3\Phi_4=(x-1)^3(x^2+1)$ and $g=\Phi_2\Phi_{12}=(x+1)(x^4-x^2+1)$
+\textup{(}\cid{A1.1.1.4\_B2.12}\textup{)} is Zariski dense and thin.
+\end{proposition}
+\begin{proof}
+  \leanok
+  \uses{lem:rational-realization, lor:prop:density, lem:congruence-separator}
+  
+Work on $L_{\mathrm{root}}=L=\Z\oplus A_2\oplus A_2=\Z^5$ with the
+signature-$(4,1)$ form $B=\langle-1\rangle\oplus A_2\oplus A_2$, where
+$A_2=\bigl(\begin{smallmatrix}2&-1\\-1&2\end{smallmatrix}\bigr)$. Write
+vectors as $(t;x_1,x_2;y_1,y_2)$. Put $p=(1;0,0;0,0)$,
+$e=(4;-2,0;-2,-1)$ (with $B(e,e)=-16+8+6=-2$), and define the integral
+isometries $X,J\in\Orth^+(L)$ by
+\[
+ X(t;x_1,x_2;y_1,y_2)=(t;y_1,y_2;x_1-x_2,x_1),\qquad
+ J(z)=-z-B(e,z)e.
+\]
+Then $X^2$ acts on each $A_2$ summand as the order-$6$ rotation
+$(a,b)\mapsto(a-b,a)$, so $X$ has characteristic polynomial
+$(x-1)(x^4-x^2+1)=-g(-x)$. Setting $Q=-B$, we have $Q(e,e)=2$, and direct
+evaluation gives $(Q(e,X^ke))_{k=0}^4=(2,4,9,16,23)$, matching the first
+five coefficients of $1-f(-t)/g(-t)$. By Lemma~\ref{lem:rational-realization},
+$\Gamma=\langle X,J\rangle$ realizes $\Gamma(f,g)$ rationally up to sign,
+and since $\delta=4>2$, Proposition~\ref{lor:prop:density}\textup{(a)} gives
+Zariski density.
+
+Compute $B(e,z)=-4t+(-4x_1+2x_2)+(-3y_1)$; hence $J$ has first coordinate
+$t(Jz)=-t-4B(e,z)\equiv-t\pmod4$ (explicitly, the first row of $J$ is
+$(15,16,-8,12,0)$), while $t(Xz)=t(z)$. Thus the index-$4$ sublattice
+$M=4\Z e_0\oplus A_2\oplus A_2$ is $\Gamma$-invariant, and the single class
+$\cO=\{2\bmod4\}\subset(L/M)/\{\pm1\}$ is $\Gamma$-invariant. Take
+\[
+ v=(2;-1,1;0,0),\qquad w=(2;1,-1;0,0)\in L,
+\]
+which satisfy $B(v,v)=B(w,w)=2$, $B(p,v)=B(p,w)=-2<0$, $B(v,w)=-10<-2$,
+$t(v)=2\in\cO$, and integral reflections $s_v,s_w\in\Orth^+(L)$.
+
+It remains to verify Lemma~\ref{lem:congruence-separator}\textup{(6)}, that
+no $r=(t;x;y)\in L$ with $B(r,r)=2$, $t>0$, $t\equiv2\pmod4$, and
+$b:=B(Jp,r)\ge0$ exists. Here $Jp=-p+4e=(15;-8,0;-8,-4)$, so
+$B(p,p)=-1$, $B(p,Jp)=-15$, and $b=t+4B(e,r)\equiv t\equiv2\pmod4$,
+forcing $b\ge2$. Projecting $r$ orthogonally away from $\Span(p,Jp)$
+(whose Gram matrix has determinant $-224$) yields
+\[
+ 0\le B(r_\perp,r_\perp)=2-\frac{t^2+30tb+b^2}{224},
+ \qquad\text{i.e.,}\qquad t^2+30tb+b^2\le448.
+\]
+With $t,b\in\{2,6,10,\dots\}$, the only solutions are
+$(t,b)\in\{(2,2),(2,6),(6,2)\}$. Write $\|x\|^2=2k_1$, $\|y\|^2=2k_2$,
+where $k_1,k_2\in\{0,1,3,4,7,9,12,13,16,19\}$ are Eisenstein norms
+$a^2-ab+b^2$ with $2k_1+2k_2=t^2+2$, and set $w_1=(-2,0)$
+($\|w_1\|^2=8$), $w_2=(-2,-1)$ ($\|w_2\|^2=6$). Since
+$\langle w_1,x\rangle=-4x_1+2x_2\in2\Z$ and $\langle w_2,y\rangle=-3y_1\in3\Z$:
+\begin{itemize}
+\item If $t=2$, then $k_1+k_2=3$, so $(k_1,k_2)\in\{(3,0),(0,3)\}$ (as
+$2$ is not an Eisenstein norm). By Cauchy--Schwarz,
+$\langle w_1,x\rangle+\langle w_2,y\rangle\le\sqrt{48}<7$, whence
+$B(e,r)=-8+\langle w_1,x\rangle+\langle w_2,y\rangle\le-2<0$, contradicting
+$b=2+4B(e,r)\ge2$.
+\item If $(t,b)=(6,2)$, then $B(e,r)=-1$, requiring
+$\langle w_1,x\rangle+\langle w_2,y\rangle=23$ with $k_1+k_2=19$.
+The six Eisenstein pairs $(k_1,k_2)$ summing to $19$ are
+$(0,19)$, $(3,16)$, $(7,12)$, $(12,7)$, $(16,3)$, $(19,0)$; bounding
+$|\langle w_1,x\rangle|\le2\lfloor\sqrt{4k_1}\rfloor$ (even) and
+$|\langle w_2,y\rangle|\le3\lfloor\sqrt{12k_2}/3\rfloor$ (divisible by~$3$)
+gives upper bounds $15,18,22,21,22,16$, all strictly less than~$23$.
+\end{itemize}
+Thus $\pi(S_{\mathrm{cross}})\cap\cO=\varnothing$.
+Lemma~\ref{lem:congruence-separator} yields $[\Orth^+(L):\Gamma]=\infty$.
+
+\emph{Lean coverage.}
+Lean proves full orthogonal density for the original companion group.
+The two-reflection escape gives infinite index for the signed model,
+which transfers to the companion lattice.
+\end{proof}
+
+\begin{proposition}[The pair $(\Phi_1^3\Phi_3,\Phi_2\Phi_{12})$]
+  \label{prop:deg5-d4-congr}
+  \lean{HGM.Lorentzian.CongruenceBarrier.congruence_barrier_A1_1_1_3_B2_12}
+  \leanok
+The degree-$5$ hypergeometric monodromy group with
+$f=\Phi_1^3\Phi_3=(x-1)^3(x^2+x+1)$ and
+$g=\Phi_2\Phi_{12}=(x+1)(x^4-x^2+1)$ \textup{(}\cid{A1.1.1.3\_B2.12}\textup{)} is
+Zariski dense and thin.
+\end{proposition}
+\begin{proof}
+  \leanok
+  \uses{lem:rational-realization, lor:prop:density, lem:congruence-separator}
+  
+Work on $V=\Q^5$ with $B=\diag(-1,1,1,1,1)$ (signature $(4,1)$), containing
+the Hurwitz-dual lattice $L_H=\Z\oplus D_4^*$ (with $\Z$-basis
+$e_0,e_1,e_2,e_3,\eta=\frac12(e_1+e_2+e_3+e_4)$) and its $B$-dual sublattice
+$L=L_H^*=\Z\oplus D_4=\{(t,y)\in\Z^5:\sum_{i=1}^4y_i\equiv0\pmod2\}$.
+Set $p=(1,0,0,0,0)^t\in L$, $e=(4,-3,1,1,-1)^t\in L$ (with $B(e,e)=-4$
+and $\tilde e=e/2\in L_H$ of norm $B(\tilde e,\tilde e)=-1$), and define
+\[
+ X={\begin{pmatrix}
+ 1 & 0 & 0 & 0 & 0 \\
+ 0 & \frac12 & \frac12 & -\frac12 & \frac12 \\
+ 0 & -\frac12 & \frac12 & \frac12 & \frac12 \\
+ 0 & -\frac12 & \frac12 & -\frac12 & -\frac12 \\
+ 0 & \frac12 & \frac12 & \frac12 & -\frac12
+ \end{pmatrix}},\qquad
+ J(z)=-z-2B(\tilde e,z)\tilde e.
+\]
+Then $X,J\in\Orth^+(V,B)$ preserve $L_H$ (because $X$ preserves $D_4^*$ and
+$2B(\tilde e,L_H)\subset\Z$), hence also preserve $L=L_H^*$. Moreover,
+$Xp=p$, $X^{12}=J^2=I$, $X$ has characteristic polynomial
+$(x-1)\Phi_{12}=-g(-x)$, and for $Q=-\frac12B$ we have $Q(e,e)=2$ and
+$(Q(e,X^ke))_{k=0}^4=(2,3,5,8,11)$, matching $1-f(-t)/g(-t)$. By
+Lemma~\ref{lem:rational-realization}, $\Gamma=\langle X,J\rangle$ realizes
+$\Gamma(f,g)$ rationally up to sign, and $\delta=3>2$ gives Zariski density
+by Proposition~\ref{lor:prop:density}\textup{(a)}.
+
+Consider the finite-index sublattice $M=4\Z e_0\oplus 8D_4^*\subset L_H$.
+Since $X$ fixes $e_0$ and preserves $D_4^*$, we have $X(M)=M$. Since
+$J(4e_0)=28e_0+8(0,-3,1,1,-1)\in M$ and
+$B(\tilde e,8D_4^*)\subset4\Z$ (as $B(D_4^*,D_4^*)\subset\frac12\Z$), we
+have $J(8u)=-8u-2B(\tilde e,8u)\tilde e\in M$ for all $u\in D_4^*$. Thus
+$M$ is $\Gamma$-invariant. Put
+$\pi\colon L_H\to\overline L=(L_H/M)/\{\pm1\}$, writing classes in the
+$L_H$-basis $(e_0,e_1,e_2,e_3,\eta)$ modulo $(4,8,8,8,8)$ up to sign.
+
+Take $v=(2,-1,-1,0,2)^t\in L$ and $w=(2,1,1,0,-2)^t\in L$. Then
+$B(v,v)=B(w,w)=2$, $B(p,v)=B(p,w)=-2<0$, $B(v,w)=-10<-2$, and $s_v,s_w$
+preserve both $L$ and $L_H$. Set $v'=JXv=(10,-9,2,4,-1)^t\in L$. Since
+$X^6(t,y)=(t,-y)$, the images $a_k=\pi(X^kv)$ and $b_k=\pi(X^kv')$
+($0\le k\le5$) form two $6$-cycles under $X$ in $\overline L$, listed in
+Table~7. Direct matrix evaluation shows that $J$
+permutes the $12$-element set $\cO_{12}=\{a_0,\dots,a_5,b_0,\dots,b_5\}$ as
+recorded in the table, so $\cO_{12}$ is $\Gamma$-invariant; moreover, every
+class in $\cO_{12}$ has first coordinate $t\equiv2\pmod4$.
+
+\emph{(See the explicit orbit table in the manuscript.)}
+
+Finally, determine all $r=(t,y)\in S_{\mathrm{cross}}\subset L$ with
+$t\equiv2\pmod4$: we require $B(r,r)=2$, $t>0$, $t\equiv2\pmod4$, and
+$b:=B(Jp,r)\ge0$, where $Jp=-p+2e=(7,-6,2,2,-2)^t$. Because $y\in D_4$ has
+even coordinate sum, $B(e,r)=-4t-3y_1+y_2+y_3-y_4$ is even, so
+$b=t+2B(e,r)\equiv t\equiv2\pmod4$, forcing $b\ge2$. Projecting $r$ away
+from $\Span(p,Jp)$ (whose Gram matrix
+$\bigl(\begin{smallmatrix}-1&-7\\-7&-1\end{smallmatrix}\bigr)$ has
+determinant $-48$) gives
+\[
+ t^2+14tb+b^2\le96.
+\]
+Since $t,b\in\{2,6,10,\dots\}$, the unique solution is $(t,b)=(2,2)$.
+Hence $\|y\|^2=t^2+2=6$ (so $y$ is a signed permutation of $(2,1,1,0)$) and
+$B(e,r)=0$, i.e., $-3y_1+y_2+y_3-y_4=8$. This forces $y_1=-2$ and
+$(y_2,y_3,-y_4)\in\{(0,1,1),(1,0,1),(1,1,0)\}$, yielding precisely three
+vectors:
+\[
+ r_1=(2,-2,0,1,-1)^t,\qquad
+ r_2=(2,-2,1,0,-1)^t,\qquad
+ r_3=(2,-2,1,1,0)^t.
+\]
+Their images in $\overline L$ are
+$\pi(r_1)=(2,1,7,6,2)$, $\pi(r_2)=(2,1,6,7,2)$, and $\pi(r_3)=(2,2,7,7,0)$.
+Inspecting Table~7 (where only $b_5=(2,3,5,0,2)$ has
+last coordinate~$2$, and only $a_3,b_3,b_4$ have last coordinate~$0$), none
+of $\pi(r_1),\pi(r_2),\pi(r_3)$ lies in $\cO_{12}$.
+Lemma~\ref{lem:congruence-separator} therefore yields
+$[\Orth^+(L):\Gamma]=\infty$, proving thinness.
+
+\emph{Lean coverage.}
+Lean proves full orthogonal density for the original companion group.
+The two-reflection escape gives infinite index for the signed model,
+which transfers to the companion lattice.
+\end{proof}
+
+\begin{proposition}[The group $\M_2(3,5)$]
+  \label{prop:m2-three-five}
+  \lean{HGM.Lorentzian.CongruenceBarrier.congruence_barrier_M2_3_5, HGM.Lorentzian.thin_M2_3_5, HGM.Lorentzian.M2_3_5_thin_remark}
+  \leanok
+The degree-$5$ hypergeometric monodromy group $\M_2(3,5)$ with
+$f=\Phi_1^3\Phi_3=(x-1)^3(x^2+x+1)$ and $g=\Phi_2\Phi_8=(x+1)(x^4+1)$
+\textup{(}\cid{A1.1.1.3\_B2.8}\textup{)} is Zariski dense and thin.
+\end{proposition}
+\begin{proof}
+  \leanok
+  \uses{lem:rational-realization, lor:prop:density, lem:congruence-separator}
+  
+Work on $V=\Q\oplus\Q^4$ with the signature-$(4,1)$ form
+$B((t_1;h_1),(t_2;h_2))=-4t_1t_2+2\langle h_1,h_2\rangle$, on the Hurwitz
+lattice $L_{\mathrm{root}}=L=L_W=\Z\oplus\mathcal H$, where
+$\mathcal H=\Z^4+\Z\eta$ and $\eta=(\frac12,\frac12,\frac12,\frac12)$. Set
+$p=O=(1;0)$, $e=(1;\eta)$ (so $B(e,e)=-2$), and
+\[
+ X(t;h_0,h_1,h_2,h_3)=(t;-h_3,h_0,h_1,h_2),\qquad
+ J(u)=-u-B(e,u)e,
+\]
+both preserving $L_W$. Setting $Q=-B$, we have $Q(e,e)=2$, $X$ has
+characteristic polynomial $(x-1)(x^4+1)=-g(-x)$, and
+$(Q(e,X^ke))_{k=0}^4=(2,3,4,5,6)$ matches $1-f(-t)/g(-t)$. By
+Lemma~\ref{lem:rational-realization}, the companion group is rationally
+conjugate to $\Gamma_{\mathrm{comp}}=\langle JX,-X\rangle$.
+Proposition~\ref{lor:prop:density}\textup{(a)} ($\delta=3>2$) gives
+Zariski density of $\Gamma_{\mathrm{comp}}$ in $\Orth(Q)$.
+Here $\det X=\det J=1$ and $\det(-X)=-1$.
+The geometric group $\Gamma=\langle X,J\rangle\le\SO^+(L_W)$ and
+$\Gamma_{\mathrm{comp}}$ each have index at most two in
+\[
+  \langle\Gamma,-I\rangle=\langle\Gamma_{\mathrm{comp}},-I\rangle.
+\]
+This common extension is Zariski dense in $\Orth(Q)$. Its two parts
+$\Gamma$ and $-\Gamma$ have opposite determinants, so the Zariski
+closure of $\Gamma$ is $\SO(Q)$.
+
+Take the sublattice $M=\Z e_0\oplus 4\mathcal H\subset L_W$ (dropping the
+$t$-coordinate), where $4\mathcal H=4\Z^4+\Z(2,2,2,2)$. Since $X$ preserves
+$\mathcal H$ and $J(t;h)$ has $\mathcal H$-component
+$-h+(4t-\sum_ih_i)\eta\equiv -(h+(\sum_ih_i)\eta)\pmod{4\mathcal H}$
+(using $4\eta=(2,2,2,2)\in4\mathcal H$), $M$ is $\Gamma$-invariant and $J$
+acts on $\overline L=(L_W/M)/\{\pm1\}\cong(\mathcal H/4\mathcal H)/\{\pm1\}$
+by $[h]\mapsto[h+(\sum_ih_i)\eta]$. Set
+\[
+ v=(1;-1,0,1,-1),\qquad w=(1;1,0,-1,1)\in L_W,
+\]
+so $B(v,v)=B(w,w)=2$, $B(p,v)=B(p,w)=-4<0$, $B(v,w)=-10<-2$, and
+$s_v,s_w\in\Orth^+(L_W)$. Starting from $u_0=(-1,0,1,-1)$,
+$w_0=\frac12(-1,-3,3,-1)$, $z_0=\frac12(-1,3,-1,-3)$ and putting
+$u_k=X^ku_0$, $w_k=X^kw_0$, $z_k=X^kz_0$ ($0\le k\le3$), direct evaluation
+shows that the $12$-element set $\cO_{12}=\{u_k,w_k,z_k\}_{k=0}^3$ in
+Table~8 is closed under $X$ and $J$ (with $X^4=-I$ on
+$\mathcal H$).
+
+\emph{(See the explicit orbit table in the manuscript.)}
+
+We now determine $S_{\mathrm{cross}}$ directly. For $r=(t;h)\in L_W$ with
+$B(r,r)=2$, put $a=-B(p,r)=4t>0$ and $b=B(Jp,r)=4(\sum_ih_i-3t)\in4\Z_{\ge0}$,
+where $Jp=(3;2,2,2,2)$ satisfies $B(p,p)=-4$ and $B(p,Jp)=-12$. Projecting
+orthogonally away from $\Span(p,Jp)$ (Gram determinant $-128$) gives
+$a^2+6ab+b^2\le64$. Since $a\ge4$ and $b\in4\Z_{\ge0}$, this forces $b=0$
+and $t\in\{1,2\}$, whence $\sum_ih_i=3t$ and $|h|^2=2t^2+1$:
+\begin{itemize}
+\item for $t=1$ ($\sum h_i=3$, $|h|^2=3$): the $4$ permutations of
+$(1,1,1,0)$ and the $4$ permutations of $(\frac32,\frac12,\frac12,\frac12)$;
+\item for $t=2$ ($\sum h_i=6$, $|h|^2=9$): Cauchy--Schwarz forces
+$h=(\frac32,\frac32,\frac32,\frac32)$.
+\end{itemize}
+Thus $|S_{\mathrm{cross}}|=9$. Two invariants well defined on
+$(\mathcal H/4\mathcal H)/\{\pm1\}$ separate $\cO_{12}$ from
+$S_{\mathrm{cross}}$: for integral $h$ with three odd entries, the three
+odd entries are all congruent modulo~$4$ on the $(1,1,1,0)$ family but not
+on $u_0,\dots,u_3$; for half-integral $h$, letting $c$ be the count of
+entries of $2h$ congruent to $\pm3\pmod8$, the pair $\{c,4-c\}$ equals
+$\{2\}$ on $w_0,\dots,w_3,z_0,\dots,z_3$ but $\{1,3\}$ or $\{0,4\}$ on
+$S_{\mathrm{cross}}$. Hence $\pi(S_{\mathrm{cross}})\cap\cO_{12}=\varnothing$,
+and Lemma~\ref{lem:congruence-separator} gives $[\Orth^+(L_W):\Gamma]=\infty$.
+The common extension therefore has infinite index in $\Orth(L_W)$,
+as does $\Gamma_{\mathrm{comp}}$. Commensurability of lattice stabilizers
+transfers this conclusion to the original companion lattice.
+
+\emph{Lean coverage.}
+Lean proves density and thinness for this pair. The linked obstruction
+also gives exact projective order six for $A^2B_0^2=JXJX^3$, ruling
+out the marked free product on $\bar U,\bar B_0$.
+\end{proof}
+
+\begin{proposition}[The pair $(\Phi_1\Phi_{18},\Phi_2\Phi_3\Phi_{12})$]
+  \label{prop:deg7-congr}
+  \lean{HGM.Lorentzian.CongruenceBarrier.congruence_barrier_A1_18_B2_3_12}
+  \leanok
+The degree-$7$ hypergeometric monodromy group with $f=\Phi_1\Phi_{18}$ and
+$g=\Phi_2\Phi_3\Phi_{12}$ \textup{(}\cid{A1.18\_B2.3.12}\textup{)} is Zariski
+dense and thin.
+\end{proposition}
+\begin{proof}
+  \leanok
+  \uses{lem:rational-realization, lor:prop:density, lem:congruence-separator}
+  
+Work on $L_{\mathrm{root}}=L=\Z^7$ with
+$B=U\oplus A_1\oplus A_2\oplus A_2$, where
+$U=\bigl(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\bigr)$, $A_1=(2)$,
+and $A_2=\bigl(\begin{smallmatrix}2&-1\\-1&2\end{smallmatrix}\bigr)$.
+Define
+\[
+ X=\begin{pmatrix}
+ 3&-3&2&1&4&1&1\\
+ -2&3&-2&-2&-2&-1&-1\\
+ -1&1&-1&-1&-1&0&0\\
+ -1&1&0&-1&-1&0&-1\\
+ -1&1&0&-1&-1&-1&0\\
+ 0&1&0&0&-1&0&0\\
+ -2&3&-2&-1&-3&-1&-1
+ \end{pmatrix},\qquad
+ e=\begin{pmatrix}2\\-2\\-1\\-1\\-1\\-1\\-1\end{pmatrix},\qquad
+ J=-I-ee^tB.
+\]
+Then $B(e,e)=-2$, $X,J\in\Orth^+(L)$, $X^{12}=J^2=(JX)^{18}=I$, and for
+$Q=-B$ the moments $(Q(e,X^ke))_{k=0}^6=(2,3,5,7,8,8,8)$ match
+$1-f(-t)/g(-t)$ (with primitive integral companion intertwiner of determinant
+$\pm15552$, unique up to sign); since $\delta=3>2$, Lemma~\ref{lem:rational-realization} and
+Proposition~\ref{lor:prop:density}\textup{(a)} realize $\Gamma(f,g)$
+rationally up to sign and give Zariski density.
+
+Set $p=(6,-6,-3,-2,-4,-2,-4)^t\in\ker(X-I)$ and take the $A_1$ generator
+$v=a=(0,0,1,0,0,0,0)^t\in L$. Direct evaluation gives $B(p,p)=-6$,
+$Jp=-p+6e$, $B(p,Jp)=-30$, $B(p,L)\subset6\Z$, $B(Jp,L)\subset6\Z$,
+$B(a,a)=2$, and $B(p,a)=-6<0$. Modulo $M=2L$, the class $[a]$ spans the
+$1$-dimensional radical of $(L/2L,B\bmod2)$ and is therefore fixed by every
+isometry of $L$, giving the singleton orbit $\cO=\{[a]\}$ ($|\cO|=1$). For
+any $r\in a+2L$, we have $a_r:=-B(p,r)\equiv6\pmod{12}$ and
+$b_r:=B(Jp,r)=-B(p,r)+6B(e,r)\equiv6\pmod{12}$. If $r\in S_{\mathrm{cross}}$,
+then $a_r,b_r\ge6$, whence $a_r^2+10a_rb_r+b_r^2\ge432$; on the other hand,
+projecting $r$ orthogonally away from $\Span(p,Jp)$ (Gram determinant
+$-864$) yields $0\le2-(a_r^2+10a_rb_r+b_r^2)/144$, i.e.,
+$a_r^2+10a_rb_r+b_r^2\le288$, a contradiction. Thus
+$\pi(S_{\mathrm{cross}})\cap\cO=\varnothing$ immediately.
+Finally, $w=(1,-3,-2,0,0,0,0)^t\in L$ satisfies $B(w,w)=2$, $B(p,w)=-12<0$,
+$B(a,w)=-4<-2$, and $s_a,s_w\in\Orth^+(L)$ (and likewise the future null
+vector $\xi=(9,-8,8,-2,-2,-2,-2)^t$ satisfies $B(\xi,p)=-126<0$,
+$B(\xi,a)=16>0$). Lemma~\ref{lem:congruence-separator} yields
+$[\Orth^+(L):\Gamma]=\infty$, proving thinness.
+
+\emph{Lean coverage.}
+Lean proves full orthogonal density for the original companion group.
+The two-reflection escape gives infinite index for the signed model,
+which transfers to the companion lattice.
+\end{proof}
+
+\begin{lemma}[Polyhedral Ping-Pong and Automaton Orbit-Barrier Certificate Lemma]
+  \label{lem:polyhedral-barrier}
+  \lean{HGM.Lorentzian.PolyhedralBarrier.pingpong_index_eq_zero, HGM.Lorentzian.PolyhedralBarrier.dfa_barrier_index_eq_zero, HGM.Lorentzian.PolyhedralBarrier.pingpong_projective_free_product, HGM.Lorentzian.PolyhedralBarrier.ambient_parabolic_Z2, HGM.Lorentzian.PolyhedralBarrier.eichlerElem, HGM.Lorentzian.PolyhedralCertFast.checkEscapeAll_sound, HGM.Lorentzian.PolyhedralBarrier.ua7_model_bridge}
+Let $(f,g)$ be a degree-$9$ integral pair with companion matrices $A_0,B_0$,
+let $C\in\GL_9(\Q)$ be invertible, and let $X,J\in\Orth^+(U\oplus A_7)$
+and $p_X,e\in\Z^9$. Assume the following seven exact integer/rational
+conditions:
+\begin{enumerate}
+\item \textup{(Integrality.)} $f,g\in\Z[x]$ are monic and coprime of degree
+$9$, and $A_0^{\pm1},B_0^{\pm1}\in\GL_9(\Z)$.
+\item \textup{(Invariant Lorentzian form.)} The invariant bilinear forms of
+$\langle A_0,B_0\rangle$ form a line spanned by a nondegenerate symmetric
+form $J_0$ of exact Lorentzian signature $(8,1)$.
+\item \textup{(Companion conjugacy into $U\oplus A_7$.)} There is an odd
+integer $k$ coprime to $m\ge3$ with $(-B_0)^m=I$, $\det C\ne0$,
+$C(-B_0)^k=XC$, $C(-A_0B_0^{-1})=JC$, $X,J\in\Orth^+(U\oplus A_7)$,
+$X^m=I$, $J^2=I$, $Xp_X=p_X$, $B(p_X,p_X)<0$, $B(p_X,Jp_X)<0$, and $C^tQ_9C$
+is a positive scalar multiple of $J_0$; moreover, the commuting Eichler
+transvections $E_{e_0,e_2},E_{e_0,e_4}$ generate a parabolic
+$\Z^2\le\Orth^+(U\oplus A_7)$.
+\item \textup{(Zariski density.)} $B(e,e)=-2$, $J=-I-ee^tQ_9$,
+$|B(e,JXe)|>2$, and the orbit matrix $[e,JXe,\dots,(JX)^8e]$ is
+nonsingular \textup{(}$\det\ne0$\textup{)}.
+\item \textup{(Basepoint and minimal-$J$-count automaton.)} A finite prefix
+automaton $(Q_{\mathrm{aut}},q_0,\delta)$ assigns a finite wall list
+$A_q\subset\Z^9$ to each state $q$ with $v_0:=Jp_X\in D(A_{q_0})$
+\textup{(}and $p_X\notin\overline{D(A_{q_0})}$ in the ping-pong case
+below\textup{)}. For every forbidden subword $w=(k_1,\dots,k_L)\in F$
+\textup{(}$F=\varnothing$ in the ping-pong and single-cone barrier
+cases\textup{)}, an exact matrix relator $(g_{b_r}\cdots g_{b_1})^p=I$
+\textup{(}repeating a block of length $r\ge1$ a total of $p\ge1$
+times\textup{)} contains $w$ (reversed to matrix order) as a contiguous cyclic
+subword with $rp/2<L\le rp$, allowing the right-to-left product
+$g_{k_L}\cdots g_{k_1}$ to be replaced by its inverse complement in the relator
+with strictly fewer \textup{(}$rp-L<L$\textup{)} $J$-letters, and the prefix
+automaton accepts every $F$-avoiding word.
+\item \textup{(Exact-integer cone inclusions and disjointness.)} For every
+defined transition $\delta(q,k)=q'$ \textup{(}$1\le k<m$\textup{)} and
+every $a\in A_{q'}$, an integer certificate~(3.5.1)
+verifies $B(x,X^{-k}Ja)<0$ on $D(A_q)$ \textup{(}i.e.,
+$g_k(D(A_q))\subset D(A_{q'})$\textup{)}. In the ping-pong case
+\textup{(}requiring either a single-state automaton $Q_{\mathrm{aut}}=\{q_0\}$
+with $F=\varnothing$, or explicit invariance $g_k(D(A_{q_0}))\subset D(A_{q_0})$
+for all $1\le k<m$\textup{)}, for each
+$1\le k\le\lfloor m/2\rfloor$, positive integer weights $\lambda_i,\mu_j$
+(not all zero) additionally satisfy
+$c:=-\sum_i\lambda_ia_i-\sum_j\mu_jX^ka_j\in\{0\}\cup\mathcal C^+$
+\textup{(}certifying $D(A_{q_0})\cap X^kD(A_{q_0})=\varnothing$\textup{)}.
+\item \textup{(Infinite-index escape.)} Either the \emph{ping-pong}
+conditions of~\textup{(5)}--\textup{(6)} hold \textup{(}yielding
+$\bar\Gamma\cong\Z/2\Z*\Z/m\Z$, obstructed by the parabolic $\Z^2$
+in~\textup{(3)}\textup{)}, or in the \emph{orbit-barrier} case there exist
+$u,v\in\Z^9$ with $B(u,u)=0$, $B(u,p_X)<0$, $B(u,v)=0$, and $B(v,v)>0$
+even, together with an integer $N_0\ge1$, such that for
+$w_1=B(p_X,v)u-B(p_X,u)v$, $w_2=\frac12B(v,v)(-B(p_X,u))u$, and every
+$(q,k_0)\in Q_{\mathrm{aut}}\times\{0,\dots,m-1\}$, some $a\in A_q$ gives
+a quadratic
+\[
+ c_2n^2+c_1n+c_0:=B\bigl(X^{-k_0}(p_X+nw_1+n^2w_2),\,a\bigr)
+\]
+with $c_2>0$, $c_2N_0^2+c_1N_0+c_0>0$, and $2c_2N_0+c_1\ge0$.
+\end{enumerate}
+Then $\Gamma(f,g)$ is Zariski dense in $\Orth(B)$ and thin \textup{(}with
+$\bar\Gamma(f,g)\cong\Z/2\Z*\Z/m\Z$ in the ping-pong case\textup{)}.
+\end{lemma}
+\begin{proof}
+  \uses{lor:prop:density, lem:free-product-thin}
+  
+Conditions~\textup{(1)}--\textup{(4)} identify $\Gamma=\langle X,J\rangle$
+rationally with $\Gamma(f,g)$ up to $-I$ (since $\gcd(k,m)=1$) and give
+Zariski density via Proposition~\ref{lor:prop:density}.
+
+In the ping-pong case, set $U_J=D(A_{q_0})$ and
+$U_X=\bigcup_{k=1}^{m-1}X^kD(A_{q_0})$. Then $U_J\ne\varnothing$
+by~\textup{(5)}. If $x\in D(A_{q_0})\cap X^kD(A_{q_0})$
+($1\le k\le\lfloor m/2\rfloor$), then
+$B(x,c)=-\sum_i\lambda_iB(x,a_i)-\sum_j\mu_jB(x,X^ka_j)>0$, contradicting
+$c\in\{0\}\cup\mathcal C^+$ (since $B(x,c)\le0$); symmetry under $X^{-k}$
+gives $U_J\cap U_X=\varnothing$. By definition, $X^k(U_J)\subset U_X$ for
+all $1\le k<m$, and~\textup{(6)} \textup{(}via the single-state automaton or
+explicit $q_0$-invariance\textup{)} gives $J(X^kU_J)=g_k(U_J)\subset U_J$, so
+$J(U_X)\subset U_J$. Since $X^m=I$, $Xp_X=p_X$, and
+$D(A_{q_0})\cap X^kD(A_{q_0})=\varnothing$ for $1\le k<m$, $X$ has projective
+order $m\ge3$.
+Every nontrivial element of $\Z/2\Z*\Z/m\Z$ is conjugate either to $J$, to
+some $X^k$ ($1\le k<m$), or to an alternating word starting and ending with
+nontrivial powers of $X$ (conjugating any even-length alternating word by
+$X^a$ with $a\not\equiv0,-k_r\pmod m$, possible as $m\ge3$), which maps
+$U_J$ into the disjoint set $U_X$ and cannot be trivial. Thus
+$\bar\Gamma\cong\Z/2\Z*\Z/m\Z$, and the parabolic $\Z^2$ in~\textup{(3)}
+forces $[\Orth^+(U\oplus A_7):\Gamma]=\infty$ by
+Lemma~\ref{lem:free-product-thin}.
+
+In the orbit-barrier case, every point $y\in\Gamma\cdot p_X\setminus\{p_X\}$
+admits a representation $y=X^{k_0}g_{k_L}\cdots g_{k_1}v_0$ ($0\le k_0<m$,
+$L\ge0$, $1\le k_i<m$) with minimum possible $J$-count $L+1$ (absorbing any
+rightmost $X$-power into $Xp_X=p_X$). By~\textup{(5)}, the word
+$(k_1,\dots,k_L)$ avoids every forbidden subword in $F$ (replacing any
+occurrence strictly lowers the $J$-count, and any resulting $J^2=I$
+cancellations lower it further). Starting at $v_0\in D(A_{q_0})$
+in~\textup{(5)} and applying~\textup{(6)} inductively along
+$q_r=\delta(q_{r-1},k_r)$ places $g_{k_L}\cdots g_{k_1}v_0\in D(A_{q_L})$,
+whence
+\[
+ \Gamma\cdot p_X\subseteq\{p_X\}\cup\bigcup_{k_0=0}^{m-1}\bigcup_{q\in Q_{\mathrm{aut}}}X^{k_0}\bigl(D(A_q)\bigr).
+\]
+Meanwhile, the integral Eichler transvection
+$T=E_{u,v}(x)=x+B(x,v)u-B(x,u)v-\frac12B(v,v)B(x,u)u\in\Orth^+(U\oplus A_7)$
+satisfies $T^n(p_X)=p_X+nw_1+n^2w_2$ for all $n\in\Z$. Since
+$B(p_X,w_1)=0$ and $B(p_X,w_2)<0$, we have $T^n(p_X)\ne p_X$ for all
+$n\ge1$. By~\textup{(7)}, every quadratic $c_2n^2+c_1n+c_0$ is strictly
+positive and nondecreasing for all $n\ge N_0$, so
+$T^n(p_X)\notin\bigcup_{k_0,q}X^{k_0}(D(A_q))$ for all $n\ge N_0$. Thus
+$T^n\notin\Gamma$ for all $n\ge N_0$, proving
+$[\Orth^+(U\oplus A_7):\Gamma]=\infty$.
+
+\emph{Remark on broader certificate statement (Lemma~\ref{lem:polyhedral-barrier} vs.\ Lean polyhedral/DFA barrier engine).}
+Lemma~\ref{lem:polyhedral-barrier} records the manuscript's standalone Python-verifier specification, including conversion of arbitrary cyclic relators to shorter words and powered-model determinant checks. In Lean~4, Theorem~\ref{thm:deg9-eight} routes directly through the unconditional polyhedral ping-pong and DFA orbit-barrier engine of Theorem~\ref{eng:polyhedral-barrier} (\texttt{HGM.Lorentzian.PolyhedralBarrier}); Lemma~\ref{lem:polyhedral-barrier} is preserved verbatim without weakening.
+\end{proof}
+
+\begin{theorem}[Eight reflective degree-$9$ groups in $U\oplus A_7$]
+  \label{thm:deg9-eight}
+  \lean{HGM.Lorentzian.PolyhedralBarrier.polyhedral_deg9_eight_thin}
+  \leanok
+All eight degree-$9$ groups in Table~9 are Zariski dense in
+$\Orth(U\oplus A_7)$ and thin \textup{(}proved in the manuscript via
+Lemma~\ref{lem:polyhedral-barrier}, and unconditionally in Lean~4 via
+Theorem~\ref{eng:polyhedral-barrier}\textup{)}. In particular, the six ping-pong
+groups have projective free-product presentations $\Z/2\Z*\Z/m\Z$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{lor:prop:density, lem:free-product-thin, eng:polyhedral-barrier}
+  
+In the manuscript's external verification (\texttt{certificates/polyhedral\_barrier/}), exact integer/rational certificates check conditions~\textup{(1)}--\textup{(7)} of Lemma~\ref{lem:polyhedral-barrier} across all eight cases: six ping-pong cases (\cid{A1.1.1.3.12\_B2.30}, \cid{A1.1.1.9\_B2.24}, \cid{A1.1.1.9\_B2.20}, \cid{A1.1.1.7\_B2.30}, \cid{A1.1.1.7\_B2.24}, \cid{A1.1.1.7\_B2.20}), the single-state DFA barrier \cid{A1.1.1.9\_B2.15} ($42{,}601$ pullback certificates, $N_0=1$), and the $19$-state DFA barrier \cid{A1.1.1.3.12\_B2.20} ($75{,}776$ pullback certificates, $N_0=5$).
+
+\emph{Remark on proof route (Lemma~\ref{lem:polyhedral-barrier} vs.\ Lean polyhedral/DFA barrier engine).}
+In Lean~4, \texttt{HGM.Lorentzian.PolyhedralBarrier.polyhedral\_deg9\_eight\_thin} proves full orthogonal Zariski density, thinness, and all six marked projective free products $\Z/2\Z*\Z/m\Z$ unconditionally in the Lean kernel via Theorem~\ref{eng:polyhedral-barrier} (using the companion trace gap and orbit coordinates rather than the powered-model determinant check in Lemma~\ref{lem:polyhedral-barrier}\textup{(4)}).
+\end{proof}
+
+\begin{remark}[Structural obstructions for $(\Phi_1^3\Phi_3\Phi_5,\Phi_2\Phi_{30})$]
+  \label{rem:poincare-obstruction}
+  \lean{HGM.Lorentzian.PoincareBarrier.A1_1_1_3_5_B2_30_obstructions}
+  \leanok
+Put $L=U\oplus A_7$, $\Gamma=\langle X,J\rangle\le\SO^+(L)$ and $g_k=JX^k$
+($1\le k\le14$, $\ord(X)=15$). The words
+\[
+ r=g_1^3g_2,\qquad u_1=g_1^3g_2g_1g_2,\qquad u_2=g_1^4g_2g_1^3g_2
+\]
+have respective orders $10,24,18$, giving relators of lengths $40,144,162$.
+Let $F$ consist of the four distinct cyclic subwords of length~$21$ of
+$(\mathtt{1112})^{10}$. In the canonical prefix automaton the state is
+the longest suffix of the input that is a proper prefix of a word in~$F$.
+As in Lemma~\ref{lem:polyhedral-barrier}, reading $k_1\cdots k_\ell$
+applies $g_{k_\ell}\cdots g_{k_1}$. Thus the inputs
+$w_1=\mathtt{212111}$ and $w_2=\mathtt{211121111}$ apply $u_1$ and $u_2$,
+respectively. From the empty state or either of
+$q_1=\mathtt{12111}$, $q_2=\mathtt{111}$, reading $w_i$ is allowed
+and ends at~$q_i$.
+
+Suppose the orbit-barrier conditions of that lemma hold, and write
+$D_i=D(A_{q_i})$. Both cones are nonempty by reachability from the
+base state, and $u_iD_j\subseteq D_i$ for $i,j\in\{1,2\}$.
+Finite order gives $u_iD_i=D_i$, whence $D_j\subseteq u_i^{-1}D_i=D_i$.
+Thus $D_1=D_2$ is invariant under $\langle u_1,u_2\rangle$.
+By the escape condition it is proper in $\Int(\mathcal C^+)$, so its
+facets there have a finite nonempty set of outward spacelike unit normals.
+Both generators permute this set. Hence some positive power of $P=u_1u_2$
+fixes every such normal. Now
+\[
+ \det(xI-P)=(x-1)(x^8-11x^7-20x^6+20x^4-20x^2-11x+1).
+\]
+The Salem octic is irreducible even modulo~$3$ and has a real root
+greater than~$1$, hence no root of unity. All the normals therefore
+lie on $\ker(P-I)=\R v$, where
+\[
+ v=(-30,44,19,46,63,52,59,42,21)^t,\qquad
+ u_1v=(-18,24,15,28,31,26,31,26,5)^t.
+\]
+Thus $u_1$ does not preserve this line,
+a contradiction. For $r^{10},u_1^{24},u_2^{18}$ the shortest
+forbidden lengths allowed by the strict half-length bound in
+Lemma~\ref{lem:polyhedral-barrier}\textup{(5)} are $21,73,82$.
+
+On the arithmetic side, $\Gamma\bmod2=\Orth^+(L)\bmod2$ and
+$\Gamma\bmod3=\SO^+(L)\bmod3$; for $p=p_X$, $L_{\mathrm{root}}=L$ and $M=4L$ in
+Lemma~\ref{lem:congruence-separator}, every norm-$N\in\{2,4,6,8\}$ orbit meets
+$\pi(S_{\mathrm{cross}})$. Finally, the even Coxeter subgroup $W^+(L)$ is
+perfect, so it has no nontrivial solvable quotient and in particular no
+nontrivial permutation action of degree at most~$4$.
+\end{remark}
+
+\begin{lemma}[Poincar\'e Multi-Polyhedron Certificate Lemma]
+  \label{lem:poincare-cert}
+  \lean{HGM.Lorentzian.PoincarePolyhedron.epsteinPetronioPoincareCore_proved, HGM.Lorentzian.PoincareBarrier.poincare_A1_1_1_3_5_B2_30_of_core}
+Let $(f,g)$ be a degree-$9$ integral pair realized on $(U\oplus A_7,B)$ as
+in Lemma~\ref{lem:polyhedral-barrier}\textup{(1)--(3)} with cell center $p\in\Z^9$
+\textup{(}$B(p,p)<0$\textup{)}, finite cyclic stabilizer
+$K=\langle T\rangle\le\Gamma$ \textup{(}$\ord(T)=\ell$, $Tp=p$,
+$\rank(T^a-I)=8$ for $1\le a<\ell$\textup{)}, and an optional finite
+abelian normalizer symmetry group $H\le\Orth^+(U\oplus A_7)$ fixing $p$,
+centralizing $K$, and normalizing $\Gamma$ \textup{(}taking $H=K$ when no
+external symmetry is used\textup{)}. Let $\mathcal G_{\mathrm{ret}}=\{g_i\}$
+be a finite $H$-conjugation-invariant list of words in $X,J$ with distinct
+bisector normals $r_i=g_ip-p$. Let $D$ be the polyhedron of rays
+$[x]\in\HH^8$ on the sheet of $p$ satisfying $B(x,r_i)\le0$ for all $i$.
+The following eight conditions imply that $\Gamma(f,g)$ is Zariski dense
+and thin.
+\begin{enumerate}
+\item \textup{(Integrality and ambient finite covolume.)} $f,g\in\Z[x]$ are
+monic and coprime of degree $9$ with $A_0^{\pm1},B_0^{\pm1}\in\GL_9(\Z)$,
+and $\Orth(U\oplus A_7)$ contains a finite-volume integral hyperbolic
+Coxeter polyhedron group \textup{(}so $\Orth^+(U\oplus A_7)$ is a lattice
+without invoking Borel--Harish-Chandra\textup{)}.
+\item \textup{(Lorentzian model, cell stabilizer, and normalizer symmetry.)}
+The invariant bilinear forms of $\langle A_0,B_0\rangle$ form a line
+spanned by a nondegenerate symmetric form of exact Lorentzian signature
+$(8,1)$, intertwined via $C\in\GL_9(\Q)$ with $(X,J)$ in
+$\Orth^+(U\oplus A_7)$ preserving the sheet of $p$, with $Tp=p$,
+$T^\ell=I$, $\rank(T^a-I)=8$ for $1\le a<\ell$, and every $h\in H$
+satisfying $h^t Q_9 h=Q_9$, $hp=p$, $hTh^{-1}=T$, and $h\Gamma h^{-1}=\Gamma$.
+\item \textup{(Zariski density.)} $U=-J$ is reflection in the Cartan
+vector $e$ \textup{(}$B(e,e)=-2$\textup{)}, $\{e,Xe,\dots,X^8e\}$ spans
+$\Q^9$, and $B(X^ae,X^{a+1}e)<-2$ for $0\le a\le7$.
+\item \textup{(Genuine active facets modulo~$H$.)} Every $H$-orbit
+representative $g_i\in\mathcal G_{\mathrm{ret}}$ satisfies
+$B(p,g_ip)<B(p,p)$ and admits an exact rational timelike interior witness
+$w_i$ with $B(w_i,p)<0$, $B(w_i,r_i)=0$, and $B(w_i,r_j)<0$ for all
+$j\ne i$ in $\mathcal G_{\mathrm{ret}}$.
+\item \textup{(Exact facet-pairing inclusions, symmetry, and generation.)}
+Setting $S_i=g_i^{-1}$, exact $9\times9$ matrix identities verify
+$S_{i'}S_i\in K$, $S_{Ti}TS_i^{-1}\in K$, and $hg_ih^{-1}\in\mathcal G_{\mathrm{ret}}$
+for all $g_i\in\mathcal G_{\mathrm{ret}}$ and $h\in H$; for every $H$-orbit
+representative source $g_i\in\mathcal G_{\mathrm{ret}}$ and every target
+$g_j\in\mathcal G_{\mathrm{ret}}$ with $g_ig_jp\ne p$, the target normal
+$r=g_ig_jp-p$ satisfies an exact rational causal-cone implication
+$r=\mu r_i+\sum_{k\in T}\lambda_kr_k+c$ \textup{(}$T\subseteq\mathcal G_{\mathrm{ret}}$,
+$\lambda_k\ge0$, $c\in\{0\}\cup\mathcal C^+$, verified via exact $1$-wall
+causal caps, existing active facets, exact Gram or Klein-slice
+$B(p,c)=-2$ projections reconstructed from the index set $T$ alone, or
+exact integer causal residuals\textup{)}; and every generator of $\Gamma$
+outside $K$ \textup{(}namely $X$ when $K=\{I,J\}$\textup{)} reduces by
+finitely many left multiplications by active side maps $S_i$ (strictly
+decreasing the positive integer height $-B(p,gp)$) to an explicit element
+of $K$ \textup{(}as a full $9\times9$ matrix identity\textup{)}.
+\item \textup{(Exhaustive codimension-$2$ ridge classification modulo~$H$.)}
+Every $H$-orbit of unordered pairs $\{r_i,r_j\}$ in $\mathcal G_{\mathrm{ret}}$
+whose $2\times2$ Gram matrix is positive definite is certified as one of:
+\begin{enumerate}
+\item a genuine hyperbolic ridge, via an exact rational timelike witness
+$w_{ij}$ with $B(w_{ij},p)<0$, $B(w_{ij},r_i)=B(w_{ij},r_j)=0$, and
+$B(w_{ij},r_k)<0$ for all other $k\in\mathcal G_{\mathrm{ret}}$;
+\item no common point of the two walls in $D$, via an exact
+rational KKT point for the relaxation to the listed walls,
+$z=\lambda p+\mu r_i+\nu r_j+\sum_{k\in T}a_kr_k$ ($a_k\le0$,
+$B(z,r_i)=B(z,r_j)=B(z,r_k)=0$, reconstructed directly from the active
+index set $T$) in the affine slice $B(p,x)=B(p,p)$ with $B(z,z)\ge0$
+\textup{(}since $B(y,y)=B(z,z)+2B(z,y-z)+B(y-z,y-z)\ge B(z,z)\ge0$ for
+every feasible $y$ in the slice, even if $z$ violates an unlisted
+inequality\textup{)}; or
+\item higher codimension, via an exact rational linear dependence
+$\sum_{k\in T}c_k r_k = 0$ \textup{(}reconstructed from the support $T$
+as its unique $1$-dimensional kernel\textup{)} with $c_k\ge 0$ for all
+$k\in T\setminus\{i,j\}$ and some $r_k\notin\operatorname{span}(r_i,r_j)$
+having $c_k>0$ forcing an additional independent wall equality.
+\end{enumerate}
+\item \textup{(Exact normal-plane single winding modulo~$H$.)} Every
+certified ridge is mapped by its side pairing to a certified ridge; the
+ordered ridge cycles modulo $K$ form an $H$-invariant partition, and on
+every $H$-orbit representative cycle the cycle matrix $C$ has full matrix
+order equal to its normal-plane order $d$, and the rational boundary rays
+of the developed convex facet sectors in the positive-definite normal
+$2$-plane share consecutive boundaries, preserve orientation, and wind
+around the origin exactly once after $d$ repetitions \textup{(}checked by
+exact rational cross-product signs\textup{)}.
+\item \textup{(Strict ideal opening.)} An explicit rational null vector
+$\xi\in\mathcal C^+$ satisfies $B(\xi,\xi)=0$, $B(p,\xi)<0$, and
+$B(\xi,r_i)<0$ for all $g_i\in\mathcal G_{\mathrm{ret}}$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+  \uses{lem:polyhedral-barrier, lor:prop:density}
+  
+Because every $h\in H$ is an isometry of $(U\oplus A_7,B)$ fixing $p$,
+centralizing $K$, and preserving $\mathcal G_{\mathrm{ret}}$ by
+conjugation, it acts isometrically on the polyhedron $D$ with
+$h(r_i)=r_{h g_i h^{-1}}$, preserves timelike witnesses, conjugates
+side-pairing inclusions $S_i(F_i)\subseteq F_{i'}$ to
+$S_{h g_i h^{-1}}(F_{h g_i h^{-1}})\subseteq F_{h g_{i'} h^{-1}}$,
+preserves positive-definite normal $2$-planes and codimension-$2$
+certificates~\textup{(6a)}--\textup{(6c)}, and conjugates every ridge cycle
+monodromy $C\mapsto hCh^{-1}$ while preserving dihedral angles and winding
+number. Thus conditions~\textup{(4)}--\textup{(7)} on $H$-orbit
+representatives lift to all elements of
+$\mathcal G_{\mathrm{ret}}$, all ordered pairs, and all $K$-orbit ridge
+cycles.
+
+Let $\phi\colon\Gamma\to\GL_9(\F_3)$ be reduction modulo~$3$; its kernel
+$\ker\phi$ is torsion-free (if $I+3^aM$ with $a\ge1$, $M\not\equiv0\pmod3$
+had prime order $q$, expanding $(I+3^aM)^q=I$ modulo $3^{a+1}$ for $q\ne3$
+or $3^{a+2}$ for $q=3$ forces $M\equiv0\pmod3$). Thus $\phi$ injects on $K$.
+Form the finite disjoint union of $|\phi(\Gamma)/\phi(K)|$ copies of $D$
+indexed by cosets $q_t\phi(K)$, with lifted side pairings $kS_i$ whenever
+$q_t\phi(g_i)=q_s\phi(k)$. Conditions~\textup{(4)}--\textup{(5)} yield exact
+involutive bijective facet pairings with no internal cell stabilizers, make
+the room graph connected, and identify its Schreier lifted holonomy
+subgroup with $\ker\phi$ (of finite index in $\Gamma$).
+
+Because every nontrivial $k\in K$ fixes only $[p]$ (by~\textup{(2)}), no
+nontrivial element of $K$ stabilizes any proper nonempty hyperbolic face
+(it would fix the unique point of that closed convex face nearest to $[p]$).
+Hence each lifted ordered ridge cycle first closes at the full order $d$ of
+its cycle matrix $C$ (as $\ker\phi$ is torsion-free), has trivial holonomy,
+and winds exactly once around the normal circle by~\textup{(6)}--\textup{(7)}.
+Moreover, every side pairing preserves $d_p(x)=d_{\HH^8}([p],x)$ on its
+facet ($B(p,S_ix)=B(g_ip,x)=B(p,x)$), so any loop mapping a closed
+hyperbolic face $F$ to itself fixes its closest point to $[p]$ and lies in
+a finite discrete point stabilizer, hence is trivial in $\ker\phi$. By
+finiteness of the faces, the gluing quotient $Y$ is Hausdorff; at any point
+of a codimension-$c$ face ($c\ge3$), induction on $c$ shows that its
+compact connected normal link develops by a local isometry onto the simply
+connected sphere $S^{c-1}$, hence is isometric to $S^{c-1}$. Finally, $d_p$
+descends to a $1$-Lipschitz function on $Y$ whose sublevel sets are images
+of finitely many compact truncated balls $D\cap\overline B([p],R)$, so $Y$
+is complete.
+
+By the constant-curvature multi-polyhedron Poincar\'e
+theorem~[EP1994, Theorem~5.5 and \S6] (and~[Kiefer14, \S2.1]),
+the finite union of copies of $D$ is a fundamental complex for $\ker\phi$
+in $\HH^8$. Condition~\textup{(8)} places an open patch of $\partial\HH^8$
+inside $\overline D$, giving $\operatorname{vol}(D)=\infty$ and hence
+infinite covolume for $\ker\phi$ and $\Gamma$. Comparing with~\textup{(1)}
+yields $[\Orth(U\oplus A_7):\Gamma]=\infty$, and~\textup{(3)} gives Zariski
+density via Proposition~\ref{lor:prop:density}\textup{(a)}.
+
+\emph{Remark on broader certificate statement (general cyclic $K$ / optional normalizer $H$ vs.\ Lean $D_2$-core engine).}
+Lemma~\ref{lem:poincare-cert} states the manuscript's general cyclic-stabilizer ($K=\langle T\rangle$) and optional abelian-normalizer ($H$) multi-polyhedron Poincar\'e theorem with finite-volume and fundamental-complex conclusions. In Lean~4, Theorem~\ref{thm:poincare-deg9} routes directly through the unconditional $D_2$-equivariant Dirichlet polyhedron engine of Theorem~\ref{eng:poincare-core} (\texttt{HGM.Lorentzian.PoincarePolyhedron.epsteinPetronioPoincareCore\_proved}); Lemma~\ref{lem:poincare-cert} is preserved verbatim without weakening.
+\end{proof}
+
+\begin{theorem}[The pair $(\Phi_1^3\Phi_3\Phi_5,\Phi_2\Phi_{30})$]
+  \label{thm:poincare-deg9}
+  \lean{HGM.Lorentzian.PoincareBarrier.poincare_A1_1_1_3_5_B2_30_thin, HGM.Lorentzian.PoincareCertificates.A1_1_1_3_5_B2_30_cert_core_proved, HGM.Lorentzian.PoincareBarrier.S_A1_1_1_3_5_B2_30_sym_verified, HGM.Lorentzian.PoincareBarrier.u_plus_a7_coxeter_simplex}
+  \leanok
+The degree-$9$ hypergeometric monodromy group with
+$f=\Phi_1^3\Phi_3\Phi_5$ and $g=\Phi_2\Phi_{30}$
+\textup{(}\cid{A1.1.1.3.5\_B2.30}\textup{)} is Zariski dense and thin
+\textup{(}proved in the manuscript via Lemma~\ref{lem:poincare-cert}, and
+unconditionally in Lean~4 via Theorem~\ref{eng:poincare-core}\textup{)}.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{lor:prop:density, eng:poincare-core}
+  
+In the ambient lattice $U\oplus A_7$, the finite-volume Coxeter polyhedron of
+condition~\textup{(1)} is witnessed explicitly by the nine norm-$2$ roots $r_0=(-1,-1,0^7)$,
+$r_1=(1,0,-1^7)$, and $r_2=e_2,\dots,r_8=e_8$ (an $8$-cycle with a tail
+at $r_1$, Gram determinant $-8$): the timelike interior point
+$h=(9,-8,-\frac72,-6,-\frac{15}{2},-8,-\frac{15}{2},-6,-\frac72)^t$
+satisfies $B(h,h)=-102$ and $B(h,r_i)=-1$ for all $0\le i\le8$, and the
+nine dual vertices have squared norms
+$(0,-2,-\frac98,-\frac12,-\frac18,0,-\frac18,-\frac12,-\frac98)\le0$, so
+the Coxeter polyhedron has finite volume inside $\Orth(U\oplus A_7)$.
+
+For \cid{A1.1.1.3.5\_B2.30} with center $p=e=(2,-2,-1,-2,-3,-3,-3,-2,-1)^t$ and
+cell stabilizer $K=\{I,J\}$, the ambient lattice $\SO^+(U\oplus A_7)$
+admits the exact integral normalizer involution
+%
+\[
+S=\begin{pmatrix}
+ 3 & -3 & 0 &  1 &  1 &  0 &  1 &  1 &  0 \\
+-2 &  3 & 1 & -1 & -1 &  0 & -1 &  0 & -1 \\
+-1 &  2 & 0 & -1 &  0 &  0 & -1 &  0 &  0 \\
+-3 &  4 & 0 & -1 & -1 &  0 & -2 &  0 & -1 \\
+-4 &  5 & 1 & -2 & -1 &  0 & -2 & -1 & -1 \\
+-4 &  5 & 1 & -2 & -1 & -1 & -1 & -1 & -1 \\
+-4 &  5 & 1 & -2 & -2 &  0 & -1 & -1 & -1 \\
+-3 &  4 & 1 & -1 & -2 &  0 & -1 & -1 &  0 \\
+-2 &  2 & 1 & -1 & -1 &  0 & -1 &  0 &  0
+\end{pmatrix},
+\]
+
+which satisfies $S^tQ_9S=Q_9$, $S^2=I$, $\det S=1$, $Sp=p$, $SJS=J$, and
+$SXS=X^{-1}$, generating the abelian symmetry group
+$H=D_2=\langle J,S\rangle\cong C_2\times C_2$. The manuscript's active-only
+$D_2$-reduced exact certificate in \texttt{certificates/poincare\_0062/}
+($1.45\,\mathrm{MiB}$ across four compressed files, with zero removed cuts)
+supplies the following data.
+\begin{itemize}
+\item $1{,}093$ $D_2$-orbit representative words expanding freely under
+$D_2$-conjugation ($g\mapsto dgd$) to all $4{,}372$ active facets, each
+representative certified genuine by a compact LLL-reduced integer timelike
+interior witness;
+\item exact verification of all $4{,}777{,}503$ $D_2$-orbit-representative
+source / active-target facet inclusions (covering all $19{,}110{,}012$
+active pairings by $D_2$-equivariance: $4{,}637{,}176$ implicit $1$-wall
+causal caps, $45{,}275$ existing active facets, $79{,}638$ index-only exact
+Gram projections, $15{,}347$ index-only exact Klein-slice projections on
+$B(p,c)=-2$, and $67$ cleared-integer causal residuals), all inverse,
+$K$-equivariance, and $S$-conjugacy $9\times9$ matrix identities, and a
+$1$-step height reduction of $X$ (height~$3$ to height~$2$) terminating at
+$I\in K$;
+\item exhaustive exact classification of all $280{,}654$ unordered
+positive-normal pairs in $70{,}228$ canonical $D_2$-orbits: $13{,}612$
+$D_2$-orbits of genuine hyperbolic ridges (expanding to $54{,}382$ genuine
+ridges, each certified by a compact integer timelike witness), $45{,}613$
+index-only exact KKT exclusions, and $11{,}003$ index-only exact
+$1$-dimensional-kernel Farkas higher-codimension dependencies;
+\item exact single-winding normal-plane verification on all $9{,}062$
+canonical $D_2$-orbits of ordered ridge cycles ($6$ $S$-fixed and $9{,}056$
+$S$-paired, expanding to all $18{,}118$ $K$-orbit cycles: $18{,}090$ of
+length~$3$ and $28$ of length~$4$, all with trivial cycle matrix $C=I$);
+\item the strict ideal opening
+$\xi=(1,-2,0,-1,-1,-1,-2,-1,-1)^t$, satisfying $B(\xi,\xi)=0$,
+$B(p,\xi)=-3$, and $\max_{1\le i\le4372}B(\xi,r_i)=-1<0$.
+\end{itemize}
+The pure-Python verifier \texttt{verifier.py} (with \texttt{cases.py}) in
+\texttt{certificates/poincare\_0062/} checks all
+conditions~\textup{(1)}--\textup{(8)} of Lemma~\ref{lem:poincare-cert} in
+exact integer and rational arithmetic.
+
+\emph{Remark on proof route (Lemma~\ref{lem:poincare-cert} vs.\ Lean $D_2$-equivariant Poincar\'e core engine).}
+In Lean~4, \texttt{HGM.Lorentzian.PoincareBarrier.poincare\_A1\_1\_1\_3\_5\_B2\_30\_thin} proves Lorentzian signature, full orthogonal Zariski density, thinness, the symmetry $S$, and the arithmetic Coxeter simplex unconditionally in the Lean kernel via Theorem~\ref{eng:poincare-core} (\texttt{A1\_1\_1\_3\_5\_B2\_30\_cert\_core\_proved}). The reduced $D_2$-core certificate omits the strict codimension-$2$ timelike witnesses of Lemma~\ref{lem:poincare-cert}\textup{(6a)}, which are checked in the manuscript's standalone Python certificate verifier.
+\end{proof}

@@ -1,0 +1,486 @@
+/* ==========================================================================
+   HGM Blueprint — Refined Editorial Theme (Standard leanblueprint CSS override)
+   ========================================================================== */
+
+:root {
+  --hgm-bg: #fafaf9;
+  --hgm-surface: #ffffff;
+  --hgm-sidebar-bg: #f5f6f8;
+  --hgm-border: #e5e7eb;
+  --hgm-border-strong: #d1d5db;
+  --hgm-text: #1f2937;
+  --hgm-text-muted: #52606d;
+  --hgm-accent: #1d4ed8;
+  --hgm-accent-soft: #eff6ff;
+  --hgm-proved: #0f766e;
+  --hgm-proved-soft: #f0fdfa;
+  --hgm-def: #4f46e5;
+  --hgm-def-soft: #eef2ff;
+  --hgm-radius: 10px;
+  --hgm-shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04), 0 1px 3px rgba(15, 23, 42, 0.06);
+  --hgm-shadow-md: 0 8px 24px rgba(15, 23, 42, 0.09), 0 2px 6px rgba(15, 23, 42, 0.05);
+  --hgm-font-sans: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --hgm-font-serif: "Charter", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --hgm-font-mono: "SFMono-Regular", ui-monospace, Menlo, Monaco, Consolas, monospace;
+}
+
+/* Base layout & typography */
+html, body {
+  font-family: var(--hgm-font-sans);
+  color: var(--hgm-text);
+  background-color: var(--hgm-bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Top header bar */
+body > header {
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--hgm-border);
+  padding: 0.75rem 1.25rem;
+  min-height: 3.4rem;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+}
+
+h1#doc_title {
+  font-family: var(--hgm-font-serif);
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: #0f172a;
+}
+
+h1#doc_title a,
+h1#doc_title a:visited {
+  color: #0f172a;
+  transition: color 0.15s ease;
+}
+
+h1#doc_title a:hover {
+  color: var(--hgm-accent);
+}
+
+/* Sidebar table of contents */
+nav.toc {
+  background-color: var(--hgm-sidebar-bg);
+  border-right: 1px solid var(--hgm-border);
+  padding: 0.75rem 0.5rem 2rem 0.5rem;
+  margin-right: 0;
+}
+
+@media (min-width: 1024px) {
+  nav.toc {
+    max-width: 30ch;
+    min-width: 26ch;
+  }
+}
+
+.toc ul li {
+  background-color: transparent;
+  border-radius: 6px;
+  margin: 1px 0;
+}
+
+.toc ul a {
+  font-size: 0.88rem;
+  line-height: 1.35;
+  color: #334155;
+  padding: 0.42rem 0.65rem;
+  border-radius: 6px;
+  transition: background-color 0.14s ease, color 0.14s ease;
+}
+
+.toc ul a:hover {
+  background-color: #e9eef5;
+  color: #0f172a;
+}
+
+.toc ul li.current > a {
+  background-color: var(--hgm-accent-soft);
+  color: var(--hgm-accent);
+  font-weight: 600;
+}
+
+.toc ul li.current {
+  background-color: transparent;
+}
+
+/* Main reading column */
+div.content {
+  background-color: var(--hgm-bg);
+  line-height: 1.68;
+  font-size: 0.98rem;
+  padding: 1.75rem 2.25rem 4rem 2.25rem;
+}
+
+div.content-wrapper {
+  max-width: 82ch;
+  width: 100%;
+}
+
+/* Headings */
+div.content h1,
+div.content h2,
+div.content h3,
+div.content h4 {
+  font-family: var(--hgm-font-serif);
+  color: #0f172a;
+  letter-spacing: -0.015em;
+}
+
+div.content h1 {
+  font-size: 2rem;
+  line-height: 1.25;
+  font-weight: 700;
+  margin: 0.5rem 0 1.25rem 0;
+  padding-bottom: 0.55rem;
+  border-bottom: 1px solid var(--hgm-border);
+}
+
+div.content h2 {
+  font-size: 1.45rem;
+  line-height: 1.3;
+  font-weight: 700;
+  margin: 2rem 0 0.85rem 0;
+}
+
+div.content h3 {
+  font-size: 1.15rem;
+  font-weight: 600;
+  margin: 1.4rem 0 0.5rem 0;
+}
+
+div.content p {
+  margin: 0.8rem 0;
+  color: var(--hgm-text);
+}
+
+div.content a {
+  color: var(--hgm-accent);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(29, 78, 216, 0.22);
+  transition: border-color 0.14s ease, color 0.14s ease;
+}
+
+div.content a:hover {
+  border-bottom-color: var(--hgm-accent);
+}
+
+/* Theorem / Lemma / Proposition / Definition / Corollary Cards */
+div[class$="_thmwrapper"] {
+  background: var(--hgm-surface);
+  border: 1px solid var(--hgm-border);
+  border-left: 4px solid var(--hgm-proved);
+  border-radius: var(--hgm-radius);
+  box-shadow: var(--hgm-shadow-sm);
+  margin: 1.35rem 0;
+  padding: 0.95rem 1.2rem 1rem 1.2rem;
+  transition: box-shadow 0.16s ease, border-color 0.16s ease;
+}
+
+div[class$="_thmwrapper"]:hover {
+  box-shadow: 0 3px 10px rgba(15, 23, 42, 0.06);
+}
+
+div.theorem_thmwrapper,
+div.theoremx_thmwrapper,
+div.proposition_thmwrapper,
+div.propositionx_thmwrapper {
+  border-left-color: #1d4ed8;
+}
+
+div.definition_thmwrapper {
+  border-left-color: var(--hgm-def);
+}
+
+div.lemma_thmwrapper,
+div.corollary_thmwrapper {
+  border-left-color: var(--hgm-proved);
+}
+
+div.remark_thmwrapper {
+  border-left-color: #64748b;
+  background: #fcfcfd;
+}
+
+div[class$="_thmheading"] {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem;
+  font-family: var(--hgm-font-sans);
+  font-weight: 650;
+  font-size: 0.96rem;
+  color: #0f172a;
+  margin-bottom: 0.45rem;
+}
+
+span[class$="_thmlabel"] {
+  margin-left: 0.2rem;
+  margin-right: 0.25rem;
+  color: #334155;
+}
+
+span[class$="_thmtitle"] {
+  font-weight: 500;
+  color: #475569;
+}
+
+div[class$="_thmcontent"] {
+  margin-left: 0;
+  padding: 0.15rem 0 0 0;
+  font-family: var(--hgm-font-serif);
+  font-size: 1.02rem;
+  line-height: 1.68;
+  color: #1e293b;
+}
+
+div[class$="_thmcontent"] p:first-child {
+  margin-top: 0.15rem;
+}
+
+div[class$="_thmcontent"] p:last-child {
+  margin-bottom: 0.1rem;
+}
+
+/* Header extras (Lean / LaTeX / Checkmark badges) */
+div.thm_header_extras {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+a.lean_link,
+a.latex_link,
+a.github_link {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--hgm-font-sans);
+  font-style: normal !important;
+  font-size: 0.78rem !important;
+  font-weight: 600 !important;
+  padding: 0.15rem 0.55rem !important;
+  border-radius: 999px;
+  border: 1px solid var(--hgm-border) !important;
+  background: #f8fafc;
+  color: #334155 !important;
+  text-decoration: none !important;
+  transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+}
+
+a.lean_link {
+  background: var(--hgm-proved-soft);
+  border-color: #99f6e4 !important;
+  color: #0f766e !important;
+}
+
+a.lean_link:hover {
+  background: #ccfbf1;
+  border-color: #5eead4 !important;
+}
+
+a.latex_link:hover,
+a.github_link:hover {
+  background: #eff6ff;
+  border-color: #bfdbfe !important;
+  color: var(--hgm-accent) !important;
+}
+
+/* Proof blocks */
+div.proof_wrapper {
+  margin: -0.75rem 0 1.4rem 0;
+  padding: 0.65rem 1.2rem 0.8rem 1.2rem;
+  background: #f8fafc;
+  border: 1px solid var(--hgm-border);
+  border-top: none;
+  border-radius: 0 0 var(--hgm-radius) var(--hgm-radius);
+}
+
+div[class$="proof_heading"] {
+  font-family: var(--hgm-font-sans);
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #475569;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+div.proof_content {
+  margin-left: 0;
+  padding: 0.45rem 0 0 0;
+  font-size: 0.94rem;
+  line-height: 1.65;
+  color: #334155;
+}
+
+/* Lists & code */
+div.content ul,
+div.content ol {
+  font-size: inherit;
+  padding-left: 1.6rem;
+  margin: 0.55rem 0;
+}
+
+div.content li {
+  margin: 0.25rem 0;
+}
+
+code, code.verb, .texttt, .ttfamily {
+  font-family: var(--hgm-font-mono);
+  font-size: 0.86em;
+  background: #f1f5f9;
+  padding: 0.1em 0.35em;
+  border-radius: 4px;
+  color: #0f172a;
+}
+
+/* Bottom prev/up/next bar */
+nav.prev_up_next {
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(8px);
+  border-top: 1px solid var(--hgm-border);
+  border-left: 1px solid var(--hgm-border);
+  border-top-left-radius: 10px;
+  box-shadow: var(--hgm-shadow-sm);
+}
+
+nav.prev_up_next a {
+  font-size: 1.15rem;
+  color: #334155;
+  border-bottom: none;
+  padding: 0.4rem 0.85rem;
+}
+
+nav.prev_up_next a:hover {
+  color: var(--hgm-accent);
+  background: var(--hgm-accent-soft);
+}
+
+/* Modals (including dependency graph statement modal) */
+div.modal-content,
+div.dep-modal-content {
+  border: 1px solid var(--hgm-border-strong);
+  border-radius: 12px;
+  box-shadow: var(--hgm-shadow-md);
+  background: var(--hgm-surface);
+  padding: 1rem 1.35rem;
+  max-width: 78ch;
+}
+
+div.modal-content header {
+  background: #f8fafc;
+  border-bottom: 1px solid var(--hgm-border);
+  border-radius: 12px 12px 0 0;
+}
+
+/* Dependency Graph Page Refinements */
+#Legend span.title {
+  font-family: var(--hgm-font-sans);
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: #334155;
+  align-items: center;
+  padding: 0.3rem 0.7rem;
+  border: 1px solid var(--hgm-border);
+  border-radius: 8px;
+  background: var(--hgm-surface);
+}
+
+#Legend dl {
+  border: 1px solid var(--hgm-border);
+  border-radius: 12px;
+  padding: 1rem 1.25rem;
+  box-shadow: var(--hgm-shadow-md);
+  font-size: 0.9rem;
+  line-height: 1.5;
+  background: rgba(255, 255, 255, 0.97);
+}
+
+div#graph {
+  background: radial-gradient(circle at 1px 1px, #e2e8f0 1px, transparent 0);
+  background-size: 24px 24px;
+  background-color: #fafaf9;
+}
+
+/* plasTeX omits the explicit (a), (b), (c) labels used in these references. */
+:is([id="thm:universal-ade"], [id="thm:uniform-ade"], [id="lem:cusp-quotient"])
+  > div > ol.enumerate > li::marker {
+  content: "(" counter(list-item, lower-alpha) ") ";
+}
+
+/* Local TOC on chapter pages */
+div.local_toc {
+  background: var(--hgm-surface);
+  border: 1px solid var(--hgm-border);
+  border-radius: var(--hgm-radius);
+  padding: 0.9rem 1.1rem;
+  margin: 1rem 0 1.5rem 0;
+}
+
+div.local_toc ul a {
+  border-bottom: none;
+  color: #334155;
+  font-size: 0.92rem;
+}
+
+div.local_toc ul a:hover {
+  color: var(--hgm-accent);
+}
+
+/* Figures & captions */
+figure.figure,
+div.figure,
+figure {
+  margin: 1.65rem 0;
+  padding: 1.15rem 1.25rem 1rem 1.25rem;
+  background: var(--hgm-surface);
+  border: 1px solid var(--hgm-border);
+  border-radius: var(--hgm-radius);
+  box-shadow: var(--hgm-shadow-sm);
+  text-align: center;
+}
+
+figure img,
+div.figure img,
+img.graphics {
+  display: block;
+  margin: 0 auto;
+  width: 100% !important;
+  max-width: 100%;
+  height: auto !important;
+}
+
+figure[id="fig:intro-chamber"] img {
+  max-width: 420px;
+}
+
+figure[id="fig:flag-quiver"] img {
+  max-width: 560px;
+}
+
+figcaption,
+div.caption {
+  margin-top: 0.9rem;
+  padding-top: 0.7rem;
+  border-top: 1px solid var(--hgm-border);
+  text-align: left;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: var(--hgm-text-muted);
+}
+
+figcaption span.caption_title,
+figcaption span.caption_ref,
+div.caption span.caption_title,
+div.caption span.caption_ref {
+  font-weight: 600;
+  color: #0f172a;
+}
+
+figcaption span.caption_ref::after {
+  content: ".";
+}

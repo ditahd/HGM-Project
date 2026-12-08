@@ -1,0 +1,634 @@
+\chapter{The Dwork Family}
+\label{part:dwork}
+
+\section{Planar chambers and the high-rank strategy}
+\label{sec:dwork-strategy}
+
+Chapter~4 studies the opposite geometric extreme below the height-function threshold $\tau(1,q_N)$: the Dwork core $(1,q_N)$ in split symplectic or orthogonal signature. In rank~$1$ ($d=2$), the opposite parabolic shears $A=\mat{1}{w}{0}{1}$ and $U=\mat{1}{0}{1}{1}$ ($w=2+2\cos(\pi/n)$) generate $\Delta(n,\infty,\infty)$ via a dihedral chamber tiling bounded by the fixed mirrors $L^e=\Fix(E)$ and $L^u=\Fix(EX)$. Sections~\ref{sec:algebra}--\ref{sec:applications} lift this planar ping-pong construction to arbitrary rank $r\ge1$ using the $\Sp_2(\Rop,\sigma)$ realization, the symmetric-matrix orthogonal lift, and Chebyshev domination on the Dwork angle grid.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.62\linewidth]{figures/10-planar-chamber}
+  \caption{The planar dihedral chamber for $\theta=\pi/5$ in the invariant Euclidean metric. Dashed and solid lines are the dihedral images of the mirrors $L^e=\Fix(E)$ (containing the long arrow $e=\binom01$) and $L^u=\Fix(EX)$ (containing the short arrow $\binom10$), respectively. The shaded sectors are $C,EC,-C,-EC$, and the iterates $Y_k=X^k(C\cup EC)$ ($1\le k\le4$) are pairs of adjacent chambers; the shear $U$ fixes $e$, preserves $C$, and maps every $Y_k$ into $-C$.}
+  \label{fig:intro-chamber}
+\end{figure}
+
+\section{Lagrangian mirrors, symmetric matrices, and cone certificates}
+\label{sec:algebra}
+
+\begin{proposition}[The $\Sp_2(\Rop,\sigma)$ realization]
+  \label{prop:realization}
+  \lean{HGM.Dwork.AngleConfig.lagrangianSystem, HGM.Dwork.AngleConfig.realizationEquiv, HGM.Dwork.AngleConfig.sympForm_nondegenerate, HGM.Dwork.AngleConfig.sympForm_eq_omegaForm, HGM.Dwork.AngleConfig.lambdaTheta_inv_pow, HGM.Dwork.AngleConfig.lambdaTheta_unique_of_inv_moments, HGM.Dwork.AngleConfig.lagrangianSystem_A_apply, HGM.Dwork.AngleConfig.lagrangianSystem_B_apply, HGM.Dwork.AngleConfig.lagrangianSystem_U_apply, HGM.Dwork.AngleConfig.betaForm, HGM.Dwork.AngleConfig.betaForm_isSymm, HGM.Dwork.AngleConfig.betaForm_nondegenerate, HGM.Dwork.AngleConfig.betaForm_signature, HGM.Dwork.AngleConfig.sigma, HGM.Dwork.AngleConfig.betaForm_sigma, HGM.Dwork.AngleConfig.sigma_unique, HGM.Dwork.AngleConfig.Sp2Sigma.symplecticGroupEquiv, HGM.Dwork.AngleConfig.generators_mem_symplecticGroup, HGM.Dwork.AngleConfig.lambdaTheta_unique_of_unipotent}
+  \leanok
+Under the Lagrangian mirror identification $V=L^u\oplus L^e\cong\A^2$ for the
+base triple $T_\Theta=(1,q_\Theta,2r)$, the restriction of $c$ to $L^e$ is the
+interpolation state $\lambda_\Theta$, the operators and functionals on $V$ take
+the form
+\[
+ \begin{gathered}
+ X=\mat{-I}{-w}I{w-I},\qquad E=\mat{-I}0II,\\
+ e=\binom0\one,\qquad c\binom{x}{y}=\lambda_\Theta(y),\qquad
+ h\binom{x}{y}=-\lambda_\Theta(x+y),\qquad
+ \ph\binom{x}{y}=\lambda_\Theta(x),
+ \end{gathered}
+\]
+and the monodromy operators factor, with $P=\one\lambda_\Theta$ and $\pd=P-I$, as
+\[
+ A=u_-(\pd)u_+(w),\qquad B=u_-(-I)u_+(w),\qquad U=AB^{-1}=u_-(P).
+\]
+Moreover, the symmetric bilinear pairing $\beta(a,b)=\lambda_\Theta(ab)$ on $\A$
+is nondegenerate of signature $(\lceil r/2\rceil,\lfloor r/2\rfloor)$; letting
+$\sigma$ denote its adjoint involution on $\Rop$, the normalized invariant
+symplectic form of $T_\Theta$ is
+\[
+ \Omega\left(\binom{x}{y},\binom{x'}{y'}\right)
+ =\lambda_\Theta\!\left(\det\mat{x'}{x}{y'}{y}\right)
+ =\beta(y,x')-\beta(x,y'),
+\]
+identifying $\Sp(V,\Omega)$ with $\Sp_2(\Rop,\sigma)$~[ABRRW, Section~3.1], in
+which $A,B,U,X$ lie while $E$ is anti-symplectic. Conversely,~(4.2.5)
+defines a coordinate-free realization of $T_\Theta$ on $\A^2$ uniquely
+isomorphic to the polynomial model on $V_{T_\Theta}$, and $\lambda_\Theta$ is the
+unique state $\lambda$ on $\A$ for which $u_-(\one\lambda-I)u_+(w)$ is
+unipotent.
+\end{proposition}
+\begin{proof}
+  \leanok
+  \uses{lem:realization-uniqueness, prop:form}
+  
+\emph{Matrices of $E$, $X$, and the functionals.}
+Because $E$ fixes $L^e=0\oplus\A$ and induces $-I$ on $V/L^e$, it has block form
+$\mat{-I}{0}{E_{21}}{I}$. For $u\in L^u=\A\oplus0$, $Xu=Eu=-u+E_{21}u$, so
+$E_{21}=\iota=I$ in our identification $L^u\cong L^e$; thus $E=\mat{-I}{0}{I}{I}$
+and the first block column of $X$ is $\binom{-I}{I}$. Writing
+$X=\mat{-I}{X_{12}}{I}{X_{22}}$, the relations $X+X^{-1}=(w-2\one)I_2$ and
+$X^{-1}=EXE$ yield $X_{22}=w-I$ and $X_{12}=-w$. Next, $cEX=-c$ forces
+$c|_{L^u}=0$, so $c\binom{x}{y}=\lambda(y)$ for a state $\lambda=c|_{L^e}$
+($\lambda(\one)=c(e)=1$). Applying~(4.2.1) immediately gives $h$,
+$\ph$, and~(4.2.6).
+
+\emph{Uniqueness of $\lambda_\Theta$ and realization.}
+For any state $\lambda$ on $\A$, direct matrix multiplication verifies
+that~(4.2.5) (with $\lambda$ in place of $\lambda_\Theta$) satisfies
+all relations in~(4.2.1) with $\nu=1$ and $\det(xI-B)=q_\Theta(x)$.
+Writing $\Delta(t)=1-(w-2\one)t+t^2\in\A[t]$ (whose $\theta$-component is
+$\Delta_\theta(t)$), the identity $(I-tX)(I-tX^{-1})=\Delta(t)I_2$ together with
+$X^{-1}e=EXe=\binom{w}{-\one}$ gives
+$(I-tX)^{-1}e=\Delta(t)^{-1}\binom{-tw}{(1+t)\one}$, and
+applying~(2.1.6) yields
+\[
+ W_\lambda(t)=\frac{\det(I+tA_\lambda)}{\det(I+tB)}
+             =(1+t)c(I-tX)^{-1}e
+             =(1+t)^2\sum_{\theta\in\Theta}\frac{\lambda(\delta_\theta)}{\Delta_\theta(t)}.
+\]
+By Lemma~\ref{lem:realization-uniqueness}, the operator $A_\lambda=u_-(\one\lambda-I)u_+(w)$ is
+unipotent (i.e.\ $\det(xI-A_\lambda)=(x-1)^{2r}$) if and only if
+$W_\lambda(t)=W_{T_\Theta}(t)=(1+t)^{2r}/\Delta_\Theta(t)$. Setting
+$z=(1+t)^2/t$, this identity reads
+$\sum_{\theta\in\Theta}\lambda(\delta_\theta)/(z-w_\theta)
+=z^{r-1}/\prod_{\theta\in\Theta}(z-w_\theta)$,
+whose residues at $z=w_\theta$ uniquely force $\lambda(\delta_\theta)$ to equal
+the Lagrange weights~(4.2.4), i.e., $\lambda=\lambda_\Theta$.
+Conversely, taking $\lambda=\lambda_\Theta$ gives $W_{\lambda_\Theta}=W_{T_\Theta}$,
+so Lemma~\ref{lem:realization-uniqueness} furnishes a unique intertwining isomorphism
+$\A^2\xrightarrow{\sim}V_{T_\Theta}$ sending $\binom0\one$ to $e_{T_\Theta}$.
+
+\emph{Identification of $\Omega$ and $\Sp_2(\Rop,\sigma)$.}
+The orthogonal idempotents $\delta_{\theta_k}$ diagonalize $\beta$ with
+alternating signs $(-1)^{k-1}$, giving nondegeneracy and signature
+$(\lceil r/2\rceil,\lfloor r/2\rfloor)$. Since $L^u$ and $L^e$ are
+$\Omega$-Lagrangian and $X+X^{-1}$ is $\Omega$-self-adjoint and acts on both
+mirrors as multiplication by $w-2\one$ (whose eigenvalues are distinct),
+$\Omega\bigl(\binom{0}{a},\binom{b}{0}\bigr)=\Omega\bigl(\binom{0}{\one},\binom{ab}{0}\bigr)
+=\ph\binom{ab}{0}=\lambda_\Theta(ab)=\beta(a,b)$, establishing~(4.2.7).
+Because multiplication operators in $\A$ and the rank-one projection
+$P=\one\lambda_\Theta$ are $\sigma$-self-adjoint, $u_+(w),u_-(P),u_-(-I),u_-(\pd)$
+all belong to $\Sp_2(\Rop,\sigma)$~[ABRRW, Section~3.1].
+
+\emph{Lean~4:} Formally verified unconditionally in Lean~4, including the nondegenerate symmetric form $\beta$ of exact signature $(\lceil r/2\rceil,\lfloor r/2\rfloor)$ (\texttt{AngleConfig.betaForm\_signature}), the unique $\beta$-adjoint involution $\sigma$ (\texttt{AngleConfig.betaForm\_sigma}, \texttt{AngleConfig.sigma\_unique}), the group isomorphism $\Sp_2(\Rop,\sigma)\simeq\Sp(V,\Omega)$ (\texttt{AngleConfig.Sp2Sigma.symplecticGroupEquiv}, \texttt{AngleConfig.generators\_mem\_symplecticGroup}), and the full converse uniqueness of $\lambda_\Theta$ from unipotence of $u_-(\one\lambda-I)u_+(w)$ for an arbitrary state $\lambda$ (\texttt{AngleConfig.lambdaTheta\_unique\_of\_unipotent}).
+\end{proof}
+
+\begin{lemma}[Flag identities]
+  \label{lem:flag}
+  \lean{HGM.Dwork.AngleConfig.w_mul_flagE, HGM.Dwork.AngleConfig.tailState_mul_partialUnit, HGM.Dwork.AngleConfig.tailState_flagE, HGM.Dwork.AngleConfig.flag_columns, HGM.Dwork.AngleConfig.dOp_partialUnit, HGM.Dwork.AngleConfig.w_mul_tailState_inv, HGM.Dwork.AngleConfig.lambdaTheta_w, HGM.Dwork.AngleConfig.lambdaTheta_w_pos, HGM.Dwork.AngleConfig.dOp_expand_flagE, HGM.Dwork.AngleConfig.expand_flagE, HGM.Dwork.AngleConfig.flagEBasis}
+  \leanok
+For every $f\in\A$ and $1\le i,s\le r$,
+\begin{align*}
+ \lambda_i(\one_sf)&=
+ \begin{cases}\lambda_{[i,s]}(f),&i\le s,\\0,&i>s,\end{cases}
+ &\lambda_i(\ee_s)&=\delta_{is},\\
+ w\ee_s&=w_s\one_s,
+ &w_i\lambda_i(w^{-1}f)&=\lambda_i(f)-\lambda_{i+1}(f).
+\end{align*}
+In particular, $\lambda_1,\ldots,\lambda_r$ is the basis of $\A^*$ dual to
+$\ee_1,\ldots,\ee_r$, $\one=\sum_{s=1}^r\ee_s$,
+$\lambda_\Theta(w)=\sum_{s=1}^r w_s>0$, and for every $x\in\A$,
+\[
+ \pd x=\sum_{i=1}^r\bigl(\lambda_1(x)-\lambda_i(x)\bigr)\ee_i.
+\]
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{prop:realization}
+  
+If $p(z)$ is the unique polynomial of degree at most $|\Theta'|-1$ interpolating
+$f$ at $z_\theta=w_\theta^{-1}$ on a nonempty subset $\Theta'\subseteq\Theta$,
+then $q(z)=p(z)\prod_{\theta\in\Theta\setminus\Theta'}(1-w_\theta z)$ has
+degree at most $|\Theta|-1$, vanishes at $z_\theta$ outside $\Theta'$, agrees
+with $f\prod_{\theta\notin\Theta'}(\one-w_\theta w^{-1})$ on $\Theta'$, and
+satisfies $q(0)=p(0)$. Applying this to the tail $[i,r]$ and
+its subset $[i,s]$ gives the first identity for $i\le s$, while for $i>s$ the
+partial unit $\one_s$ vanishes identically on $[i,r]$. Taking $f=\one$ gives
+$\lambda_i(\one_s)=1$ for $i\le s$ and $0$ for $i>s$, and differencing in $s$
+yields $\lambda_i(\ee_s)=\delta_{is}$; expanding $x=\sum_{i=1}^r\lambda_i(x)\ee_i$
+and $\lambda_1(x)\one=\sum_{i=1}^r\lambda_1(x)\ee_i$ then gives~(4.2.13).
+Next, $\one_{s-1}=(\one-w_sw^{-1})\one_s$ rearranges to $w\ee_s=w_s\one_s$ (for
+$s=1$, $\one_1$ is supported on $\{\theta_1\}$, where $w$ equals $w_1$), and
+summing over $s$ and applying $\lambda_1$ yields
+$\lambda_\Theta(w)=\sum_{s=1}^r w_s>0$.
+Finally, removing the leading node $\theta_i$ from $[i,r]$ in the same way gives
+$\lambda_i((\one-w_iw^{-1})f)=\lambda_{i+1}(f)$ (including $i=r$, where both
+sides vanish), which is the fourth identity.
+
+\emph{Lean~4:} Formally verified unconditionally in Lean~4 (\texttt{HGM.Dwork.AngleConfig.w\_mul\_flagE}, \texttt{HGM.Dwork.AngleConfig.tailState\_mul\_partialUnit}, \texttt{HGM.Dwork.AngleConfig.tailState\_flagE}, \texttt{HGM.Dwork.AngleConfig.flag\_columns}, \texttt{HGM.Dwork.AngleConfig.dOp\_partialUnit}).
+\end{proof}
+
+The chamber $C_0$ is generated by the specified flag vectors. No
+minimality among all product cones satisfying the return inclusions
+is asserted.
+
+\begin{proposition}[Triangularity and flag description of $C_0$]
+  \label{prop:flag-chamber}
+  \lean{HGM.Dwork.AngleConfig.flagChamber_preserved, HGM.Dwork.AngleConfig.AminusI_regular_unipotent, HGM.Dwork.AngleConfig.ker_AminusI_extreme_rays, HGM.Dwork.AngleConfig.mem_ker_AminusI_pow_iff, HGM.Dwork.AngleConfig.AminusI_interleaved_even, HGM.Dwork.AngleConfig.AminusI_interleaved_odd, HGM.Dwork.AngleConfig.flag_columns, HGM.Dwork.AngleConfig.spectralFlagU_inter_ker_AminusI_pow, HGM.Dwork.AngleConfig.spectralFlagE_inter_ker_AminusI_pow, HGM.Dwork.AngleConfig.AminusI_interleaved_subdiag, HGM.Dwork.AngleConfig.AminusI_pow_top_apply_e0, HGM.Dwork.AngleConfig.flagChamber_extreme_rays}
+  \leanok
+Both elementary factors $u_+(w)$ and $u_-(\pd)$ of $A$ preserve $C_0$. In the
+interleaved basis $e_1,u_1,\ldots,e_r,u_r$ of $V$, the operator $A-I$ is
+strictly lower triangular with first subdiagonal $w_1,1,w_2,1,\ldots,w_r$; in
+particular, $A$ is regular unipotent, and its Jordan filtration
+$J_k=\ker(A-I)^k$ cuts out the extreme rays of $C_0$ against the opposite
+isotropic spectral flags via
+\[
+ \R u_s=F_s^u\cap J_{2r-2s+1},\qquad
+ \R e_s=F_s^e\cap J_{2r-2s+2}\qquad(1\le s\le r),
+\]
+oriented positively at $\theta_s$.
+\end{proposition}
+\begin{proof}
+  \leanok
+  \uses{prop:realization, lem:flag}
+  
+Lemma~\ref{lem:flag} gives
+\[
+ u_+(w)e_s=e_s+w_su_s,\qquad u_+(w)u_s=u_s,\qquad
+ u_-(\pd)u_s=u_s+\sum_{i>s}e_i,\qquad u_-(\pd)e_s=e_s,
+\]
+so both factors preserve $C_0$ (Figure~\ref{fig:flag-quiver}) and $A-I$ is
+strictly lower triangular in $e_1,u_1,\ldots,e_r,u_r$ with the stated first
+subdiagonal. Because $w_1,\ldots,w_r$ are nonzero,
+$(A-I)^{2r-1}e_1=(w_1\cdots w_r)u_r\ne0$, so $A$ is regular unipotent and $J_k$
+is spanned by the last $k$ vectors of the interleaved basis. Since $F_s^u$ is
+spanned by $u_1,\ldots,u_s$ and $F_s^e$ by $e_1,\ldots,e_s$, linear independence
+of the interleaved basis yields the two intersection formulas, with
+$\one_s(\theta_s)=\ee_s(\theta_s)=\prod_{j>s}(1-w_j/w_s)>0$.
+
+\emph{Lean~4:} Formally verified unconditionally in Lean~4 across every index $1\le s\le r$: the strictly lower-triangular action with subdiagonal $(w_1,1,\ldots,w_r)$ (\texttt{AngleConfig.AminusI\_interleaved\_subdiag}), the exact leading vector $(A-I)^{2r-1}e_1=(w_1\cdots w_r)u_r$ (\texttt{AngleConfig.AminusI\_pow\_top\_apply\_e0}), both flag-Jordan intersections $\R u_s=F_s^u\cap J_{2r-2s+1}$ and $\R e_s=F_s^e\cap J_{2r-2s+2}$ for every $1\le s\le r$ (\texttt{AngleConfig.spectralFlagU\_inter\_ker\_AminusI\_pow}, \texttt{AngleConfig.spectralFlagE\_inter\_ker\_AminusI\_pow}), and the exact extreme rays of $C_0$ (\texttt{AngleConfig.flagChamber\_extreme\_rays}).
+\end{proof}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.78\linewidth]{figures/11-flag-quiver}
+  \caption{The interleaved flag quiver for $r=3$. Solid vertical arrows record $u_+(w)e_s=e_s+w_su_s$, and dashed forward arrows record $u_-(\pd)u_s=u_s+\sum_{i>s}e_i$. In the interleaved order $e_1,u_1,\ldots,e_r,u_r$, every arrow points strictly forward, making $A-I$ strictly lower triangular with maximal path $e_1\to u_1\to e_2\to u_2\to e_3\to u_3$ of weight $w_1w_2w_3$.}
+  \label{fig:flag-quiver}
+\end{figure}
+
+\begin{proposition}[Symmetric-matrix realization of the lift]
+  \label{prop:lift-sym}
+  \lean{HGM.Dwork.AngleConfig.liftChange, HGM.Dwork.AngleConfig.liftRealizationEquiv_liftChange, HGM.Dwork.AngleConfig.liftRealizationEquiv_unshearedLiftMap, HGM.Dwork.AngleConfig.liftRealizationEquiv_polynomial, HGM.Dwork.AngleConfig.liftSystem, HGM.Dwork.AngleConfig.liftSystem_h_apply, HGM.Dwork.AngleConfig.liftSystem_U_apply, HGM.Dwork.AngleConfig.liftRealizationEquiv, HGM.Dwork.AngleConfig.liftRealizationHom, HGM.Dwork.AngleConfig.QPlus_diag, HGM.Dwork.AngleConfig.QPlus_eq_orthogonalForm, HGM.Dwork.AngleConfig.detBilin_restrict_VPlus, HGM.Dwork.AngleConfig.detBilin_XPlusAmb, HGM.Dwork.AngleConfig.QPlus_neg_UPlus, HGM.Dwork.AngleConfig.lift_QPlus_eq_orthogonalForm, HGM.Dwork.AngleConfig.congSigma_eq_matrix, HGM.Dwork.AngleConfig.ambJ0_eq_congSigma, HGM.Dwork.AngleConfig.detBilin_ambJ0, HGM.Dwork.AngleConfig.neg_UPlus_eq_shiftD_ambJ0, HGM.Dwork.AngleConfig.neg_UPlus_XPlus_pow_apply, HGM.Dwork.AngleConfig.ambient_lift_pow_apply, HGM.Dwork.AngleConfig.halfAngleMatrix_quadratic, HGM.Dwork.AngleConfig.halfAngleMatrix_pow, HGM.Dwork.AngleConfig.liftReturnMatrix_eq, HGM.Dwork.AngleConfig.det_liftReturnMatrix, HGM.Dwork.AngleConfig.liftReturnMatrix_eq_SL, HGM.Dwork.AngleConfig.liftReturnMatrix_eq_fiber, HGM.Dwork.AngleConfig.det_liftReturnMatrix_fiber, HGM.Dwork.AngleConfig.liftReturnMatrix_zero, HGM.Dwork.AngleConfig.liftReturnMatrix_one, HGM.Dwork.AngleConfig.liftReturnMatrix_one_ne_reversed, HGM.Dwork.AngleConfig.liftSigma_eq_matrix, HGM.Dwork.AngleConfig.XPlusAmb_pow_eq_matrix, HGM.Dwork.AngleConfig.ambient_lift_pow_eq_matrix, HGM.Dwork.AngleConfig.neg_UPlus_XPlus_pow_eq_matrix}
+  \leanok
+Under the unsheared lift isomorphism $\Psi_+$ and the coordinate change (4.2.16),
+\[
+ (z;x,y)\longmapsto(x;\kappa,\kappa')=(x;\ y+z\one,\ z\one-x-y),
+\]
+the orthogonal triple $T_\Theta^+=(1,q_\Theta,2r+1)$ is realized on
+$V^+=\{(x;\kappa,\kappa')\in\A^3:x+\kappa+\kappa'\in\R\one\}$ by
+\[
+ \begin{gathered}
+ X^+(x;\kappa,\kappa')=(-x-w\kappa;\ 2x+w\kappa+\kappa',\ \kappa),\qquad
+ E^+(x;\kappa,\kappa')=(-x;\ -\kappa',\ -\kappa),\\
+ e^+=(0;\one,\one),\qquad c^+(x;\kappa,\kappa')=\lambda_\Theta(\kappa),\qquad
+ h^+(x;\kappa,\kappa')=\lambda_\Theta(\kappa'),\\
+ U^+(x;\kappa,\kappa')=(x;\ \pd x-\kappa',\ \pd x-\kappa).
+ \end{gathered}
+\]
+On the ambient space $\A^3\cong\Sym_2(\A)$, we have $X^+=\Sigma_\tau(R_\tau)$,
+$-U^+=\mathcal S_\pd\Sigma_\tau(J_0)$, and for every $j\ge1$,
+\[
+ -U^+(X^+)^j=\mathcal S_\pd\Sigma_\tau(G_j),\qquad
+ G_j=J_0R_\tau^j=\mat{\Vk_j}{\Vk_{j-1}}{\Vk_{j+1}}{\Vk_j}\in\SL_2(\A),
+\]
+where $\Vk_j(\theta)=\sin(j\theta/2)/\sin(\theta/2)$ ($j\in\Z$, so $\Vk_0=0$)
+are the \emph{half-angle Chebyshev kernels}. Moreover, the normalized invariant
+quadratic form of $T_\Theta^+$ on $V^+$ is
+\[
+ Q^+(S,S)=2\,\lambda_\Theta(\det S)
+         =2\,\lambda_\Theta\!\left(\kappa\kappa'-\frac{x^2}{w}\right).
+\]
+\end{proposition}
+\begin{proof}
+  \leanok
+  \uses{prop:realization, prop:form, cor:lifts}
+  
+Using $(I+X)e=\binom{-w}{w}$ and $x+\kappa+\kappa'=2z\one$, direct substitution
+of~(4.2.16) into the unsheared lift formulas on $\R\oplus\A^2$
+yields $X^+,E^+,e^+,c^+$, and $h^+=-c^+E^+=\lambda_\Theta(\kappa')$; similarly,
+$U^+(z;x,y)=(-z+\lambda_\Theta(x);x,y)$ maps to
+$(x;\ y-z\one+Px,\ -z\one+Px-x-y)=(x;\ \pd x-\kappa',\ \pd x-\kappa)$ since
+$Px-x=\pd x$.
+
+Multiplying $R_\tau S(x;\kappa,\kappa')R_\tau^t$ with $\tau^2=w$ gives
+$S(-x-w\kappa;\ 2x+w\kappa+\kappa',\ \kappa)$, so $X^+=\Sigma_\tau(R_\tau)$.
+Congruence by $J_0$ is the involution $(x;\kappa,\kappa')\mapsto(-x;\kappa',\kappa)$,
+carrying $V^+$ to $\{-x+\kappa+\kappa'\in\R\one\}$; applying $\mathcal S_\pd$ to
+$(-x;\kappa',\kappa)$ gives $(-x;\ \kappa'-\pd x,\ \kappa-\pd x)=-U^+(x;\kappa,\kappa')$
+and maps that subspace back to $V^+$ since
+$(-x)+(\kappa'-\pd x)+(\kappa-\pd x)=(x+\kappa+\kappa')-2Px\in\R\one$. Induction
+on the recurrence $R_\tau^2-\tau R_\tau+I_2=0$ yields
+$R_\tau^j=\bigl(\begin{smallmatrix}\Vk_{j+1}&\Vk_j\\-\Vk_j&-\Vk_{j-1}\end{smallmatrix}\bigr)$,
+whence $G_j=J_0R_\tau^j$ and~(4.2.18).
+
+On the ambient space $\A^3$ put $\widetilde Q(S,S)=2\lambda_\Theta(\det S)$.
+Congruences by $R_\tau$ and $J_0$ preserve the determinant pointwise. In particular
+$X^+$ preserves $\widetilde Q|_{V^+}$. On the intermediate subspace
+$\Sigma_\tau(J_0)(V^+)$ we have $\kappa+\kappa'=x+2z'\one$ for some $z'\in\R$.
+The change in $\det S$ under $\mathcal S_\pd$ there is
+\[
+  (\kappa+\kappa'+\pd x)\pd x=(2z'\one+Px)\pd x .
+\]
+Its $\lambda_\Theta$-value vanishes because $Px\in\R\one$ and
+$\lambda_\Theta(\pd x)=0$. Thus on $V^+$ the composite
+$-U^+=\mathcal S_\pd\circ\Sigma_\tau(J_0)$ preserves $\widetilde Q|_{V^+}$.
+The form is therefore invariant under $U^+$ and $A^+$ as well.
+Polarizing at $e^+=(0;\one,\one)$ gives
+$\widetilde Q(e^+,S)=\lambda_\Theta(\kappa+\kappa')=\mu^+(S)$.
+Proposition~\ref{prop:form} identifies $\widetilde Q|_{V^+}=Q^+$.
+
+\emph{Lean proof.}
+The manuscript computes the lift via the unsheared map $\Psi_+$.
+Lean records~(4.2.16) in \texttt{HGM.Dwork.AngleConfig.liftChange}.
+Equality of the response series and dimensions gives the marked
+isomorphism \texttt{HGM.Dwork.AngleConfig.liftRealizationEquiv}
+to the recurrence model. Lean proves that this composite agrees with
+the explicit polynomial map
+\[
+ \Psi_+(z,v)=\Psi(z,v+ze)=z e^+ + (x+1)v/2 .
+\]
+Here $v$ is in polynomial coordinates. In the Lean source,
+\texttt{bezoutLiftEquiv} takes $(z,v)$ and \texttt{unshearedLiftMap}
+takes $(z,v+ze)$.
+
+\texttt{HGM.Dwork.AngleConfig.liftReturnMatrix\_eq\_SL} proves
+$G_j=J_0R_\tau^j$ in $\SL_2(\A)$ for all $j\ge0$. Evaluation gives
+the same matrix identity in every fiber. In particular,
+$G_0=J_0$ with $\Vk_{-1}=-1$, and
+$G_1=\mat{1}{0}{\tau}{1}\ne R_\tau J_0$.
+The signed matrix equality matters because $G$ and $-G$ induce
+the same congruence. Lean separately checks the action on $\A^3$
+and its restriction to $V^+$, and transports the normalized form
+to prove invariance there.
+\end{proof}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.92\linewidth]{figures/12-dwork-roots}
+  \caption{Roots of the companion polynomials $(f,g)$ on the unit circle in the $x$-plane: filled red dots mark roots of $f$ (with multiplicity at $+1$) and open blue dots mark simple roots of $g$. Panel~(a) shows the odd-$N$ symplectic base triple $(1,q_7,6)$. For even $N=8$, lifting the auxiliary symplectic seed $(1,q_8,6)$ in~(b) by $(1,1,1)$ appends one root of $f$ at $+1$ and one root of $g$ at $-1$, yielding the orthogonal Dwork triple $(1,q_8,7)$ in~(c).}
+  \label{fig:root-spectra}
+\end{figure}
+
+\begin{proposition}[Certificate criterion]
+  \label{prop:criterion}
+  \lean{HGM.Dwork.AngleConfig.KernelConeData, HGM.Dwork.AngleConfig.KernelConeData.sympCert, HGM.Dwork.AngleConfig.KernelConeData.orthCert, HGM.Dwork.AngleConfig.KernelConeData.orthCert_separated, HGM.Dwork.AngleConfig.KernelConeData.ofWeakDomination}
+  \leanok
+Let $\Kmul\subseteq\A$ be a finitely generated convex cone that is closed under
+multiplication and contains $\one$ and $w$, and set
+\[
+ M^u=\Kmul M_0^u,\qquad M^e=\Kmul M_0^e=w^{-1}M^u.
+\]
+Suppose that \emph{domination} holds on $M^u$:
+\[
+ \lambda_1(x)\ge0,\qquad \lambda_1(x)\ge\lambda_i(x)
+ \qquad(x\in M^u,\ 1\le i\le r).
+\]
+\begin{enumerate}
+\item If $X$ has least antiperiod $n\ge2$ ($X^n=-I$) and $\Uk_j\in\Kmul$ for
+$0\le j\le n$, then
+\[
+ C=M^u\times M^e\subseteq\A^2
+\]
+is a closed symplectic finite-order cone certificate for $T_\Theta$.
+\item If $X^+$ has least period $m\ge3$ ($(X^+)^m=I$) and $\Uk_j\in\Kmul$ for
+all integers $0\le j<m/2$, then
+\[
+ C^+=\{(x;\kappa,\kappa')\in V^+:\ x\in M^u,\ \kappa,\kappa'\in M^e\}
+\]
+is a closed separated orthogonal finite-order cone certificate for $T_\Theta^+$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+  \leanok
+  \uses{prop:realization, lem:flag, prop:lift-sym}
+  
+Because $\Kmul$, $M_0^u$, and $M_0^e$ are finitely generated, $M^u$ and $M^e$
+are polyhedral and hence closed, with $\Kmul M^u\subseteq M^u$ and
+$\Kmul M^e\subseteq M^e$ by multiplicative closure of $\Kmul$. Since
+$\one\in\Kmul$, we have $M_0^e\subseteq M^e$ and
+$\one=\sum_{s=1}^r\ee_s\in\Int M_0^e\subseteq\Int M^e$ (hence
+$w\in\Int M^u$), while $w\in\Kmul$ gives $M^u=wM^e\subseteq\Kmul M^e\subseteq M^e$.
+For any $x\in M^u$, domination~(4.2.20) together with
+Lemma~\ref{lem:flag} ($\lambda_1(w^{-1}x)=(\lambda_1(x)-\lambda_2(x))/w_1$) and
+(4.2.13) gives
+\[
+ \lambda_1(w^{-1}x)\ge0,\qquad
+ \pd x=\sum_{i=1}^r\bigl(\lambda_1(x)-\lambda_i(x)\bigr)\ee_i\in M_0^e\subseteq M^e.
+\]
+In particular, $\lambda_1=\lambda_\Theta\ge0$ on both $M^u$ and $M^e=w^{-1}M^u$,
+and $u_-(\pd)$ preserves $C=M^u\times M^e$.
+
+(a) The cone $C$ is closed, contains $e=\binom0\one$, and has nonempty interior
+$\Int M^u\times\Int M^e$. For $v=\binom{x}{y}\in C$, we have
+$c(v)=\lambda_\Theta(y)\ge0$ and $\ph(v)=\lambda_\Theta(x)\ge0$ (indeed,
+$\Dk_j=\Uk_j+\Uk_{j+1}\in\Kmul$ gives $cX^jv=\lambda_\Theta(\Uk_jx+\Dk_jy)\ge0$
+for all $0\le j<n$ by~(4.2.9)). For
+$0<j<n$, every entry of the two Chebyshev matrices in~(4.2.11)
+maps $C$ into $C$ (using $\Kmul M^u\subseteq M^u$, $\Kmul M^e\subseteq M^e$,
+$wM^e=M^u$, and $M^u\subseteq M^e$), and post-composing with $u_-(\pd)$
+preserves $C$.
+
+(b) \emph{Cone axioms.} The cone $C^+$ is closed in $V^+$, contains
+$e^+=(0;\one,\one)$, and satisfies $E^+C^+=-C^+$. For small $a>0$, the vector
+$(aw;\one-\tfrac12aw,\one-\tfrac12aw)$ lies in $V^+$ (summing to $2\one$) and
+belongs to $\Int M^u\times\Int M^e\times\Int M^e$, so $\Int C^+\ne\varnothing$
+in $V^+$.
+
+\emph{Returns and signs.} Since $(X^+)^m=I$, every angle in $\Theta$ has the
+form $2\pi k/m$, giving $\Vk_m=0$ (and $\Uk_{m/2}=0$ when $m$ is even). Using
+the double-angle identities
+\[
+ \Vk_{2a}=\tau\Uk_a,\qquad \Vk_{2a+1}=\Uk_a+\Uk_{a+1}
+\]
+together with $\Uk_a\in\Kmul$ for $0\le a<m/2$ (and $\Uk_{m/2}=0\in\Kmul$ when
+$m$ is even), we obtain $\Vk_j\in\Kmul$ for odd $j<m$ (with $\Vk_m=0\in\Kmul$)
+and $\Vk_j\in\tau\Kmul$ for even $j\le m$. Thus each matrix $G_j$ ($0<j<m$)
+in~(4.2.18) has one of the two $\Z/2\Z$-graded entry patterns
+below, while under $S(x;\kappa,\kappa')$ the ambient cone
+$M^u\times M^e\times M^e$ consists of symmetric matrices of the third pattern
+(since $M^u=\tau^2M^e$):
+\[
+ G_j\in\mat{\Kmul}{\tau\Kmul}{\tau\Kmul}{\Kmul}
+ \ \text{ or }\ 
+ \mat{\tau\Kmul}{\Kmul}{\Kmul}{\tau\Kmul},
+ \qquad
+ S\in\mat{M^e}{\tau M^e}{\tau M^e}{M^e}.
+\]
+Congruence $S\mapsto G_jSG_j^t$ by either pattern preserves this ambient matrix
+cone (using $\Kmul^2\subseteq\Kmul$, $\Kmul M^e\subseteq M^e$, and
+$\tau^2=w\in\Kmul$), and $\mathcal S_\pd$ preserves it because
+$\pd(M^u)\subseteq M^e$. By~(4.2.18),
+$-U^+(X^+)^jC^+\subseteq C^+$ for all $0<j<m$. Moreover, for $S\in C^+$ and
+$0<j<m$, the matrix $\Sigma_\tau(G_j)S=\Sigma_\tau(J_0)((X^+)^jS)$ already lies
+in $M^u\times M^e\times M^e$; since $\Sigma_\tau(J_0)$ exchanges the diagonal
+entries of $(X^+)^jS$ without changing them, those diagonal entries lie in
+$M^e$, giving $c^+,h^+\ge0$ on $(X^+)^jC^+$ for $0<j<m$, while on $C^+$ itself
+$\kappa,\kappa'\in M^e$ gives $c^+,h^+\ge0$.
+
+\emph{Separation.} Consider the nonzero linear form
+$\ell_+(x;\kappa,\kappa')=\lambda_\Theta(x)$ on $V^+$ (note
+$\ell_+(aw;\one-\tfrac12aw,\one-\tfrac12aw)=a\lambda_\Theta(w)>0$). We have
+$\ell_+\ge0$ on $C^+$ and $\ell_+\circ(-U^+)=-\ell_+$, so
+$-U^+(X^+)^jC^+\subseteq C^+$ forces $\ell_+\le0$ on $(X^+)^jC^+$ for all
+$0<j<m$. Because $\ell_+\ne0$ on $V^+$, a nonconstant linear form cannot vanish
+at an interior point, giving $\ell_+>0$ on $\Int C^+$ and $\ell_+<0$ on
+$(X^+)^j\Int C^+$, hence $\Int C^+\cap(X^+)^j\Int C^+=\varnothing$.
+
+\emph{Lean proof.}
+The construction retains the finite generators and derives the required
+strict signs from weak domination. The period and kernel hypotheses
+are part of the certificate. Cone nesting and the return inclusions
+alone would allow both cones to be zero. The proof checks the specified
+returns without asserting a general preservation theorem for every
+block operator or every graded matrix of the displayed types.
+\end{proof}
+
+\section{Domination on the Dwork grid}
+\label{sec:cones-unified}
+
+\begin{lemma}[Kernel closure]
+  \label{lem:kernels-unified}
+  \lean{HGM.Dwork.dwork_Uk_mul_mem_Kmul, HGM.Dwork.dworkKmul_mul_mem, HGM.Dwork.dwork_oneA_mem_Kmul, HGM.Dwork.dwork_Uk_two_mem_Kmul, HGM.Dwork.dwork_w_mem_Kmul, HGM.Dwork.dwork_Uk_mem_Kmul_odd}
+  \leanok
+The cone $\Kmul$ is closed under multiplication and contains $\one$, $\Uk_2$,
+and $w$. Moreover, when $\varepsilon=0$ \textup{(}odd $N$\textup{)}, $\Kmul$
+contains $\Uk_j$ for every $0\le j\le N$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{lem:flag}
+  
+For $1\le a\le b\le R$, the trigonometric Clebsch--Gordan identity reads
+\[
+ \Uk_a\Uk_b=\Uk_{b-a+1}+\Uk_{b-a+3}+\cdots+\Uk_{a+b-1}.
+\]
+When $\varepsilon=0$ ($N=2R+1$ odd), every angle $\theta_k=(2k-1)\pi/N$ satisfies
+$N\theta_k=(2k-1)\pi$, giving $\Uk_N=0$ and $\Uk_{N-j}=\Uk_j$. Since every index
+in~(4.3.3) lies between $1$ and $2R-1=N-2$, reflecting
+indices above $R$ via $\Uk_{N-j}=\Uk_j$ folds every summand into
+$\{\Uk_1,\ldots,\Uk_R\}$; the same reflection gives $\Uk_j\in\Kmul$ for all
+$0\le j\le N$.
+
+When $\varepsilon=1$ ($N=2R+2$ even), put $M=N/2=R+1$. Now
+$M\theta_k=k\pi$ and $N\theta_k=2k\pi$, giving $\Uk_M=0$ and $\Uk_{N-j}=-\Uk_j$.
+For any index $j>M$ appearing in~(4.3.3), its partner
+$N-j$ has the same parity as $j$ (since $N$ is even) and satisfies
+$b-a+1\le N-(a+b-1)\le N-j<M$ because $2b\le2R<N$. Thus the summands $j$
+and $N-j$ occur together in~(4.3.3) and cancel, any
+summand with index $M$ vanishes, and all remaining indices lie in
+$\{1,\ldots,R\}$.
+
+Finally, $\one=\Uk_1\in\Kmul$. For $R\ge2$, $\Uk_2$ is a generator of $\Kmul$,
+while for $R=1$ we have $\Uk_2=\Uk_1$ when $N=3$ ($\theta_1=\pi/3$) and
+$\Uk_2=0$ when $N=4$ ($\theta_1=\pi/2$); hence $\Uk_2\in\Kmul$ and
+$w=2\Uk_1+\Uk_2\in\Kmul$ in all cases.
+
+\emph{Lean~4:} Formally verified unconditionally in Lean~4 (\texttt{HGM.Dwork.dwork\_Uk\_mul\_mem\_Kmul}).
+\end{proof}
+
+\begin{lemma}[Domination from positive cutoffs]
+  \label{lem:domination-reduction}
+  \lean{HGM.Dwork.dwork_domination_full, HGM.Dwork.AngleConfig.partialUnit_pos_of_le, HGM.Dwork.AngleConfig.partialUnit_diag_pos, HGM.Dwork.AngleConfig.strict_of_weak_domination, HGM.Dwork.topDivDiff_eval_poly, HGM.Dwork.proposition_H_domination, HGM.Dwork.cutoffPoly_mem_Kmul}
+  \leanok
+If $\pi_s\in\Kmul_R$ for every $1\le s\le R$, then~(4.3.4)
+holds for every $1\le r\le R$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{lem:kernels-unified, lem:flag}
+  
+Because $\Kmul_R$ is closed under multiplication
+(Lemma~\ref{lem:kernels-unified}), symmetric order intervals multiply: if
+$-u\preccurlyeq x\preccurlyeq u$ and $-v\preccurlyeq y\preccurlyeq v$, then
+$-uv\preccurlyeq xy\preccurlyeq uv$, since
+\[
+ uv\pm xy=\tfrac12\bigl((u+x)(v\pm y)+(u-x)(v\mp y)\bigr)\in\Kmul_R.
+\]
+Moreover, $w=2\one+\Uk_2$ with $\one,\Uk_2\in\Kmul_R$, so for every scalar
+$0\le a\le4$ we have $-w\preccurlyeq w-a\one\preccurlyeq w$:
+\[
+ w-(w-a\one)=a\one\in\Kmul_R,\qquad
+ w+(w-a\one)=(4-a)\one+2\Uk_2\in\Kmul_R.
+\]
+Since $0<w_k<4$ for all $k$ and $\pi_s,w\in\Kmul_R$, multiplying the bounds
+$-w\preccurlyeq w-w_k\one\preccurlyeq w$ over $1\le k<i$ against
+$w^{s-i}\pi_s\in\Kmul_R$ yields
+\[
+ -z_{1,s}\preccurlyeq z_{i,s}\preccurlyeq z_{1,s},\qquad
+ z_{1,s}=w^{s-1}\pi_s\in\Kmul_R.
+\]
+Multiplying by any $f\in\Kmul_R$ preserves $\preccurlyeq$. For $f$ on the full grid, let
+$\ell(f)=[z^{R-1}]P_f(z)$, where $P_f$ interpolates $f$ at the nodes
+$w_k$ and has degree at most $R-1$. This coefficient vanishes when the
+degree is smaller. Applying the monotone functional $\ell$ gives $|\ell(z_{i,s}f)|\le\ell(z_{1,s}f)$. By
+(4.3.5), this reads
+$|\lambda_{[i,s]}(f)|\le\lambda_{[1,s]}(f)$ (in particular,
+$\lambda_{[1,s]}(f)\ge0$). By Lemma~\ref{lem:flag},
+(4.3.4) holds on every generator
+$(f|_{\Theta_{N,r}})\one_s$ of $M^u$, and conic combinations together with the
+triangle inequality extend it to all of $M^u$.
+
+\emph{Lean proof.}
+Lean uses the top divided difference, proves membership of the cutoffs
+and obtains domination at every truncated rank. The links do not assert
+the separate basis and antisymmetry results for the full-grid cone.
+\end{proof}
+
+\begin{lemma}[Chebyshev positivity of the cutoff polynomials]
+  \label{lem:positive-cutoffs}
+  \lean{HGM.Dwork.cutoffPoly_strict_pos_expansion}
+  \leanok
+For every $1\le s\le R$, the cutoff polynomial $\pi_s$ is a strictly positive
+linear combination of $\Uk_1,\ldots,\Uk_{R-s+1}$; in particular,
+$\pi_s\in\Kmul_R$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  
+For $s=R$ we have $\pi_R=\one=\Uk_1$. Fix $1\le s<R$, and set $m=R-s\ge1$ and
+$\alpha=\pi/N$. In both parities ($\varepsilon\in\{0,1\}$), we have
+$\theta_{R-n+1}=\pi-2n\alpha$ (since $2(R-n+1)-1+\varepsilon=N-2n$), so
+$w_{R-n+1}=2-2\cos(2n\alpha)$ for $1\le n\le m$ and
+\[
+ \pi_s=P_m(w-2\one),\qquad
+ P_m(z)=\prod_{n=1}^m\bigl(z+2\cos(2n\alpha)\bigr).
+\]
+Since $m\le R-1$, we have $(m+1)\alpha\le R\pi/(2R+1+\varepsilon)<\pi/2$.
+Let $S_j(z)$ ($j\ge1$) be the monic Chebyshev polynomial of the second kind
+defined by $(t-t^{-1})S_j(t+t^{-1})=t^j-t^{-j}$, so that $S_j(w-2\one)=\Uk_j$.
+Writing $z=t+t^{-1}$ and $q=e^{2i\alpha}$, each factor
+$t+t^{-1}+2\cos(2n\alpha)=t^{-1}(1+q^nt)(1+q^{-n}t)$ combines into the
+reciprocal polynomial
+\[
+ F(t)=\prod_{n=-m}^m(1+q^nt)=\sum_{k=0}^{2m+1}a_kt^k
+     =t^m(t+1)P_m(t+t^{-1}).
+\]
+Since $F$ is reciprocal ($a_{2m+1-k}=a_k$), pairing $t^{m+1-j}$ with
+$-t^{-(m+1-j)}$ (with $a_{-1}=0$) gives
+\[
+ (t-t^{-1})P_m(t+t^{-1})
+ =t^{-m-1}(t-1)F(t)
+ =\sum_{j=0}^m(a_j-a_{j-1})\bigl(t^{m+1-j}-t^{-(m+1-j)}\bigr),
+\]
+and therefore
+\[
+ P_m(z)=\sum_{j=0}^m(a_j-a_{j-1})S_{m+1-j}(z).
+\]
+On the other hand, the shift relation $(1+q^{-m}t)F(qt)=(1+q^{m+1}t)F(t)$ equates
+$q^ka_k+q^{k-1-m}a_{k-1}=a_k+q^{m+1}a_{k-1}$; dividing by $2iq^{k/2}=2ie^{ik\alpha}$
+yields
+\[
+ a_k=\frac{\sin((2m+2-k)\alpha)}{\sin(k\alpha)}\,a_{k-1}
+ \qquad(1\le k\le2m+1).
+\]
+Since $a_0=1$ and all arguments $(2m+2-k)\alpha,k\alpha$ lie in
+$(0,(2m+1)\alpha]\subset(0,\pi)$, every $a_k$ is strictly positive. For
+$1\le k\le m$, we have $(m+1)\alpha<\pi/2$ and $0<(m+1-k)\alpha<\pi/2$, so
+\[
+ \sin((2m+2-k)\alpha)-\sin(k\alpha)
+ =2\cos((m+1)\alpha)\sin((m+1-k)\alpha)>0,
+\]
+giving $a_k>a_{k-1}$ for all $1\le k\le m$ (together with $a_0=1>a_{-1}=0$).
+Every coefficient $a_j-a_{j-1}$ in the $S_{m+1-j}$-expansion of $P_m$ is
+therefore strictly positive, and $m+1=R-s+1\le R$.
+
+\emph{Lean~4:} Formally verified unconditionally in Lean~4 (\texttt{HGM.Dwork.cutoffPoly\_strict\_pos\_expansion}).
+\end{proof}
+
+\section{Proofs of the main results}
+\label{sec:applications}
+
+\begin{corollary}[Cone certificates on the Dwork grid]
+  \label{cor:certificates}
+  \lean{HGM.Dwork.dworkSympCert, HGM.Dwork.dworkOrthCert, HGM.Dwork.dworkModelOddFiniteOrder_separated}
+  \leanok
+For every $N\ge3$ and every $1\le r\le R$, the cones $(M^u,M^e)$
+of~(4.3.2) define:
+\begin{enumerate}
+\item the closed symplectic finite-order cone certificate $C_r=M^u\times M^e\subseteq\A^2$
+for $T_{\Theta_{N,r}}$ \textup{(}least antiperiod $N$\textup{)} when $N$ is odd;
+\item the closed separated orthogonal finite-order cone certificate
+$C_r^+=\{(x;\kappa,\kappa')\in V^+:\ x\in M^u,\ \kappa,\kappa'\in M^e\}$ for
+$T_{\Theta_{N,r}}^+$ \textup{(}least period $N$\textup{)} when $N$ is even.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+  \leanok
+  \uses{lem:kernels-unified, prop:domination, prop:criterion}
+  
+Lemma~\ref{lem:kernels-unified} and Proposition~\ref{prop:domination} verify the
+cone-closure and domination hypotheses of Proposition~\ref{prop:criterion}. For
+odd $N$, $X$ is semisimple with eigenvalues $e^{\pm i(2k-1)\pi/N}$ ($1\le k\le r$)
+and $\theta_1=\pi/N$, so $X$ has least antiperiod $N\ge3$, and
+Lemma~\ref{lem:kernels-unified} gives $\Uk_j\in\Kmul$ for $0\le j\le N$. For
+even $N$, $X^+$ has the $2r+1$ pairwise distinct eigenvalues $1$ and
+$e^{\pm 2\pi ik/N}$ ($1\le k\le r$) with $\theta_1=2\pi/N$, so $X^+$ is
+diagonalizable over $\C$ with least period $N\ge4$, and the kernels $\Uk_j$
+for $0\le j<N/2=R+1$ are $0,\Uk_1,\ldots,\Uk_R\in\Kmul$. Applying
+Proposition~\ref{prop:criterion}(a) and~(b) completes the proof.
+
+\emph{Lean~4:} Formally verified unconditionally in Lean~4 (\texttt{HGM.Dwork.dworkSympCert}, \texttt{HGM.Dwork.dworkOrthCert}, \texttt{HGM.Dwork.dworkModelOddFiniteOrder\_separated}).
+\end{proof}
+
+\begin{corollary}[Thinness of all higher lifts]
+  \label{cor:higher-lifts}
+  \lean{HGM.Dwork.dwork_higher_lifts_thin}
+  \leanok
+Let $N\ge5$, put $q_N=q_{N,R}$ \textup{(}of degree $2R=N-1-\varepsilon$\textup{)},
+and for $d\ge N-1$ let
+\[
+ \Gamma_d(1,q_N)=\bigl\langle\Comp\bigl((x-1)^d\bigr),\,
+                 \Comp\bigl((x+1)^{d-2R}q_N\bigr)\bigr\rangle.
+\]
+Then for every $d\ge N-1$, the group $\Gamma_d(1,q_N)$ is Zariski dense in its
+symplectic or orthogonal isometry group and thin.
+\end{corollary}
+\begin{proof}
+  \leanok
+  \uses{cor:certificates, thm:finite-cones, thm:base-families, thm:dwork-main, thm:thin}
+  
+When $N\ge5$ is odd, $(1,q_N,N-1)$ is an integral finite-order positive base
+triple by Corollary~\ref{cor:certificates}(a) and Theorem~\ref{thm:finite-cones}(a),
+so Theorem~\ref{thm:base-families} gives Zariski density and thinness for every
+$d\ge N-1$. When $N\ge6$ is even, $d=N-1$ is Theorem~\ref{thm:dwork-main}; moreover,
+Corollary~\ref{cor:certificates}(b) and Theorem~\ref{thm:finite-cones}(b) show that
+the admissible triple $(1,q_N,N-1)$ is positive, so Theorem~\ref{thm:thin}(b)
+gives Zariski density and thinness for every $d\ge N$.
+
+\emph{Lean~4:} Formally verified unconditionally in Lean~4 (\texttt{HGM.Dwork.dwork\_higher\_lifts\_thin}).
+\end{proof}

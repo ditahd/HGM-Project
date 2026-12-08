@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Hypergeometric Monodromy Groups</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --ink: #1a1a1a;
+      --muted: #5a5a5a;
+      --rule: #e4e4e7;
+      --accent: #1f3a5f;
+      --hover-bg: #f6f7f9;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      background: var(--bg);
+      color: var(--ink);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      margin: 0;
+      padding: 4.5rem 1.5rem 4rem;
+      font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
+      font-size: 1.0625rem;
+      line-height: 1.65;
+    }
+
+    main {
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    header {
+      padding-bottom: 2rem;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    h1 {
+      margin: 0 0 0.55rem;
+      font-size: 2.15rem;
+      font-weight: 500;
+      line-height: 1.2;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+    }
+
+    .subtitle {
+      margin: 0 0 1.6rem;
+      font-size: 1.05rem;
+      color: var(--muted);
+    }
+
+    nav.buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 0.875rem;
+    }
+
+    nav.buttons a {
+      display: inline-block;
+      padding: 0.45rem 0.9rem;
+      border: 1px solid var(--rule);
+      border-radius: 3px;
+      color: var(--ink);
+      text-decoration: none;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    nav.buttons a.primary {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #ffffff;
+    }
+
+    nav.buttons a:hover {
+      background: var(--hover-bg);
+      border-color: #b4b4bc;
+    }
+
+    nav.buttons a.primary:hover {
+      background: #333338;
+      border-color: #333338;
+    }
+
+    section {
+      padding: 1.85rem 0;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .blurb {
+      margin: 0;
+    }
+
+    h2 {
+      margin: 0 0 0.75rem;
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    ul.links {
+      margin: 0;
+      padding-left: 1.25rem;
+    }
+
+    ul.links li {
+      margin: 0.35rem 0;
+    }
+
+    ul.links a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    ul.links a:hover {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    @media (max-width: 560px) {
+      body {
+        padding: 2.75rem 1.15rem 3rem;
+      }
+      h1 {
+        font-size: 1.75rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Hypergeometric Monodromy Groups</h1>
+      <p class="subtitle">J.&nbsp;Maxwell Riestenberg, Diaaeldin Taha, and Anna Wienhard</p>
+      <nav class="buttons" aria-label="Primary links">
+        <a class="primary" href="blueprint/">Blueprint (web)</a>
+        <a href="blueprint.pdf">Blueprint (pdf)</a>
+        <a href="blueprint/dep_graph_document.html">Dependency graph</a>
+        <a href="https://github.com/ditahd/HGM-Project">GitHub</a>
+      </nav>
+    </header>
+
+    <section>
+      <p class="blurb">Companion blueprint for projects on hypergeometric monodromy groups.</p>
+    </section>
+
+    <section aria-labelledby="links-heading">
+      <h2 id="links-heading">Useful links</h2>
+      <ul class="links">
+        <li>Papers: soon</li>
+      </ul>
+    </section>
+  </main>
+</body>
+</html>
